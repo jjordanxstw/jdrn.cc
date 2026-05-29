@@ -11,28 +11,38 @@ Portfolio โทนขาว–ดำ สไตล์ Gothic / Cyber-sigilism / 
 5. **Experience** — vertical list
 6. **Contact** — minimal footer
 
-Stack: **Vite + React + react-three-fiber + GSAP ScrollTrigger + Lenis**
+Stack: **Vite + React + TypeScript + react-three-fiber + GSAP ScrollTrigger + Lenis**
+
+> ⚠️ Animation invariants are documented in [`CLAUDE.md`](./CLAUDE.md). Read it before
+> touching scroll/3D code.
 
 ---
 
 ## รัน
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build
+npm run dev          # http://localhost:5173
+npm run build        # tsc -b && vite build
+npm run preview
+npm run typecheck    # tsc --noEmit
+npm run lint         # eslint (0 warnings)
+npm run format       # prettier
 ```
 
 ## ใส่โมเดล 3D
-วาง `.glb` ใน `public/models/` แล้วแก้ `models` ใน `src/data/content.js`:
-```js
-export const models = [
-  { url: '/models/psyche.glb', scale: 1.6 },
-  { url: '/models/david.glb',  scale: 1.6 },
-  { url: '/models/atlas.glb',  scale: 1.6 },
+โมเดลจริงถูก compress ด้วย meshopt + ตัด texture (วัสดุถูก override เป็นหินอ่อนอยู่แล้ว ใน
+`Sculpture.tsx`) เหลือ ~1.8 MB รวม. แก้ `models` ใน `src/data/content.ts`:
+```ts
+export const models: ModelDef[] = [
+  { url: '/models/psyche.glb', scale: 1.85, label: 'Cupid & Psyche' },
+  { url: '/models/angel.glb',  scale: 1.95, label: 'Graveyard Angel' },
+  { url: '/models/psyche.glb', scale: 1.85, label: 'Cupid & Psyche' },
 ]
 ```
-- ปล่อย `url: null` = ใช้ placeholder
-- เก็บสีจริงของโมเดล (ไม่บังคับขาว) → ลบ block แปลงวัสดุใน `Sculpture.jsx`
+- เพิ่มโมเดลใหม่: วาง `.glb` ต้นฉบับใน `public/models/` แล้วรัน `npm run optimize:models`
+  (pipeline อยู่ใน `scripts/optimize-models.mjs`) — ได้ไฟล์เล็กที่ commit ได้
+- ปล่อย `url: null` = ใช้ placeholder sigil
+- decoder เป็น meshopt (bundled กับ three-stdlib) — ไม่มี CDN, ไม่ต้อง host draco
 - โมเดลฟรี: Sketchfab (CC), Scan the World, Poly Haven
 
 ## ปรับความ "เด่น/เบา" ของโมเดล  ← จุดที่ขอ
@@ -47,18 +57,21 @@ const BASE_SCALE = 0.85  // ขนาดรวม
 ความสว่างของแสง (ให้โมเดลสลัว/ชัด) ปรับที่ `src/three/Stage.jsx`
 
 ## แก้เนื้อหา / ดีไซน์
-- ข้อความ + ลิสต์ทั้งหมด → `src/data/content.js`
+- ข้อความ + ลิสต์ทั้งหมด → `src/data/content.ts`
 - สี / ฟอนต์ / ระยะขอบ → `:root` บนสุดของ `src/styles/global.css`
-- จังหวะ crossfade โมเดลแต่ละ section → `weight()` ใน `Rig.jsx`
-- เมนู navbar → `nav` ใน content.js (ต้องตรงกับ id ของ section)
+- จังหวะ crossfade โมเดลแต่ละ section → `weight()` ใน `Rig.tsx`
+- เมนู navbar → `nav` ใน content.ts (ต้องตรงกับ id ของ section)
 
 ## โครงสร้าง
 ```
 src/
-├─ data/content.js
+├─ data/content.ts            # เนื้อหา + SEO ทั้งหมด
+├─ types.ts                   # type ของเนื้อหา
 ├─ styles/global.css
-├─ lib/{scrollState,lenis}.js
-├─ hooks/{useSmoothScroll,useReveal}.js
-├─ three/{Stage,Rig,Sculpture}.jsx
-└─ components/{Hero,Atmospheric,Skills,Gallery,Experience,Footer,Nav,Frame}.jsx
+├─ lib/{scrollState,lenis,capabilities}.ts
+├─ hooks/{useSmoothScroll,useReveal}.ts
+├─ three/{Background,Stage,Rig,Sculpture}.tsx   # Background = lazy + fallback gate
+└─ components/{Hero,Atmospheric,Skills,Gallery,Experience,Footer,Nav,Frame,
+              StaticBackdrop,ErrorBoundary}.tsx
+scripts/optimize-models.mjs   # one-time GLB compressor (meshopt)
 ```
