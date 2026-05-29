@@ -1,0 +1,79 @@
+import { useEffect, useMemo } from 'react'
+import { useGLTF } from '@react-three/drei'
+import * as THREE from 'three'
+import type { ModelDef } from '../types'
+
+/* ────────────────────────────────────────────────────────────
+   โมเดลจริง — meshopt-compressed .glb
+   - clone ต่อ slot (cached scene ใช้ซ้ำหลายที่ไม่ได้)
+   - center + normalize ให้สูง ~1 หน่วย (โมเดล scan มี origin/scale มั่ว)
+   - วัสดุถูกแปลงเป็นหินอ่อนขาวเพื่อคุมธีมขาวดำ
+   ──────────────────────────────────────────────────────────── */
+function GLBModel({ url, scale = 1 }: { url: string; scale?: number }) {
+  // useGLTF(url, false): Draco off (no CDN), meshopt on (decoder bundled in three-stdlib).
+  const { scene } = useGLTF(url, false)
+
+  const { wrapper, material } = useMemo(() => {
+    // Clone so we never mutate drei's shared cache and can mount the same model in
+    // multiple crossfade slots. clone(true) shares geometry buffers (good — don't
+    // dispose them); only the override material below is ours to dispose.
+    const root = scene.clone(true)
+
+    const box = new THREE.Box3().setFromObject(root)
+    const size = box.getSize(new THREE.Vector3())
+    const center = box.getCenter(new THREE.Vector3())
+    const norm = 1 / (Math.max(size.x, size.y, size.z) || 1)
+    root.scale.setScalar(norm)
+    root.position.copy(center).multiplyScalar(-norm) // recenter around origin
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: '#d9d6cf',
+      roughness: 0.55,
+      metalness: 0.0,
+    })
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (mesh.isMesh) {
+        mesh.castShadow = true
+        mesh.receiveShadow = true
+        mesh.material = mat
+      }
+    })
+
+    const group = new THREE.Group()
+    group.add(root)
+    return { wrapper: group, material: mat }
+  }, [scene])
+
+  // Dispose only the material we created; geometry is shared via the GLTF cache.
+  useEffect(() => () => material.dispose(), [material])
+
+  return <primitive object={wrapper} scale={scale} />
+}
+
+/* ────────────────────────────────────────────────────────────
+   PLACEHOLDER — รูปทรงหินเหลี่ยม + เส้น sigil
+   ใช้เมื่อ url เป็น null (หรือเป็น fallback)
+   ──────────────────────────────────────────────────────────── */
+function Placeholder({ scale = 1 }: { scale?: number }) {
+  return (
+    <group scale={scale}>
+      <mesh castShadow>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshStandardMaterial color="#b7b4ac" roughness={0.5} metalness={0.05} flatShading />
+      </mesh>
+      {/* เส้น wireframe บาง ๆ ให้ความรู้สึก engraved / cyber-sigil */}
+      <mesh scale={1.001}>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshBasicMaterial wireframe color="#ffffff" transparent opacity={0.08} />
+      </mesh>
+    </group>
+  )
+}
+
+export default function Sculpture({ model }: { model: ModelDef }) {
+  if (model?.url) {
+    return <GLBModel url={model.url} scale={model.scale ?? 1} />
+  }
+  return <Placeholder scale={model?.scale ?? 1.4} />
+}

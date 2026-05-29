@@ -2,3 +2,19 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Large source 3D scans (kept locally for re-compression, never served/committed).
+# Optimized public/models/psyche.glb + angel.glb are committed + bundled instead.
+models-src/
+
+# Playwright verification artifacts
+/tests/screenshots/
+/test-results/
+/playwright-report/
+
+# tsc-of-config artifacts (config is vite.config.ts)
+vite.config.js
+vite.config.d.ts
