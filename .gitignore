@@ -2,3 +2,15 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Large source 3D scans — optimized psyche.glb / angel.glb are committed instead
+public/models/cupid_and_psyche.glb
+public/models/graveyard_angel_statue.glb
+
+# Playwright verification artifacts
+/tests/screenshots/
+/test-results/
+/playwright-report/
