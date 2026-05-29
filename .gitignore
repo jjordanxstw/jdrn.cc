@@ -14,3 +14,7 @@ public/models/graveyard_angel_statue.glb
 /tests/screenshots/
 /test-results/
 /playwright-report/
+
+# tsc-of-config artifacts (config is vite.config.ts)
+vite.config.js
+vite.config.d.ts
