@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import Sculpture from './Sculpture'
+import GothicWindow from './GothicWindow'
 import { models } from '../data/content'
 import { scrollState } from '../lib/scrollState'
 
@@ -11,8 +12,8 @@ import { scrollState } from '../lib/scrollState'
    ──────────────────────────────────────────────────────────── */
 const POS_WIDE = { x: 2.0, y: 0.1, z: -1.2 } // จอกว้าง: ดันไปขวา ถอยหลังนิด
 const POS_NARROW = { x: 0.3, y: 0.4, z: -2.0 } // จอแคบ/มือถือ: ถอยไกล อยู่กลางหลังข้อความ
-const DIM_WIDE = 0.6 // ความทึบสูงสุดบนจอกว้าง (0–1)
-const DIM_NARROW = 0.28 // ความทึบบนมือถือ (เบามากเพื่ออ่านง่าย)
+const DIM_WIDE = 0.9 // ความทึบสูงสุดบนจอกว้าง (0–1) — โมเดลอยู่ขวา ไม่ทับข้อความ จึงเข้มได้
+const DIM_NARROW = 0.42 // ความทึบบนมือถือ (อยู่กลางหลังข้อความ — เก็บไว้พออ่านง่าย)
 const BASE_SCALE = 0.85 // ขนาดรวม (เล็กลงให้ดูเป็นบรรยากาศ)
 
 const smooth = (a: number, b: number, x: number) => {
@@ -24,7 +25,8 @@ const smooth = (a: number, b: number, x: number) => {
 function weight(i: number, p: number) {
   if (i === 0) return 1 - smooth(0.26, 0.42, p)
   if (i === 1) return smooth(0.34, 0.5, p) * (1 - smooth(0.62, 0.76, p))
-  return smooth(0.68, 0.82, p) * (1 - smooth(0.95, 1.0, p))
+  // ตัวสุดท้ายค้างเด่นยาวถึงล่างสุด (p→1) เพื่อให้ footer/contact มีประติมากรรมในกรอบ ไม่ใช่หน้าต่างเปล่า
+  return smooth(0.68, 0.82, p)
 }
 
 function Slot({ index }: { index: number }) {
@@ -72,7 +74,6 @@ function Slot({ index }: { index: number }) {
 
 export default function Rig() {
   const stage = useRef<THREE.Group>(null)
-  const halo = useRef<THREE.Mesh>(null)
   const { size } = useThree()
 
   useFrame((state, dt) => {
@@ -96,19 +97,11 @@ export default function Rig() {
       )
       stage.current.position.z = THREE.MathUtils.damp(stage.current.position.z, pos.z, 3, dt)
     }
-    if (halo.current) {
-      halo.current.rotation.z += dt * 0.04
-      const haloMat = halo.current.material as THREE.MeshBasicMaterial
-      haloMat.opacity = THREE.MathUtils.damp(haloMat.opacity, 0.22 * scrollState.dim, 3, dt)
-    }
   })
 
   return (
     <group ref={stage}>
-      <mesh ref={halo} position={[0, 0, -0.6]}>
-        <torusGeometry args={[2.0, 0.004, 8, 180]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.2} />
-      </mesh>
+      <GothicWindow />
       {models.map((_, i) => (
         <Slot key={i} index={i} />
       ))}

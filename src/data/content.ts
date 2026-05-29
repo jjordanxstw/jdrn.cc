@@ -215,7 +215,12 @@ export const seo: Seo = {
 //  bridges between the two psyche appearances. url:null → sigil placeholder.
 // ============================================================
 export const models: ModelDef[] = [
-  { url: '/models/psyche.glb', scale: 1.85, label: 'Cupid & Psyche' },
-  { url: '/models/angel.glb', scale: 1.95, label: 'Graveyard Angel' },
-  { url: '/models/psyche.glb', scale: 1.85, label: 'Cupid & Psyche' },
+  { url: '/models/psyche.glb', scale: 1.60, label: 'Cupid & Psyche' },
+  { url: '/models/angel.glb', scale: 1.75, label: 'Graveyard Angel' },
+  { url: '/models/psyche.glb', scale: 1.45, label: 'Cupid & Psyche' },
 ]
+
+// Gothic-window backdrop ที่อยู่ "หลัง" ประติมากรรมทุกตัว (ดู GothicWindow.tsx / Rig.tsx).
+// ไม่ใช่ slot crossfade — เป็นกรอบนิ่ง ๆ จาง ๆ ตัวเดียว; ประติมากรรมที่ crossfade อยู่ด้านหน้า
+// ใช้ตำแหน่งเดียวกันหมด จึงเห็นเป็น background ของแต่ละโมเดล. Placement tuned in GothicWindow.tsx.
+export const backdropModelUrl = '/models/window.glb'

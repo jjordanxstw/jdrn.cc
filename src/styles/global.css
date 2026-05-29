@@ -186,6 +186,32 @@ a {
   bottom: var(--pad);
   right: var(--pad);
 }
+/* ออร์นาเมนต์มุมกอทิก — ชิดขอบจอ (ไม่เว้นระยะ); กว้างปรับตามจอ สูง auto คงสัดส่วน */
+.frame .corner {
+  position: absolute;
+  width: clamp(52px, 7.5vw, 128px);
+  height: auto;
+  opacity: 0.9;
+  user-select: none;
+}
+.frame .corner-tl {
+  top: 0;
+  left: 0;
+}
+.frame .corner-tr {
+  top: 0;
+  right: 0;
+}
+.frame .corner-bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1); /* พลิกแนวตั้งให้ส่วนโค้งไปอยู่มุมล่าง */
+}
+.frame .corner-br {
+  bottom: 0;
+  right: 0;
+  transform: scaleY(-1);
+}
 .nav {
   position: fixed;
   z-index: 8;

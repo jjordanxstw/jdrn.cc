@@ -85,6 +85,8 @@ async function optimize({ input, output, ratio }) {
 const jobs = [
   { input: 'models-src/cupid_and_psyche.glb', output: 'public/models/psyche.glb', ratio: 0.4 },
   { input: 'models-src/graveyard_angel_statue.glb', output: 'public/models/angel.glb', ratio: 0.4 },
+  // Gothic window backdrop — gentler simplification (ratio 0.6) to preserve thin tracery.
+  { input: 'models-src/window_gothic_style.glb', output: 'public/models/window.glb', ratio: 0.6 },
 ];
 
 for (const job of jobs) {
