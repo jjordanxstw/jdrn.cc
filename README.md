@@ -39,8 +39,9 @@ export const models: ModelDef[] = [
   { url: '/models/psyche.glb', scale: 1.85, label: 'Cupid & Psyche' },
 ]
 ```
-- เพิ่มโมเดลใหม่: วาง `.glb` ต้นฉบับใน `public/models/` แล้วรัน `npm run optimize:models`
-  (pipeline อยู่ใน `scripts/optimize-models.mjs`) — ได้ไฟล์เล็กที่ commit ได้
+- เพิ่มโมเดลใหม่: วาง `.glb` ต้นฉบับใน `models-src/` (gitignored) แก้ paths ใน
+  `scripts/optimize-models.mjs` แล้วรัน `npm run optimize:models` — ได้ไฟล์เล็กใน
+  `public/models/` ที่ commit + ship ได้
 - ปล่อย `url: null` = ใช้ placeholder sigil
 - decoder เป็น meshopt (bundled กับ three-stdlib) — ไม่มี CDN, ไม่ต้อง host draco
 - โมเดลฟรี: Sketchfab (CC), Scan the World, Poly Haven

@@ -80,9 +80,11 @@ async function optimize({ input, output, ratio }) {
   );
 }
 
+// Sources live in gitignored models-src/ (kept for reproducibility, never served);
+// optimized outputs go to public/models/ and are committed + bundled into dist.
 const jobs = [
-  { input: 'public/models/cupid_and_psyche.glb', output: 'public/models/psyche.glb', ratio: 0.4 },
-  { input: 'public/models/graveyard_angel_statue.glb', output: 'public/models/angel.glb', ratio: 0.4 },
+  { input: 'models-src/cupid_and_psyche.glb', output: 'public/models/psyche.glb', ratio: 0.4 },
+  { input: 'models-src/graveyard_angel_statue.glb', output: 'public/models/angel.glb', ratio: 0.4 },
 ];
 
 for (const job of jobs) {

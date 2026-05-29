@@ -745,4 +745,20 @@ a {
   .m-list a {
     transition: none;
   }
+  /* gallery is NOT pinned under reduced motion (GSAP matchMedia falls to the native
+     branch) — make it natively scrollable at any width so all cards stay reachable. */
+  .gallery .pin {
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 12vh 0;
+  }
+  .gallery .track {
+    transform: none !important;
+  }
+  .gallery .card {
+    scroll-snap-align: center;
+  }
 }
