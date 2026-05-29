@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/content'
 import type { ProjectItem } from '../types'
+import TechGlyph from './TechGlyph'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -69,12 +70,26 @@ export default function Gallery({ id }: { id: string }) {
             decoding="async"
           />
         )}
-        <span className="num">{it.n}</span>
-        <div className="ct">{it.title}</div>
-        <span className="cs">
-          {it.stack}
-          {it.href ? '  ↗' : ''}
-        </span>
+        <div className="card-top">
+          <span className="num">{it.n}</span>
+          {it.href && (
+            <span className="card-go" aria-hidden>
+              ↗
+            </span>
+          )}
+        </div>
+        <div className="card-body">
+          <div className="ct">{it.title}</div>
+          <p className="cd">{it.description}</p>
+        </div>
+        <ul className="techs">
+          {it.technologies.map((t) => (
+            <li className="tech" key={t}>
+              <TechGlyph name={t} />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
       </>
     )
     return it.href ? (

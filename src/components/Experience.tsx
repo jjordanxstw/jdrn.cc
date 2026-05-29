@@ -18,6 +18,7 @@ export default function Experience({ id }: { id: string }) {
             <span className="role">{it.role}</span>
             <span className="company">{it.company}</span>
             <span className="period">{it.period}</span>
+            <p className="desc">{it.description}</p>
           </div>
         ))}
       </div>

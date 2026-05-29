@@ -1,5 +1,9 @@
+import type { IconType } from 'react-icons'
+import { FaGithub, FaLinkedin, FaFilePdf } from 'react-icons/fa6'
 import useReveal from '../hooks/useReveal'
 import { contact, identity } from '../data/content'
+
+const socialIcons: Record<string, IconType> = { GitHub: FaGithub, LinkedIn: FaLinkedin }
 
 export default function Footer() {
   const ref = useReveal<HTMLElement>()
@@ -31,17 +35,21 @@ export default function Footer() {
 
       <div className="reveal d3 foot-bottom">
         <div className="meta-row">
-          {contact.socials.map((s) => (
-            <a
-              className="label foot-link"
-              href={s.href}
-              target="_blank"
-              rel="noreferrer"
-              key={s.label}
-            >
-              {s.label} ↗
-            </a>
-          ))}
+          {contact.socials.map((s) => {
+            const Icon = socialIcons[s.label]
+            return (
+              <a
+                className="label foot-link"
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                key={s.label}
+              >
+                {Icon && <Icon className="foot-ico" aria-hidden />}
+                {s.label} ↗
+              </a>
+            )
+          })}
           <a
             className="label foot-link"
             href={contact.resumeUrl}
@@ -49,6 +57,7 @@ export default function Footer() {
             rel="noreferrer"
             aria-label="Download résumé (PDF)"
           >
+            <FaFilePdf className="foot-ico" aria-hidden />
             Résumé ↗
           </a>
         </div>

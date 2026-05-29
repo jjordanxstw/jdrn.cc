@@ -1,5 +1,6 @@
 import useReveal from '../hooks/useReveal'
 import { skills } from '../data/content'
+import TechGlyph from './TechGlyph'
 
 export default function Skills({ id }: { id: string }) {
   const ref = useReveal<HTMLElement>()
@@ -19,7 +20,10 @@ export default function Skills({ id }: { id: string }) {
             </span>
             <ul>
               {g.items.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s}>
+                  <TechGlyph name={s} />
+                  <span>{s}</span>
+                </li>
               ))}
             </ul>
           </div>

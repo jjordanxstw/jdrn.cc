@@ -381,11 +381,14 @@ a {
 .gallery .card:hover .card-img {
   opacity: 0.26;
 }
-.gallery .card .num,
-.gallery .card .ct,
-.gallery .card .cs {
+.gallery .card > *:not(.card-img) {
   position: relative;
   z-index: 2;
+}
+.gallery .card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 .gallery .card .num {
   font-family: var(--mono);
@@ -393,20 +396,81 @@ a {
   letter-spacing: 0.2em;
   color: var(--ghost);
 }
+.gallery .card .card-go {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ash);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.5s;
+}
+.gallery .card:hover .card-go {
+  transform: translate(3px, -3px);
+  color: var(--bone);
+}
 .gallery .card .ct {
   font-weight: 300;
-  font-size: clamp(1.8rem, 3.4vw, 3rem);
-  line-height: 1;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1.02;
 }
 .gallery .card:hover .ct {
   font-style: italic;
 }
-.gallery .card .cs {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+.gallery .card .cd {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.5;
   color: var(--ash);
+  max-width: 42ch;
+}
+/* tech-stack pills (all stacks from the previous portfolio) */
+.gallery .card .techs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.gallery .card .tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--ash);
+  border: 1px solid var(--hair);
+  padding: 5px 8px 4px;
+  border-radius: 2px;
+  transition:
+    border-color 0.4s,
+    color 0.4s;
+}
+.gallery .card:hover .tech {
+  border-color: rgba(233, 230, 223, 0.25);
+  color: var(--bone);
+}
+
+/* monochrome brand glyphs (currentColor) — used in cards, skills, footer */
+.glyph {
+  flex: none;
+  color: inherit;
+}
+.glyph-fallback {
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.55;
+}
+.tech .glyph {
+  width: 13px;
+  height: 13px;
+}
+.tech .glyph-fallback {
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
 }
 
 /* ============================================================
@@ -595,6 +659,19 @@ a {
   font-size: clamp(1.05rem, 1.6vw, 1.35rem);
   line-height: 1.9;
   color: var(--bone);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.skill-col li .glyph {
+  width: 16px;
+  height: 16px;
+  color: var(--ash);
+}
+.skill-col li .glyph-fallback {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
 }
 
 /* ============================================================
@@ -649,6 +726,16 @@ a {
   font-size: 12px;
   color: var(--ghost);
 }
+.exp-row .desc {
+  grid-column: 2 / -1;
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+  color: var(--ash);
+  max-width: 64ch;
+}
 
 /* ============================================================
    FOOTER meta
@@ -672,9 +759,10 @@ a {
   margin-bottom: 10px;
 }
 .meta-col .val {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: 1.1rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   color: var(--bone);
 }
 
@@ -701,6 +789,9 @@ a {
     align-self: center;
     color: var(--ash);
   }
+  .exp-row .desc {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ============================================================
@@ -709,6 +800,14 @@ a {
 .foot-link {
   color: var(--bone);
   transition: opacity 0.4s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot-ico {
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 .foot-link:hover {
   opacity: 0.55;

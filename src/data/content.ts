@@ -61,70 +61,119 @@ export const skills: Skills = {
   ],
 }
 
-// 4 — WORK (horizontal gallery) — ≤3 techs, live href when public
+// 4 — WORK (horizontal gallery) — full tech stacks (from the previous portfolio) + 1-line copy
 export const projects: Projects = {
   index: '03 — Selected Work',
   items: [
     {
       n: '01',
       title: 'SolveServe Group',
-      stack: 'Next.js · React · AI/ML',
+      description:
+        'Turning ambitious ideas into shipped software — AI products and full-scale web platforms, built the way real teams ship.',
+      technologies: ['Next.js', 'React', 'Node.js', 'AI/ML', 'Agile', 'SDLC'],
       href: 'https://solveserve.group',
       image: '/solveserve.png',
     },
     {
       n: '02',
       title: 'Khavee AI',
-      stack: 'Next.js · Three.js · VRM',
+      description:
+        'Made AI avatars feel alive — integrating the Khavee SDK so virtual characters speak, move, and respond in real time.',
+      technologies: ['Next.js', 'React', 'TypeScript', 'VRM', 'Three.js', 'Khavee SDK'],
       href: null,
       image: '/khavee.png',
     },
     {
       n: '03',
       title: 'Flutter Chat App',
-      stack: 'Flutter · Firebase · WebSocket',
+      description:
+        'A secure messaging app built from scratch — passcode auth, real-time conversations, and a web admin panel.',
+      technologies: [
+        'Flutter',
+        'Dart',
+        'Firebase',
+        'WebSocket',
+        'Flutter Secure Storage',
+        'PostgreSQL',
+      ],
       href: null,
       image: '/chatapp.png',
     },
     {
       n: '04',
       title: 'Chat Admin Dashboard',
-      stack: 'React · Refine · Ant Design',
+      description:
+        'Full control over the messaging platform — a Refine + Ant Design dashboard for users, activity, and data.',
+      technologies: ['React', 'Refine', 'Ant Design', 'TypeScript'],
       href: null,
       image: '/users.png',
     },
     {
       n: '05',
       title: 'PetBridge',
-      stack: 'Next.js · Supabase · Tailwind',
+      description:
+        'A marketplace where pet owners trade second-hand supplies — search, listings, and auth that feel effortless.',
+      technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase'],
       href: 'https://pet-bridge-care.vercel.app/',
       image: '/petbridge.png',
     },
     {
       n: '06',
       title: 'Calendar Web App',
-      stack: 'React · JavaScript',
+      description:
+        'An internal calendar that replaced scattered spreadsheets for the team at Index Living Mall.',
+      technologies: ['HTML', 'CSS', 'JavaScript', 'React'],
       href: null,
       image: '/calendar.webp',
     },
     {
       n: '07',
       title: 'This Portfolio',
-      stack: 'React · GSAP · Three.js',
+      description:
+        'A living canvas to experiment with motion, 3D, and typographic storytelling — built to be proud of.',
+      technologies: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'Framer Motion'],
       href: null,
       image: '/port.png',
     },
   ],
 }
 
-// 5 — EXPERIENCE (vertical list) — newest first
+// 5 — EXPERIENCE (vertical list) — newest first, each with a one-line summary
 export const experience: Experience = {
   index: '04 — Experience',
   items: [
-    { n: '01', role: 'Event Organizer', company: 'CEDT Innovation Summit', period: '2025' },
-    { n: '02', role: 'Frontend Developer Intern', company: 'Index Living Mall', period: '2024' },
-    { n: '03', role: 'Education Camp Organizer', company: 'BCOZ Camp', period: '2024' },
-    { n: '04', role: 'Participant', company: 'TOI Camp 2', period: '2022' },
+    {
+      n: '01',
+      role: 'Event Organizer',
+      company: 'CEDT Innovation Summit',
+      period: '2025',
+      description:
+        "Coordinated speakers, sponsors, and logistics for Chulalongkorn's largest student-run tech summit.",
+    },
+    {
+      n: '02',
+      role: 'Frontend Developer Intern',
+      company: 'Index Living Mall',
+      period: '2024',
+      description:
+        'Shipped an internal calendar app the whole team used — my first time building features in a professional Git workflow.',
+    },
+    {
+      n: '03',
+      role: 'Education Camp Organizer',
+      company: 'BCOZ Camp',
+      period: '2024',
+      description:
+        'Designed and ran multi-day activities for 50+ high-school students exploring computer engineering.',
+    },
+    {
+      n: '04',
+      role: 'Participant',
+      company: 'TOI Camp 2',
+      period: '2022',
+      description:
+        'Trained among Thailand’s top competitive programmers, where I learned to think harder rather than type faster.',
+    },
   ],
 }
 

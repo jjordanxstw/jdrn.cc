@@ -36,7 +36,8 @@ export interface Skills {
 export interface ProjectItem {
   n: string
   title: string
-  stack: string
+  description: string
+  technologies: string[]
   href: string | null
   image?: string
 }
@@ -51,6 +52,7 @@ export interface ExperienceItem {
   role: string
   company: string
   period: string
+  description: string
 }
 
 export interface Experience {
