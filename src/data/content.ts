@@ -51,14 +51,91 @@ export const skills: Skills = {
   groups: [
     {
       name: 'Frontend',
-      items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Flutter'],
+      items: [
+        'React',
+        'Next.js',
+        'TypeScript',
+        'JavaScript',
+        'HTML',
+        'CSS',
+        'Tailwind CSS',
+        'Three.js',
+        'Framer Motion',
+        'GSAP',
+        'VRM',
+        'Khavee SDK',
+        'Flutter',
+      ],
     },
     {
       name: 'Backend',
-      items: ['Node.js', 'Express', 'NestJS', 'PostgreSQL', 'MongoDB', 'REST APIs'],
+      items: [
+        'Node.js',
+        'Express',
+        'NestJS',
+        'PostgreSQL',
+        'MongoDB',
+        'OracleDB',        
+        'Supabase',
+        'Firebase',
+        'WebSocket',
+      ],
     },
-    { name: 'Tools', items: ['Git', 'Docker', 'Figma', 'Vercel', 'CI/CD', 'GitLab'] },
+    {
+      name: 'Tools',
+      items: [
+        'Git',
+        'Docker',
+        'Figma',
+        'Vercel',
+        'CI/CD',
+        'GitLab',
+        'Refine',
+        'Ant Design',
+        'Dart',
+      ],
+    },
   ],
+}
+
+// Canonical labels and small icons for technologies used across projects/skills.
+export const techMeta: Record<string, { label: string; icon?: string }> = {
+  'React': { label: 'React', icon: '⚛️' },
+  'Next.js': { label: 'Next.js', icon: '➡️' },
+  'TypeScript': { label: 'TypeScript', icon: '🟦' },
+  'JavaScript': { label: 'JavaScript', icon: '🟨' },
+  'HTML': { label: 'HTML' },
+  'CSS': { label: 'CSS' },
+  'Tailwind CSS': { label: 'Tailwind CSS' },
+  'Three.js': { label: 'Three.js' },
+  'Framer Motion': { label: 'Framer Motion' },
+  'GSAP': { label: 'GSAP' },
+  'VRM': { label: 'VRM' },
+  'Khavee SDK': { label: 'Khavee SDK' },
+  'Flutter': { label: 'Flutter' },
+  'Dart': { label: 'Dart' },
+  'Flutter Secure Storage': { label: 'Flutter Secure Storage' },
+  'Node.js': { label: 'Node.js' },
+  'Express': { label: 'Express' },
+  'NestJS': { label: 'NestJS' },
+  'PostgreSQL': { label: 'PostgreSQL' },
+  'MongoDB': { label: 'MongoDB' },
+  'Supabase': { label: 'Supabase' },
+  'Firebase': { label: 'Firebase' },
+  'REST APIs': { label: 'REST APIs' },
+  'WebSocket': { label: 'WebSocket' },
+  'AI/ML': { label: 'AI/ML' },
+  'Git': { label: 'Git' },
+  'Docker': { label: 'Docker' },
+  'Figma': { label: 'Figma' },
+  'Vercel': { label: 'Vercel' },
+  'CI/CD': { label: 'CI/CD' },
+  'GitLab': { label: 'GitLab' },
+  'Vite': { label: 'Vite' },
+  'Refine': { label: 'Refine' },
+  'Ant Design': { label: 'Ant Design' },
+  'Agile': { label: 'Agile' },
+  'SDLC': { label: 'SDLC' },
 }
 
 // 4 — WORK (horizontal gallery) — full tech stacks (from the previous portfolio) + 1-line copy
@@ -80,11 +157,20 @@ export const projects: Projects = {
       description:
         'Made AI avatars feel alive — integrating the Khavee SDK so virtual characters speak, move, and respond in real time.',
       technologies: ['Next.js', 'React', 'TypeScript', 'VRM', 'Three.js', 'Khavee SDK'],
-      href: null,
+      href: 'https://platform.khavee.ai',
       image: '/khavee.png',
     },
     {
       n: '03',
+      title: 'Meducation — Medical Learning Portal',
+      description:
+        'Production-grade monorepo for a medical learning platform: Next.js student app, Refine admin panel, and a NestJS API with shared TypeScript contracts.',
+      technologies: ['Next.js', 'React', 'NestJS', 'TypeScript', 'Vite', 'Refine', 'Supabase', 'PostgreSQL'],
+      href: 'https://github.com/jjordanxstw/Meducation',
+      image: '/meducation.png',
+    },
+    {
+      n: '04',
       title: 'Flutter Chat App',
       description:
         'A secure messaging app built from scratch — passcode auth, real-time conversations, and a web admin panel.',
@@ -100,7 +186,7 @@ export const projects: Projects = {
       image: '/chatapp.png',
     },
     {
-      n: '04',
+      n: '05',
       title: 'Chat Admin Dashboard',
       description:
         'Full control over the messaging platform — a Refine + Ant Design dashboard for users, activity, and data.',
@@ -109,16 +195,16 @@ export const projects: Projects = {
       image: '/users.png',
     },
     {
-      n: '05',
+      n: '06',
       title: 'PetBridge',
       description:
         'A marketplace where pet owners trade second-hand supplies — search, listings, and auth that feel effortless.',
       technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase'],
-      href: 'https://pet-bridge-care.vercel.app/',
+      href: 'https://pet-bridge-care.vercel.app',
       image: '/petbridge.png',
     },
     {
-      n: '06',
+      n: '07',
       title: 'Calendar Web App',
       description:
         'An internal calendar that replaced scattered spreadsheets for the team at Index Living Mall.',
@@ -127,7 +213,7 @@ export const projects: Projects = {
       image: '/calendar.webp',
     },
     {
-      n: '07',
+      n: '08',
       title: 'This Portfolio',
       description:
         'A living canvas to experiment with motion, 3D, and typographic storytelling — built to be proud of.',
@@ -144,33 +230,47 @@ export const experience: Experience = {
   items: [
     {
       n: '01',
+      role: 'Currently a Software Engineer at SolveServe Group',
+      company: 'SolveServe Group',
+      period: 'Dec 2025 - Present',
+      description: 'Created AI products and web platforms, collaborating across teams to ship features that matter.',
+    },
+    {
+      n: '02',
+      role: 'Backend Developer Intern',
+      company: 'Stream I.T. Consulting',
+      period: '18 May 2026 - 31 Jul 2026',
+      description: 'Developed and maintained backend services for various client projects, ensuring optimal performance and scalability.',
+    },
+    {
+      n: '03',
       role: 'Event Organizer',
       company: 'CEDT Innovation Summit',
-      period: '2025',
+      period: 'May 2025',
       description:
         "Coordinated speakers, sponsors, and logistics for Chulalongkorn's largest student-run tech summit.",
     },
     {
-      n: '02',
-      role: 'Frontend Developer Intern',
-      company: 'Index Living Mall',
-      period: '2024',
-      description:
-        'Shipped an internal calendar app the whole team used — my first time building features in a professional Git workflow.',
-    },
-    {
-      n: '03',
+      n: '04',
       role: 'Education Camp Organizer',
       company: 'BCOZ Camp',
-      period: '2024',
+      period: 'Dec 2025',
       description:
         'Designed and ran multi-day activities for 50+ high-school students exploring computer engineering.',
     },
     {
-      n: '04',
-      role: 'Participant',
+      n: '05',
+      role: 'Frontend Developer Intern',
+      company: 'Index Living Mall',
+      period: '13 May 2024 - 26 Jul 2024',
+      description:
+        'Shipped an internal calendar app the whole team used — my first time building features in a professional Git workflow.',
+    },
+    {
+      n: '06',
+      role: 'Participant — Thailand Olympiad in Informatics Camp',
       company: 'TOI Camp 2',
-      period: '2022',
+      period: 'Apr 2022',
       description:
         'Trained among Thailand’s top competitive programmers, where I learned to think harder rather than type faster.',
     },
