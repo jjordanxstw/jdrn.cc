@@ -7,14 +7,14 @@ export default function Nav() {
   const burgerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
-  // เปิดเมนูมือถือ → หยุด smooth scroll พื้นหลัง
+  // Opening the mobile menu — pause background smooth scrolling
   useEffect(() => {
     const l = getLenis()
     if (open) l?.stop()
     else l?.start()
   }, [open])
 
-  // a11y: เมื่อเมนูเปิด — โฟกัสลิงก์แรก, กัก Tab ไว้ในเมนู (focus trap), Esc เพื่อปิด
+  // a11y: when menu opens — focus first link, trap Tab inside the menu (focus trap), Esc closes
   useEffect(() => {
     if (!open) return
     const menu = menuRef.current

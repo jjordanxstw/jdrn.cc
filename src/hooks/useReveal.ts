@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-// เพิ่มคลาส .in ให้ลูก ๆ ที่มีคลาส .reveal เมื่อเลื่อนเข้ามาเห็น
 // Adds `.in` to descendant `.reveal` elements as they scroll into view.
 // (Under prefers-reduced-motion the CSS forces them visible regardless — see global.css.)
 export default function useReveal<T extends HTMLElement = HTMLElement>() {

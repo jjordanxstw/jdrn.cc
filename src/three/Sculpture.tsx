@@ -4,11 +4,11 @@ import * as THREE from 'three'
 import type { ModelDef } from '../types'
 
 /* ────────────────────────────────────────────────────────────
-   โมเดลจริง — meshopt-compressed .glb
-   - clone ต่อ slot (cached scene ใช้ซ้ำหลายที่ไม่ได้)
-   - center + normalize ให้สูง ~1 หน่วย (โมเดล scan มี origin/scale มั่ว)
-   - วัสดุถูกแปลงเป็นหินอ่อนขาวเพื่อคุมธีมขาวดำ
-   ──────────────────────────────────────────────────────────── */
+  Real models — meshopt-compressed .glb
+  - Clone per slot (drei's cached scene cannot be mutated/shared directly)
+  - Center + normalize so largest dimension ≈ 1 unit (scan origins/scales vary)
+  - Override material to flat white marble to enforce the monochrome theme
+  ──────────────────────────────────────────────────────────── */
 function GLBModel({ url, scale = 1 }: { url: string; scale?: number }) {
   // useGLTF(url, false): Draco off (no CDN), meshopt on (decoder bundled in three-stdlib).
   const { scene } = useGLTF(url, false)
@@ -52,9 +52,9 @@ function GLBModel({ url, scale = 1 }: { url: string; scale?: number }) {
 }
 
 /* ────────────────────────────────────────────────────────────
-   PLACEHOLDER — รูปทรงหินเหลี่ยม + เส้น sigil
-   ใช้เมื่อ url เป็น null (หรือเป็น fallback)
-   ──────────────────────────────────────────────────────────── */
+  PLACEHOLDER — faceted stone form + sigil lines
+  Used when `url` is null (fallback placeholder)
+  ──────────────────────────────────────────────────────────── */
 function Placeholder({ scale = 1 }: { scale?: number }) {
   return (
     <group scale={scale}>
@@ -62,7 +62,7 @@ function Placeholder({ scale = 1 }: { scale?: number }) {
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial color="#b7b4ac" roughness={0.5} metalness={0.05} flatShading />
       </mesh>
-      {/* เส้น wireframe บาง ๆ ให้ความรู้สึก engraved / cyber-sigil */}
+      {/* thin wireframe lines to read as engraved / cyber-sigil */}
       <mesh scale={1.001}>
         <icosahedronGeometry args={[1, 1]} />
         <meshBasicMaterial wireframe color="#ffffff" transparent opacity={0.08} />

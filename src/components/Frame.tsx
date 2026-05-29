@@ -1,5 +1,5 @@
-// กรอบ hairline + เครื่องหมาย registration ที่มุมจอ (technical / cyber-sigil)
-// + ออร์นาเมนต์มุมกอทิก 4 มุม ชิดขอบจอ (ใช้รูปซ้าย/ขวา แล้วพลิกแนวตั้งสำหรับมุมล่าง)
+// hairline frame + registration marks at the viewport corners (technical / cyber-sigil)
+// + gothic corner ornaments in the four corners (mirror/flip assets for bottom corners)
 export default function Frame() {
   return (
     <div className="frame" aria-hidden>

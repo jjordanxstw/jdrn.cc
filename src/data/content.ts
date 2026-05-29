@@ -1,6 +1,6 @@
 // ============================================================
-//  ข้อมูลทั้งหมดของเว็บ — แก้ที่ไฟล์นี้ที่เดียว
-//  All site content lives here. Components only render it.
+//  All site content — edit only this file for copy changes
+//  Components render values from here.
 // ============================================================
 import type {
   About,
@@ -15,12 +15,12 @@ import type {
 } from '../types'
 
 export const identity: Identity = {
-  wordmark: 'SK',
+  wordmark: 'Suttawit K.',
   name: 'Suttawit Kaewmuangfang',
-  role: 'Full-Stack Developer',
+  role: 'Software Engineer',
 }
 
-// เมนู — ต้องตรงกับ id ของ section (ตัวพิมพ์เล็ก)
+// Navigation labels — must match section ids (lowercased)
 export const nav = ['Index', 'About', 'Work', 'Contact'] as const
 
 // 1 — HERO (cinematic)
@@ -30,14 +30,14 @@ export const hero: Hero = {
   line2: 'that live on', // italic
   line3: 'the web.',
   name: 'Suttawit Kaewmuangfang',
-  role: 'Full-Stack Developer',
+  role: 'Software Engineer',
   meta: 'Chulalongkorn Engineering — Bangkok',
 }
 
-// 2 — ABOUT (slow atmospheric) — พื้นที่เล่าตัวตน/แนวคิด
+// 2 — ABOUT (slow atmospheric) — personal / concept area
 export const about: About = {
   index: '01 — About',
-  lede: ['From algorithms', 'to interfaces people', 'use.'], // คำสุดท้าย italic
+  lede: ['From algorithms', 'to interfaces people', 'use.'], // last word rendered italic
   body:
     'It started with late-night algorithms at the Thailand Olympiad in Informatics ' +
     'camp — the rush when logic finally clicks. That curiosity pulled me toward the web, ' +
@@ -180,7 +180,7 @@ export const experience: Experience = {
 // 6 — CONTACT (footer)
 export const contact: Contact = {
   index: '05 — Contact',
-  email: 'dansuttawit.dang@gmail.com',
+  email: 'contact@jdrn.cc',
   phone: '+66 65 461 2459',
   location: 'Bangkok, Thailand',
   line: 'dan4114',
@@ -193,12 +193,12 @@ export const contact: Contact = {
 
 // SEO — mirrored into index.html (kept here so content stays in one place)
 export const seo: Seo = {
-  title: 'Suttawit Kaewmuangfang — Full-Stack Developer',
+  title: 'Suttawit K.',
   description:
     'Computer engineering student and developer at SolveServe Group. I build web experiences that solve real problems — from AI avatars to secure chat apps.',
   keywords: [
     'Suttawit Kaewmuangfang',
-    'full-stack developer',
+    'software engineer',
     'react',
     'next.js',
     'three.js',
@@ -210,17 +210,17 @@ export const seo: Seo = {
 }
 
 // ============================================================
-//  โมเดล 3D — background เงียบ ๆ ทางขวา (ดู Rig.tsx / Sculpture.tsx)
+//  3D models — subtle background on the right (see Rig.tsx / Sculpture.tsx)
 //  Real meshopt-compressed sculptures. 3 crossfade slots; the angel
 //  bridges between the two psyche appearances. url:null → sigil placeholder.
 // ============================================================
 export const models: ModelDef[] = [
   { url: '/models/psyche.glb', scale: 1.60, label: 'Cupid & Psyche' },
   { url: '/models/angel.glb', scale: 1.75, label: 'Graveyard Angel' },
-  { url: '/models/psyche.glb', scale: 1.45, label: 'Cupid & Psyche' },
+  { url: '/models/female.glb', scale: 1.45, label: 'Cupid & Psyche' },
 ]
 
-// Gothic-window backdrop ที่อยู่ "หลัง" ประติมากรรมทุกตัว (ดู GothicWindow.tsx / Rig.tsx).
-// ไม่ใช่ slot crossfade — เป็นกรอบนิ่ง ๆ จาง ๆ ตัวเดียว; ประติมากรรมที่ crossfade อยู่ด้านหน้า
-// ใช้ตำแหน่งเดียวกันหมด จึงเห็นเป็น background ของแต่ละโมเดล. Placement tuned in GothicWindow.tsx.
+// Gothic-window backdrop rendered behind every sculpture (see GothicWindow.tsx / Rig.tsx).
+// Not a crossfade slot — a single static, subtle frame; crossfading sculptures appear in front.
+// Uses the same placement for all slots so it reads as the background for each model.
 export const backdropModelUrl = '/models/window.glb'

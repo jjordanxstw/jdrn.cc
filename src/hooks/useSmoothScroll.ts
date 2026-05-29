@@ -37,7 +37,7 @@ export default function useSmoothScroll() {
 
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
-    // เผื่อฟอนต์/เลย์เอาต์โหลดเสร็จช้า ค่อย refresh ตำแหน่ง pin
+    // In case fonts/layout finish loading slowly, refresh pin positions after short delays
     const t1 = setTimeout(refresh, 300)
     const t2 = setTimeout(refresh, 1200)
 

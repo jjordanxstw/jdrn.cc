@@ -1,7 +1,7 @@
 import useReveal from '../hooks/useReveal'
 import type { About } from '../types'
 
-// section ช้า/โล่ง — ข้อความติดอยู่กลางจอ (sticky) ขณะเลื่อนผ่าน
+// slow / airy section — lede stays centered and sticky while scrolling
 export default function Atmospheric({ data, id }: { data: About; id: string }) {
   const ref = useReveal<HTMLElement>()
   const ledeNodes = data.lede.map((part, i) =>

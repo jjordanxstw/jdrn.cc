@@ -42,7 +42,7 @@ export default function Gallery({ id }: { id: string }) {
       return () => tween.scrollTrigger?.kill()
     })
 
-    // MOBILE or reduced-motion: ปัดแนวนอนแบบ native + อัปเดตตัวนับ
+    // MOBILE or reduced-motion: native horizontal swipe + update counter
     mm.add('(max-width: 720px), (prefers-reduced-motion: reduce)', () => {
       const el = pin.current
       if (!el) return

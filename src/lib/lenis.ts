@@ -1,4 +1,4 @@
-// เก็บ Lenis instance ตัวเดียวไว้ให้ Nav เรียกใช้ scrollTo (เลื่อน smooth ทั้งไป/กลับ)
+// Store a single Lenis instance for `Nav` to call `scrollTo` (smooth scroll both ways).
 // ⚠️ INVARIANT: navbar smooth-scroll relies on this single shared instance.
 import type Lenis from 'lenis'
 

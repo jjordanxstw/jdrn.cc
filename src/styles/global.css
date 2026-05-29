@@ -1,6 +1,6 @@
 /* ============================================================
    ATELIER NOIR — monochrome design system (v2)
-   แก้ สี / ฟอนต์ / ระยะขอบ ได้ที่ :root ด้านล่างนี้ที่เดียว
+  Edit colors / fonts / spacing at the :root below
    ============================================================ */
 :root {
   --noir: #08080a;
@@ -37,7 +37,7 @@ body {
   color: var(--noir);
 }
 
-/* canvas อยู่หลังสุด ไม่กินคลิก */
+/* canvas is rendered at the back and must not capture clicks */
 canvas {
   touch-action: auto;
 }
@@ -186,7 +186,7 @@ a {
   bottom: var(--pad);
   right: var(--pad);
 }
-/* ออร์นาเมนต์มุมกอทิก — ชิดขอบจอ (ไม่เว้นระยะ); กว้างปรับตามจอ สูง auto คงสัดส่วน */
+/* gothic corner ornaments — flush with viewport edges; width responsive, height auto */
 .frame .corner {
   position: absolute;
   width: clamp(52px, 7.5vw, 128px);
@@ -205,7 +205,7 @@ a {
 .frame .corner-bl {
   bottom: 0;
   left: 0;
-  transform: scaleY(-1); /* พลิกแนวตั้งให้ส่วนโค้งไปอยู่มุมล่าง */
+  transform: scaleY(-1); /* flip vertically so the curve points into the bottom corner */
 }
 .frame .corner-br {
   bottom: 0;
@@ -619,7 +619,7 @@ a {
   .burger {
     display: flex;
   }
-  /* gallery: ปัดแนวนอนแบบ native แทนการ pin */
+  /* gallery: use native horizontal swipe instead of pin on small screens */
   .gallery .pin {
     height: auto;
     overflow-x: auto;
@@ -643,7 +643,7 @@ a {
   .gallery .head {
     position: absolute;
   }
-  /* atmospheric สั้นลงนิดบนมือถือ */
+  /* slightly shorten atmospheric section on mobile */
   .atmo {
     height: 160vh;
   }
@@ -652,7 +652,7 @@ a {
   }
 }
 
-/* จอเตี้ย: กัน hero ล้น */
+/* short viewports: prevent hero overflow */
 @media (max-height: 680px) and (min-width: 721px) {
   .hero .display {
     font-size: clamp(3rem, 8vw, 7rem);
@@ -660,7 +660,7 @@ a {
 }
 
 /* ============================================================
-   3 — SKILLS (grid, อ่านง่าย, ชิดซ้ายเหลือพื้นที่ขวาให้โมเดล)
+  3 — SKILLS (grid, readable, left-aligned to leave right space for the model)
    ============================================================ */
 .skills {
   position: relative;
@@ -792,7 +792,7 @@ a {
   color: var(--bone);
 }
 
-/* ---- responsive: text-heavy sections บนมือถือ ---- */
+/* ---- responsive: text-heavy sections on mobile ---- */
 @media (max-width: 720px) {
   .skills-grid {
     grid-template-columns: 1fr;

@@ -6,15 +6,15 @@ import { backdropModelUrl } from '../data/content'
 import { scrollState } from '../lib/scrollState'
 
 /* ────────────────────────────────────────────────────────────
-   ⚠️ TUNING — gothic-window backdrop (อยู่ "หลัง" ประติมากรรม)
-   กรอบหน้าต่างนิ่ง ๆ ไม่หมุน (ต่างจาก Slot ที่หมุน) จาง ๆ ไม่บังข้อความ.
-   - ค่าทั้งหมดเป็น stage-local (อยู่ใน <group> เดียวกับ Slot ใน Rig)
-   ──────────────────────────────────────────────────────────── */
-const WINDOW_SCALE = 3.2 // โมเดล normalize เป็น ~1 หน่วย → ขยายให้กรอบโอบประติมากรรม (~1.6u)
-const WINDOW_POS = { x: 0, y: -0.2, z: -1.0 } // ถอยหลัง slot (z ลบมากกว่า) ให้อยู่ข้างหลัง
-const WINDOW_ROT_Y = 0 // หันเข้าหากล้อง; ปรับถ้า "หน้า" ของ glb ไม่ใช่ +z
-const WINDOW_OPACITY = 0.4 // ความทึบฐาน (คูณ scrollState.dim อีกที → เบาลงตามจอ); ต่ำกว่าประติมากรรมให้ถอยเป็นฉากหลัง
-const WINDOW_COLOR = '#c7c4bc' // หินอ่อนโทนเข้มกว่าประติมากรรมเล็กน้อย เพื่อให้ถอยไปเป็นฉากหลัง
+  ⚠️ TUNING — gothic-window backdrop (renders behind sculptures)
+  The window frame is static (does not rotate like the Slots), subtle and non-blocking.
+  - All values are stage-local (same <group> as the Slots in Rig)
+  ──────────────────────────────────────────────────────────── */
+const WINDOW_SCALE = 3.2 // normalize → scale up so the frame wraps the sculpture (~1.6u)
+const WINDOW_POS = { x: 0, y: -0.2, z: -1.0 } // positioned behind the slots (more negative z)
+const WINDOW_ROT_Y = 0 // face the camera; adjust if GLB forward isn't +z
+const WINDOW_OPACITY = 0.4 // base opacity (multiplied by scrollState.dim per-viewport)
+const WINDOW_COLOR = '#c7c4bc' // marble tone slightly darker than sculptures so it reads as background
 
 /**
  * Single static gothic-window frame rendered behind the crossfading sculpture slots.
