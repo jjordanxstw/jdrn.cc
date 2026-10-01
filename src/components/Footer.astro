@@ -1,0 +1,25 @@
+---
+import { contact, identity, sculpture } from '../data/site'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="wrap mt-28 pb-10">
+  <div class="col border-t border-rule pt-4 text-[0.9rem] leading-relaxed text-graphite">
+    <p>
+      {identity.name}, {year}. Set in Newsreader and JetBrains Mono, built with Astro, no tracking.
+      Sculpture: {sculpture.caption} <a href={sculpture.creditHref}>The Met</a>, public domain.
+    </p>
+    <p class="mt-2">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <span class="mx-2" aria-hidden="true">
+        /
+      </span>
+      <a href={contact.github}>GitHub</a>
+      <span class="mx-2" aria-hidden="true">
+        /
+      </span>
+      <a href={contact.linkedin}>LinkedIn</a>
+    </p>
+  </div>
+</footer>

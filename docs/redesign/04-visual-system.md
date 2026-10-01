@@ -65,18 +65,20 @@ lots of negative space, coarse visible pixels (dither computed at ⅓ resolution
 **Source image** (pick one, see open questions):
 - A. Render the existing `models-src/cupid_and_psyche.glb` headlessly (Playwright is already a dev dep)
   under a single hard key light. That keeps continuity with v1, but **needs the model's license checked**.
-- B. **CC0 photo** from The Met Open Access (e.g. Canova, *Perseus with the Head of Medusa*). No license
-  risk.
+- B. **CC0 photo** from The Met Open Access. No license risk. **Chosen:** Augustus Saint-Gaudens,
+  *Victory* (1892–1903), accession 17.90.1, cropped to the head and wing.
 
 **Pipeline:** `scripts/dither.mjs` (sharp) → grayscale, levels, crop →
 1. static Atkinson-dithered 1-bit PNG (target < 30 KB). This is the default and the reduced-motion,
    no-JS and mobile version.
 2. a small grayscale source (≈ 360px) for the interactive canvas.
 
-**Interaction:** on pointer devices, a ~2 KB vanilla TS island redraws with an **ordered (Bayer 8×8)**
-dither whose threshold is biased by cursor distance, so the marble "develops" finer detail around the
-cursor and falls back to the coarse Atkinson look when the cursor leaves. Runs only on `pointermove`
-via rAF, pauses when offscreen (IntersectionObserver), and does nothing on touch or reduced-motion.
+**Interaction (as built):** a magnifying **loupe**. The static image is a 360×480 Atkinson dither shown 1:1.
+On hover (fine pointers only) a 720×960 dither is loaded lazily, and a 56px lens shows it at 2×
+magnification, so the grain stays the same size while the detail doubles: "look closer and there is
+more". The lens edge is itself dithered with a Bayer mask. On first load the image "develops" in Bayer
+order (600ms), which is skipped under reduced motion. Dark theme draws ink pixels in `--ink`, giving a
+white-on-black negative.
 
 ## Signature 2: annotation mode ("show the reasoning")
 

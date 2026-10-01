@@ -1,0 +1,96 @@
+---
+title: Meducation
+headline: Three apps, one contract, zero budget
+kind: Private study portal for medical students
+summary: A students-only portal with 194 student accounts. Three apps share one contract, and it runs through exam season on free tiers.
+year: 2026
+role: Solo engineer
+team: Solo
+status: In use, 194 student accounts.
+stack:
+  - NestJS 11
+  - Next.js 16, NextAuth, React Query
+  - Vite, Refine, Ant Design
+  - Supabase PostgreSQL
+  - pnpm monorepo
+  - Vercel, Render
+order: 2
+links:
+  - label: Source on GitHub
+    href: https://github.com/jjordanxstw/Meducation
+glance:
+  problem: Medical students needed one private place to share and review exam-prep resources, with separate student and admin experiences and no budget for infrastructure.
+  role: Solo engineer. Architecture, API, both front ends, database and deploys.
+  decision: One shared contracts package for types and error codes, so the three apps can't drift apart silently.
+  outcome: In use by 194 student accounts, running entirely on Supabase, Render and Vercel free tiers.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Note from '../../components/Note.astro'
+import { meducation } from '../../data/diagrams'
+
+## A small audience with sharp peaks
+
+The portal belongs to one medical school's students and is private to them. Students share video and
+document links before exams and review what others have shared. Admins curate it. Today it has **194
+student accounts**.
+
+<Note>
+  The school isn't named on purpose. The portal is private to its students, so the case study is
+  about the engineering, not the audience.
+</Note>
+
+For most of the year the traffic is quiet. Before an exam, it all arrives at once. The system has to
+handle that peak on infrastructure that costs nothing.
+
+## Constraints
+
+- **One engineer**, studying full-time.
+- **Zero budget.** Supabase Free, Render Free and Vercel Hobby.
+- **Two very different users.** Many students with low privilege; a few admins who can change what
+  everyone sees.
+
+## The decisions that matter
+
+<Decision
+  title="Contracts are a package, not a convention"
+  considered="Copy the types into each app, or generate them from the database."
+  chose="One shared package holds the types, DTO-aligned interfaces and an error catalog. The Next.js student app, the Refine admin and the NestJS API all import it."
+  because="When the API changes shape, the front ends fail to compile instead of failing in front of a student. Error codes mean the same thing in every app."
+  cost="Every cross-app change starts in the shared package, and all three apps move together."
+/>
+
+<Decision
+  title="Two threat levels, two auth models"
+  considered="One sign-in flow for everyone."
+  chose="Students sign in with OAuth through NextAuth. Admins use a password, a short-lived JWT and rotating refresh tokens, with one active admin session enforced against the database (students may hold three). Auth routes are rate-limited."
+  because="A stolen admin session can change what every student sees. A stolen student session can't."
+  cost="Two session systems to build, test and keep secure."
+/>
+
+<Note>
+  The cost row is in every decision on purpose. A decision without a cost is usually a preference.
+</Note>
+
+<Decision
+  title="The schema lives in git, in order"
+  considered="Edit tables in the Supabase dashboard."
+  chose="Ordered SQL migrations tracked in a migrations table, with scripts to apply, inspect, reset and seed. Retention functions delete expired refresh tokens and old auth-audit rows."
+  because="Schema history is deterministic and reviewable. On a free-tier database, a token table that grows forever is a slow outage."
+  cost="Slower for quick experiments; every change needs a migration."
+/>
+
+<Diagram spec={meducation} />
+
+## Built for the exam-week peak
+
+Low average traffic with short bursts favours fewer, cheaper requests over more servers. Session checks
+on the student app are cached so navigation doesn't hit the API every time. Responses are compressed,
+and the API standardizes validation, errors and request tracing, so a problem during exam week can be
+traced from one log line.
+
+## Where it stands
+
+It's in use by 194 student accounts and costs nothing to run. Because the compiler enforces the
+contract, not memory, a breaking change between the apps shows up as a type error before it ships.

@@ -1,0 +1,269 @@
+---
+import type { DiagramSpec } from '../data/diagrams'
+
+interface Props {
+  spec: DiagramSpec
+}
+const { spec } = Astro.props
+const { w, h } = spec.node
+const byId = new Map(spec.nodes.map((n) => [n.id, n]))
+
+// Clip the centre-to-centre line to each box's border (plus a small gap for the arrowhead).
+function anchor(cx: number, cy: number, dx: number, dy: number, gap: number) {
+  const t = Math.min(
+    dx === 0 ? Infinity : (w / 2 + gap) / Math.abs(dx),
+    dy === 0 ? Infinity : (h / 2 + gap) / Math.abs(dy),
+  )
+  return [cx + dx * t, cy + dy * t]
+}
+
+const edges = spec.edges.map((e) => {
+  const a = byId.get(e.from)
+  const b = byId.get(e.to)
+  if (!a || !b) throw new Error(`Diagram ${spec.id}: unknown node in edge ${e.id}`)
+  const ax = a.x + w / 2
+  const ay = a.y + h / 2
+  const bx = b.x + w / 2
+  const by = b.y + h / 2
+  const [x1, y1] = anchor(ax, ay, bx - ax, by - ay, 2)
+  const [x2, y2] = anchor(bx, by, ax - bx, ay - by, 6)
+  return { ...e, x1, y1, x2, y2 }
+})
+
+const titleId = `diagram-${spec.id}-title`
+const markerId = `arrow-${spec.id}`
+const flowsJson = JSON.stringify(spec.flows)
+const adjacency = JSON.stringify(spec.edges.map((e) => [e.id, e.from, e.to]))
+---
+
+<figure class="diagram" data-diagram data-flows={flowsJson} data-edges={adjacency}>
+  <div class="controls js-only" role="group" aria-label="Walk through a flow">
+    {spec.flows.map((flow) => (
+      <button type="button" class="chip" data-flow={flow.id} aria-pressed="false">
+        {flow.name}
+      </button>
+    ))}
+  </div>
+
+  <div class="canvas">
+    <svg viewBox={`0 0 ${spec.width} ${spec.height}`} role="group" aria-labelledby={titleId}>
+      <title id={titleId}>{spec.title}</title>
+      <defs>
+        <marker
+          id={markerId}
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L8,4 L0,8 z" class="arrowhead"></path>
+        </marker>
+      </defs>
+      {edges.map((e) => (
+        <line
+          data-edge={e.id}
+          class:list={['edge', { dashed: e.dashed }]}
+          x1={e.x1.toFixed(1)}
+          y1={e.y1.toFixed(1)}
+          x2={e.x2.toFixed(1)}
+          y2={e.y2.toFixed(1)}
+          marker-end={`url(#${markerId})`}
+        />
+      ))}
+      {spec.nodes.map((n) => (
+        <g
+          class="node"
+          data-node={n.id}
+          transform={`translate(${n.x} ${n.y})`}
+          tabindex="0"
+          role="button"
+          aria-pressed="false"
+        >
+          <rect width={w} height={h} />
+          <text class="label" x="12" y="24">
+            {n.label}
+          </text>
+          <text class="sub" x="12" y="42">
+            {n.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <div class="stepper js-only" hidden data-stepper>
+    <p class="step-text" aria-live="polite" data-step-text></p>
+    <div class="step-nav">
+      <button type="button" class="chip" data-step="-1">
+        Previous step
+      </button>
+      <span class="mono tabular text-graphite" data-step-count></span>
+      <button type="button" class="chip" data-step="1">
+        Next step
+      </button>
+      <button type="button" class="chip" data-step-reset>
+        Show all
+      </button>
+    </div>
+  </div>
+
+  <figcaption class="mono text-graphite">
+    {spec.title}{' '}
+    <span class="js-only hint">Hover a box, or pick a flow above to step through it.</span>
+  </figcaption>
+
+  <details class="mono">
+    <summary>Text description of this diagram</summary>
+    {spec.flows.map((flow) => (
+      <div class="mt-3">
+        <p class="font-semibold">{flow.name}</p>
+        <ol>
+          {flow.steps.map((s) => (
+            <li>{s.text}</li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </details>
+</figure>
+
+<style>
+  .diagram {
+    margin: 2.5rem 0;
+    max-width: var(--measure);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .canvas {
+    overflow-x: auto;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1rem 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+    font-family: var(--font-mono);
+  }
+  .edge {
+    stroke: var(--ink);
+    stroke-width: 1.25;
+    transition: opacity 150ms;
+  }
+  .edge.dashed {
+    stroke-dasharray: 4 3;
+  }
+  .edge.on {
+    stroke-width: 2.25;
+  }
+  .arrowhead {
+    fill: var(--ink);
+  }
+  .node {
+    cursor: pointer;
+    transition: opacity 150ms;
+    outline: none;
+  }
+  .node rect {
+    fill: var(--wash);
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+  .node .label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+  .node .sub {
+    font-size: 11.5px;
+    fill: var(--graphite);
+  }
+  .node:focus-visible rect {
+    stroke-width: 3;
+  }
+  .node.hot rect {
+    fill: var(--ink);
+  }
+  .node.hot .label,
+  .node.hot .sub {
+    fill: var(--paper);
+  }
+  .diagram[data-lit] .node:not(.on),
+  .diagram[data-lit] .edge:not(.on) {
+    opacity: 0.18;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    min-height: 2rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .stepper {
+    margin-top: 0.75rem;
+  }
+  .stepper[hidden] {
+    display: none;
+  }
+  .step-text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    min-height: 3em;
+  }
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+  }
+  details {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--graphite);
+  }
+  details summary {
+    cursor: pointer;
+  }
+  details ol {
+    list-style: decimal;
+    padding-left: 1.2rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .edge,
+    .node {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountDiagram } from '../scripts/diagram'
+  document.querySelectorAll<HTMLElement>('[data-diagram]').forEach(mountDiagram)
+</script>

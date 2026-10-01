@@ -13,6 +13,9 @@ looking like a component-library template.
 | 2026-10-02 | Visual | Paper & ink: neutral near-white, true black, no accent, light default + dark toggle |
 | 2026-10-02 | Signatures | Annotation mode ("why?" margin notes) · interactive system diagrams · 1-bit dithered sculpture (Pinterest-style) |
 | 2026-10-02 | Not chosen | ⌘K command palette |
+| 2026-10-02 | Sculpture | Saint-Gaudens, *Victory* (The Met, CC0), replacing v1 .glb models of unknown licence |
+| 2026-10-02 | Loupe | Interactive dither = 2× magnifying loupe (more detail, same grain) instead of a cursor-biased Bayer threshold |
+| 2026-10-02 | Cut | Diagram thumbnails on home rows (Chanel rule: home stays text-only besides the sculpture) |
 | 2026-10-02 | Title | "Software Engineer". Read senior, don't claim it (see 02) |
 
 ## Documents
@@ -23,20 +26,29 @@ looking like a component-library template.
 | [02-positioning-and-narrative.md](02-positioning-and-narrative.md) | The one clear problem, narrative arc, keep/cut list |
 | [03-ux-ia.md](03-ux-ia.md) | Sitemap, wireframes, case-study template, scanning + a11y rules |
 | [04-visual-system.md](04-visual-system.md) | Tokens, type, grid, the three signatures, anti-default review |
-| [05-content-draft.md](05-content-draft.md) | Draft copy for every page (with `[?]` gaps) |
+| [05-content-draft.md](05-content-draft.md) | Locked content decisions (copy now lives in code) |
 | [06-implementation-plan.md](06-implementation-plan.md) | Phases 0–7, structure, deps, verification checklist, new invariants |
-| [07-open-questions.md](07-open-questions.md) | **Your turn**: facts needed before building |
+| [07-open-questions.md](07-open-questions.md) | Questions + your answers |
 | [resume-new.md](resume-new.md) | One-page resume rewrite for Canva |
 
 ## Status
 
 - [x] Phase 0: plan
-- [ ] Phase 1: content lock (needs answers to 07)
-- [ ] Phase 2: scaffold & teardown
-- [ ] Phase 3: home + about
-- [ ] Phase 4: case studies + annotation mode
-- [ ] Phase 5: diagrams + 1-bit sculpture
-- [ ] Phase 6: polish (SEO, OG, a11y, perf)
-- [ ] Phase 7: verify & ship (PR → main, tag `v1-noir`)
+- [x] Phase 1: content lock (answers in 07, decisions in 05, resume final)
+- [x] Phase 2: scaffold & teardown
+- [x] Phase 3: home + about
+- [x] Phase 4: case studies + annotation mode
+- [x] Phase 5: diagrams + 1-bit sculpture
+- [x] Phase 6: polish (SEO, OG, a11y, perf)
+- [x] Phase 7: verified; `v1-noir` tagged on main (local). **PR not opened, nothing pushed**:
+      waiting for the owner's review. See "Open items" below.
+
+## Open items for the owner
+
+- Check the inferred month in "full-time from August 2026" (site + resume).
+- Check your Stream I.T. internship agreement for an NDA before OIC is named publicly.
+- Replace `public/resume.pdf` with the new Canva export of `resume-new.md`.
+- Review the drafted principles on `/about`. They're written from your work; make sure they sound like you.
+- When ready: `git push -u origin refactor/redesign` and open the PR (and push the `v1-noir` tag).
 
 Resume a session with: *"Continue docs/redesign, phase N."*

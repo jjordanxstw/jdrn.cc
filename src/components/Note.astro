@@ -1,0 +1,24 @@
+---
+// A "// why:" annotation. Hidden until annotation mode is on (header "Why?" button, or A).
+// Floats into the margin column on wide screens; `inline` keeps it in the flow
+// (for content that already sits in the margin, like the hero figure).
+interface Props {
+  inline?: boolean
+}
+const { inline = false } = Astro.props
+---
+
+<aside class:list={['note', { 'note-inline': inline }]} aria-label="Design note">
+  <slot />
+</aside>
+
+<style>
+  @media (min-width: 1100px) {
+    :global(:root[data-annotate]) .note-inline {
+      float: none;
+      width: auto;
+      max-width: 360px;
+      margin: 1rem 0 0;
+    }
+  }
+</style>

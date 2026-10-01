@@ -1,0 +1,249 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Note from '../components/Note.astro'
+import Sculpture from '../components/Sculpture.astro'
+import { closing, contact, experience, hero, toolbox, workIntro } from '../data/site'
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
+---
+
+<Base>
+  <section class="wrap hero" aria-label="Introduction">
+    <div class="hero-text">
+      <h1 class="statement">{hero.statement}</h1>
+      <Note inline>{hero.note}</Note>
+      <p class="now">{hero.now}</p>
+    </div>
+    <div class="hero-figure">
+      <Sculpture />
+    </div>
+  </section>
+
+  <section id="work" class="wrap section" aria-labelledby="work-title">
+    <div class="col">
+      <h2 id="work-title" class="section-title">
+        Selected work
+      </h2>
+      <Note>{workIntro.note}</Note>
+      <ul class="work-list">
+        {work.map((entry) => (
+          <li class="work-row">
+            <h3 class="work-title">
+              <a href={`/work/${entry.id}`}>{entry.data.title}</a>
+              <span class="work-year tabular">{entry.data.year}</span>
+            </h3>
+            <p class="work-kind">
+              {entry.data.kind}. {entry.data.role}.
+            </p>
+            <p class="work-summary">{entry.data.summary}</p>
+            <p class="work-link">
+              <a href={`/work/${entry.id}`}>Read the {entry.data.title} case study</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap section" aria-labelledby="experience-title">
+    <div class="col">
+      <h2 id="experience-title" class="section-title">
+        Experience
+      </h2>
+      <Note>{experience.note}</Note>
+      <ol class="roles">
+        {experience.items.map((role) => (
+          <li class="role">
+            <p class="role-period tabular">{role.period}</p>
+            <div>
+              <h3 class="role-title">
+                {role.title}, {role.orgHref ? <a href={role.orgHref}>{role.org}</a> : role.org}
+              </h3>
+              {role.context && <p class="role-context">{role.context}</p>}
+              <p class="role-summary">{role.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-[1rem] text-graphite">
+        B.Eng. Computer Engineering and Digital Technology, Chulalongkorn University, 2023–2026.
+        Before that, the <a href="/about">Thailand Olympiad in Informatics camp</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="toolbox" class="wrap section" aria-labelledby="toolbox-title">
+    <div class="col">
+      <h2 id="toolbox-title" class="section-title">
+        Toolbox
+      </h2>
+      <Note>{toolbox.note}</Note>
+      <dl class="toolbox">
+        {toolbox.items.map((item) => (
+          <div>
+            <dt>{item.term}</dt>
+            <dd>{item.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap section" aria-labelledby="contact-title">
+    <div class="col">
+      <h2 id="contact-title" class="section-title">
+        Contact
+      </h2>
+      <p class="text-[1.35rem] leading-snug">{closing.line}</p>
+      <p class="mt-4 text-[1.35rem] leading-snug">
+        Write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+      <p class="mt-6">
+        <a href={contact.github}>GitHub</a>
+        <span class="mx-2 text-graphite" aria-hidden="true">
+          /
+        </span>
+        <a href={contact.linkedin}>LinkedIn</a>
+        <span class="mx-2 text-graphite" aria-hidden="true">
+          /
+        </span>
+        <a href={contact.resume}>Résumé (PDF)</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 3rem;
+  }
+  .statement {
+    font-size: clamp(1.8rem, 1.15rem + 2.2vw, 2.6rem);
+    line-height: 1.16;
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    text-wrap: pretty;
+  }
+  .now {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    color: var(--graphite);
+  }
+  @media (min-width: 1000px) {
+    .hero {
+      grid-template-columns: minmax(0, var(--measure)) 360px;
+      column-gap: var(--gap);
+      align-items: start;
+      padding-top: 5rem;
+    }
+    .hero-text {
+      padding-top: 2.5rem;
+    }
+  }
+  /* Wide screens: the figure keeps the margin column's left edge and runs past the page frame. */
+  @media (min-width: 1240px) {
+    .hero {
+      grid-template-columns: minmax(0, var(--measure)) var(--side);
+    }
+    .hero-figure {
+      width: 360px;
+    }
+  }
+
+  .work-list {
+    display: grid;
+    gap: 2.75rem;
+  }
+  .work-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+  .work-title a {
+    text-decoration: none;
+  }
+  .work-title a:hover,
+  .work-title a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .work-year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--graphite);
+  }
+  .work-kind {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    color: var(--graphite);
+  }
+  .work-summary {
+    margin-top: 0.6rem;
+    font-size: 1.15rem;
+  }
+  .work-link {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .roles {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .role {
+    display: grid;
+    gap: 0.25rem;
+  }
+  @media (min-width: 640px) {
+    .role {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  .role-period {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 2.1;
+    color: var(--graphite);
+  }
+  .role-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .role-context {
+    font-size: 1rem;
+    color: var(--graphite);
+  }
+  .role-summary {
+    margin-top: 0.3rem;
+  }
+
+  .toolbox > div {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toolbox > div:first-child {
+    padding-top: 0;
+  }
+  @media (min-width: 640px) {
+    .toolbox > div {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  .toolbox dt {
+    font-weight: 600;
+  }
+</style>

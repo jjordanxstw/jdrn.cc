@@ -1,0 +1,60 @@
+---
+// One engineering decision, written as a tradeoff rather than a feature.
+interface Props {
+  title: string
+  considered: string
+  chose: string
+  because: string
+  cost: string
+}
+const { title, considered, chose, because, cost } = Astro.props
+const rows = [
+  ['Considered', considered],
+  ['Chose', chose],
+  ['Because', because],
+  ['Cost', cost],
+] as const
+---
+
+<div class="decision">
+  <h3>{title}</h3>
+  <dl>
+    {rows.map(([term, detail]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    ))}
+  </dl>
+  <slot />
+</div>
+
+<style>
+  .decision {
+    margin-top: 2.25rem;
+  }
+  .decision h3 {
+    margin: 0 0 0.6rem;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.35rem 0;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 2.2;
+    color: var(--graphite);
+  }
+  dl > div:nth-child(2) dd {
+    font-weight: 600;
+  }
+  @media (max-width: 480px) {
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

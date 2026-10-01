@@ -1,0 +1,31 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import CaseStudy from '../../layouts/CaseStudy.astro'
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }))
+}
+
+interface Props {
+  entry: CollectionEntry<'work'>
+  next: CollectionEntry<'work'>
+}
+
+const { entry, next } = Astro.props
+const { Content } = await render(entry)
+// Count prose and component props alike (decisions are written as props); skip imports and markup.
+const words = (entry.body ?? '')
+  .replace(/^import .*$/gm, ' ')
+  .replace(/<\/?[A-Za-z]+|\/?>|[A-Za-z]+=|[{}`*_|#="-]/g, ' ')
+  .split(/\s+/)
+  .filter(Boolean)
+const minutes = Math.max(1, Math.round(words.length / 230))
+---
+
+<CaseStudy entry={entry} minutes={minutes} next={next.id === entry.id ? undefined : next}>
+  <Content />
+</CaseStudy>
