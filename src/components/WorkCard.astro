@@ -1,0 +1,165 @@
+---
+// A whole-card link: the title's link is stretched over the card, so the card is one obvious,
+// single tab stop with a real accessible name ("ARTHEN case study"), not a nest of links.
+import { Picture } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import Icon from './Icon.astro'
+import TechChip from './TechChip.astro'
+
+interface Props {
+  entry: CollectionEntry<'work'>
+  eager?: boolean
+}
+const { entry, eager = false } = Astro.props
+const d = entry.data
+const href = `/work/${entry.id}`
+---
+
+<article class="card">
+  <div class="cover">
+    <Picture
+      src={d.cover}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[400, 560, 720, 960, 1280]}
+      sizes="(min-width: 860px) 28rem, calc(100vw - 2.5rem)"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  <div class="body">
+    <p class="kicker">
+      <span>{d.kind}</span>
+      <span class="year tabular">{d.year}</span>
+    </p>
+    <h3 class="title">
+      <a href={href} class="stretched">
+        {d.title}
+        <span class="sr-only"> case study</span>
+      </a>
+    </h3>
+    <p class="role">{d.role}</p>
+    <p class="summary">{d.summary}</p>
+    <ul class="chips" aria-label="Main technologies">
+      {d.stack.slice(0, 6).map((name) => (
+        <TechChip name={name} />
+      ))}
+    </ul>
+    <p class="cta" aria-hidden="true">
+      Read the case study <Icon name="ArrowRight" size={16} class="arrow" />
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--paper);
+    transition: border-color 160ms ease;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--ink);
+  }
+  .card:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .cover {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--wash);
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 400ms ease;
+  }
+  .card:hover .cover :global(img) {
+    transform: scale(1.02);
+  }
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+  .kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+  .year {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .title {
+    margin-top: 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .role {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    color: var(--graphite);
+  }
+  .summary {
+    margin-top: 0.75rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-weight: 500;
+  }
+  .card:hover .cta {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .cta :global(.arrow) {
+    transition: transform 160ms ease;
+  }
+  .card:hover .cta :global(.arrow) {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover :global(img),
+    .cta :global(.arrow) {
+      transition: none;
+    }
+    .card:hover .cover :global(img) {
+      transform: none;
+    }
+  }
+</style>

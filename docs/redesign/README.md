@@ -16,6 +16,10 @@ looking like a component-library template.
 | 2026-10-02 | Sculpture | Saint-Gaudens, *Victory* (The Met, CC0), replacing v1 .glb models of unknown licence |
 | 2026-10-02 | Loupe | Interactive dither = 2× magnifying loupe (more detail, same grain) instead of a cursor-biased Bayer threshold |
 | 2026-10-02 | Cut | Diagram thumbnails on home rows (Chanel rule: home stays text-only besides the sculpture) |
+| 2026-10-02 | Fonts | Geist + Geist Mono replace Newsreader + JetBrains Mono (owner: cleaner, easier to read) |
+| 2026-10-02 | Imagery | Real product screenshots in full colour, monochrome tech/social icons, company logo marks, Khavee screenshot |
+| 2026-10-02 | Stack | Grouped Stack section with logos and "used in" evidence + project filter; replaces the prose Toolbox |
+| 2026-10-02 | UX | Round-2 audit, 15 fixes ([08-ux-audit.md](08-ux-audit.md)) |
 | 2026-10-02 | Title | "Software Engineer". Read senior, don't claim it (see 02) |
 
 ## Documents
@@ -29,6 +33,7 @@ looking like a component-library template.
 | [05-content-draft.md](05-content-draft.md) | Locked content decisions (copy now lives in code) |
 | [06-implementation-plan.md](06-implementation-plan.md) | Phases 0–7, structure, deps, verification checklist, new invariants |
 | [07-open-questions.md](07-open-questions.md) | Questions + your answers |
+| [08-ux-audit.md](08-ux-audit.md) | UX audit, round 2: findings and fixes |
 | [resume-new.md](resume-new.md) | One-page resume rewrite for Canva |
 
 ## Status

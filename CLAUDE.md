@@ -8,13 +8,13 @@ explaining **why** rather than listing **what**. Design rationale and the full p
 ## Stack
 
 Astro 7 (static output) + Tailwind CSS v4 (`@tailwindcss/vite`) + MDX. Vanilla TypeScript
-`<script>` islands — **no UI framework runtime**. Fonts self-hosted via Fontsource (Newsreader,
-JetBrains Mono). Deployed on Vercel (`vercel.json`, `cleanUrls`).
+`<script>` islands — **no UI framework runtime**. Fonts self-hosted via Fontsource (Geist,
+Geist Mono). Icons: Simple Icons (brands) + Lucide (UI), inlined at build time. Deployed on Vercel (`vercel.json`, `cleanUrls`).
 
 ## Commands
 
 ```bash
-npm run dev            # http://localhost:4321
+npm run dev            # http://localhost:4321 (tests use a preview on :4322)
 npm run build          # astro check + astro build (must stay warning-free)
 npm run preview        # serve dist/ on :4321
 npm run check          # astro check (types for .astro/.ts/.mdx)
@@ -24,6 +24,7 @@ npm run knip           # unused files / deps / exports — must be clean
 npm test               # Playwright: smoke, interactions, axe a11y (needs a build first)
 npm run assets:sculpture   # rebuild the 1-bit sculpture PNGs (scripts/dither.mjs)
 npm run assets:og          # rebuild public/og.png (scripts/og.mjs)
+npm run assets:logos -- <dir>  # company logos → single-colour masks in public/logos
 ```
 
 ## Where things live
@@ -31,8 +32,11 @@ npm run assets:og          # rebuild public/og.png (scripts/og.mjs)
 - Site copy (single source of truth): `src/data/site.ts`
 - Case studies: `src/content/work/*.mdx` (schema in `src/content.config.ts`)
 - Diagram data: `src/data/diagrams.ts`, rendered by `src/components/Diagram.astro`
+- Tech stack (groups, icons, where each tool was used): `src/data/tech.ts`
+- Screenshots: `src/assets/work/<project>/*.webp`, `src/assets/experience/*.webp` (optimized by `astro:assets`)
+- Icons: `src/components/Icon.astro` (`si:<slug>` = Simple Icons, otherwise a Lucide name)
 - Tokens (color, fonts, layout widths): top of `src/styles/global.css`
-- Client behaviour: `src/scripts/{ui,diagram,loupe}.ts`
+- Client behaviour: `src/scripts/{ui,diagram,loupe,lightbox}.ts`
 - Pages: `src/pages/{index,about,404}.astro`, `src/pages/work/[slug].astro`
 
 ## Invariants — keep these true
@@ -44,22 +48,29 @@ npm run assets:og          # rebuild public/og.png (scripts/og.mjs)
 3. **No scroll hijacking.** No smooth-scroll library, no pinned or scroll-scrubbed sections.
 4. **Motion budget:** one load moment (the sculpture "develops"); everything else answers user input.
    All of it is skipped under `prefers-reduced-motion`.
-5. **No accent color.** Emphasis = inversion (`--ink` ↔ `--paper`). Hierarchy comes from type and
-   space. A new color needs a written reason in `docs/redesign/04-visual-system.md`.
+5. **No accent color in the UI.** Emphasis = inversion (`--ink` ↔ `--paper`). Icons and company
+   logos are single-colour and follow `--ink`. Product screenshots are the one place full colour is
+   allowed, because they show the real product.
 6. **JS budget < 10 KB gzipped per page**, vanilla TS only. Adding a UI framework needs a reason.
 7. **Every decorative visual has a caption and credit; every diagram has a text equivalent**
    (`<details>` in `Diagram.astro`).
 8. **Annotations (`<Note>`) explain decisions**, never repeat the content. Hidden by default; the
-   header "Why?" button or the `A` key reveals them.
-9. **Image rights:** only public-domain / CC0 or owned images. The sculpture is Saint-Gaudens,
+   header **Notes** switch or the `A` key reveals them.
+9. **Image rights:** only public-domain / CC0, owned, or the owner's own product screenshots.
+   Screenshots come from local builds with seed data and say so in the caption. Brand logos identify
+   tools and employers only. The sculpture is Saint-Gaudens,
    _Victory_, The Met 17.90.1 (CC0). The v1 `.glb` models had unknown licences and were removed —
    do not reintroduce them (`models-src/` stays gitignored).
-10. **Private work stays private:** ARTHEN's repo is private — describe its design in prose and
-    diagrams, no code excerpts. Meducation's school is not named.
+10. **Private work stays private:** ARTHEN's repo is private, so describe its design in prose, diagrams
+    and screenshots, with no code excerpts. Meducation's school is not named, and its screenshot is cropped to
+    remove the school name.
+11. **Stack evidence is real:** every `usedIn` in `src/data/tech.ts` must be a place the tool was
+    actually used.
 
 ## Accessibility (must keep passing)
 
 - `npm test` runs axe (WCAG 2.2 AA) on every page in light and dark with notes on — 0 violations.
-- Toggles are real `<button aria-pressed>`; diagram nodes are focusable and keyboard-operable.
+- The Notes control is a real `role="switch"` with `aria-checked`; filter chips and diagram flows use
+  `aria-pressed`; diagram nodes are focusable and keyboard-operable; screenshots open in a native `<dialog>`.
 - Theme + annotation preferences are applied by the inline script in `Base.astro` before paint;
   `localStorage` access is always wrapped in try/catch.

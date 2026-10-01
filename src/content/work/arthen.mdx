@@ -9,12 +9,23 @@ team: Two founders. I built all of the software; my co-founder runs brand, produ
 status: Live in production behind a holding page while the first samples are made.
 stack:
   - TypeScript
-  - Hono on Cloudflare Workers
-  - Next.js 16 (OpenNext)
-  - Vite, React 19, TanStack
-  - PostgreSQL 17, Drizzle, Hyperdrive
-  - Better Auth, R2, KV
-  - Turborepo, Vitest, Sentry
+  - Hono
+  - Cloudflare Workers
+  - PostgreSQL
+  - Drizzle
+  - Next.js
+  - React
+  - Vite
+  - TanStack
+  - Neon
+  - Better Auth
+  - Turborepo
+  - Vitest
+  - Sentry
+  - GitHub Actions
+cover: ../../assets/work/arthen/cover.webp
+coverAlt: ARTHEN storefront gate. A pixel-art temple with columns, a moon and a great stone wing, with the shop menu on the left.
+coverCaption: The storefront opens on a gate, a menu the way a game opens. Local build with seed data.
 order: 1
 glance:
   problem: Limited drops sell out in minutes, and payment is a bank transfer that a person checks later. Every oversold unit is a refund and an apology to someone who already paid.
@@ -25,7 +36,13 @@ glance:
 
 import Decision from '../../components/Decision.astro'
 import Diagram from '../../components/Diagram.astro'
+import Figure from '../../components/Figure.astro'
 import Note from '../../components/Note.astro'
+import dashboard from '../../assets/work/arthen/dashboard.webp'
+import holding from '../../assets/work/arthen/holding.webp'
+import orders from '../../assets/work/arthen/orders.webp'
+import pay from '../../assets/work/arthen/pay.webp'
+import product from '../../assets/work/arthen/product.webp'
 import { arthen } from '../../data/diagrams'
 
 ## A drop is a concurrency problem dressed as a shop
@@ -46,6 +63,13 @@ claim the last unit, one of them pays for something that doesn't exist.
 The second requirement was quieter. The brand plans to grow to 20–50 products, card payments, stocked
 inventory and customer accounts over three to five years. **Launching small could not mean rebuilding
 later.**
+
+<Figure
+  src={product}
+  wide
+  alt="ARTHEN product page for Varuna Pants: pre-order price, size buttons with XXL crossed out, and a progress bar reading 17 of 40 pieces reserved."
+  caption="A pre-order product page. '17 of 40 pieces reserved' is the same counter the SQL function guards, and the crossed-out XXL is a quota that reached its limit. Local build with seed data."
+/>
 
 ## Four constraints shaped everything
 
@@ -73,12 +97,26 @@ later.**
 The test that matters fires 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a
 stock of 10. Exactly 10 succeed, every run.
 
+<Figure
+  src={dashboard}
+  wide
+  alt="ARTHEN admin dashboard: orders today, revenue this drop, one slip to review, and per-size bars of claimed units against each size's quota."
+  caption="The admin dashboard reads the same counters: claimed per size against each quota, with the slips that need a person surfaced first. Seed data."
+/>
+
 <Decision
   title="The ledger is the truth; counters are a cache"
   considered="Increment and decrement stock columns directly."
   chose="Every inventory change writes a movement row in the same transaction. Every order status change goes through one state-machine check and is guarded by the status it expects to move from."
   because="When a number looks wrong, the ledger says why. And a race that tries to move an order twice fails loudly instead of counting twice."
   cost="More rows per order, and a stricter write path for every future feature."
+/>
+
+<Figure
+  src={orders}
+  wide
+  alt="ARTHEN admin orders list with ten orders, each in a different status from awaiting payment to refunded, with slip review state per order."
+  caption="Every status in this list was reached through the state machine. No code path writes a status directly. Seed data, with one order in every status."
 />
 
 <Decision
@@ -95,6 +133,12 @@ stock of 10. Exactly 10 succeed, every run.
   chose="The cron reads a watermark from KV and touches Postgres only when a hold has actually expired. A closed shop answers every request from KV, without a single query."
   because="The naive cron alone would wake the database 288 times a day, spending most of the free compute allowance on doing nothing."
   cost="Two places that hold state. A daily unconditional sweep covers the case where a KV write is lost."
+/>
+
+<Figure
+  src={holding}
+  alt="ARTHEN holding page: the logo, 'we are updating', an email sign-up field and a password link, on black."
+  caption="The 'close the shop' holding page, the one visitors see today (rendered from a local build). While the shop is closed, every request is answered from KV without a database query."
 />
 
 <Diagram spec={arthen} />
@@ -123,6 +167,13 @@ bounded four ways: a cap on units per order, a cap on open unpaid orders per ema
 rate limit per IP, and an optional bot challenge. The idempotent expiry job releases anything past its
 window. Payment pages also require a random per-order token, so guessing sequential order numbers only
 returns uniform 404s.
+
+<Figure
+  src={pay}
+  wide
+  alt="ARTHEN payment page for order PO-261002-0001: amount due, a reservation countdown, a PromptPay QR code, transfer steps and a slip upload area."
+  caption="A pending order's payment page. The QR is generated per request, the countdown is the reservation's hold, and the page opens only with the order's random token. Seed data with a dev account, not a real one."
+/>
 
 ## Where it stands
 

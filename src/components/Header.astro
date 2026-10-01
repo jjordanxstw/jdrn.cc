@@ -1,73 +1,296 @@
 ---
-import { identity, nav } from '../data/site'
+import Icon from './Icon.astro'
+import { contact, identity, nav } from '../data/site'
+
+const path = Astro.url.pathname.replace(/\.html$/, '')
 ---
 
-<header class="wrap">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-6 pb-4">
-    <a href="/" class="font-semibold no-underline tracking-[-0.005em]">
-      {identity.name}
-    </a>
-    <nav aria-label="Primary" class="flex items-baseline gap-x-5 text-[1rem]">
-      {nav.map((item) => (
-        <a href={item.href}>{item.label}</a>
-      ))}
-      <span class="flex items-baseline gap-x-2 js-only">
-        <button
-          type="button"
-          class="toggle"
-          data-annotate-toggle
-          aria-pressed="false"
-          title="Show the reasoning behind this page (A)"
-        >
-          Why?<span class="count" data-note-count></span>
-        </button>
-        <button type="button" class="toggle" data-theme-toggle aria-label="Switch to dark theme">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <circle
-              cx="8"
-              cy="8"
-              r="6.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.2"
-            ></circle>
-            <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path>
-          </svg>
-        </button>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand">
+      <span class="monogram" aria-hidden="true">
+        S
       </span>
+      <span class="brand-name">{identity.name}</span>
+      <span class="brand-short">{identity.short}</span>
+    </a>
+
+    <nav aria-label="Primary" class="nav">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
     </nav>
+
+    <div class="actions">
+      <a
+        class="icon-btn social"
+        href={contact.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub profile (opens in a new tab)"
+        title="GitHub"
+      >
+        <Icon name="si:github" size={17} />
+      </a>
+      <a
+        class="icon-btn social"
+        href={contact.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn profile (opens in a new tab)"
+        title="LinkedIn"
+      >
+        <Icon name="linkedin" size={16} />
+      </a>
+      <button
+        type="button"
+        class="switch js-only"
+        role="switch"
+        aria-label="Notes"
+        aria-checked="false"
+        data-annotate-toggle
+        title="Show the reasoning behind this page (shortcut: A)"
+      >
+        <span class="track" aria-hidden="true">
+          <span class="thumb"></span>
+        </span>
+        <span class="switch-label">Notes</span>
+      </button>
+      <button
+        type="button"
+        class="icon-btn js-only"
+        data-theme-toggle
+        aria-label="Switch to dark theme"
+        title="Switch theme"
+      >
+        <Icon name="Moon" size={17} class="moon" />
+        <Icon name="Sun" size={17} class="sun" />
+      </button>
+      <a class="resume" href={contact.resume}>
+        <Icon name="Download" size={15} />
+        Résumé
+      </a>
+    </div>
   </div>
 </header>
 
 <style>
-  .toggle {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    line-height: 1;
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 900px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+    }
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.5rem;
+    min-height: 3.75rem;
+    padding-block: 0.6rem;
+  }
+  .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    min-height: 2rem;
-    padding: 0 0.55rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    cursor: pointer;
-    transition:
-      background-color 120ms,
-      color 120ms,
-      border-color 120ms;
+    gap: 0.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
   }
-  .toggle:hover {
-    border-color: var(--ink);
-  }
-  .toggle[aria-pressed='true'] {
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 6px;
     background: var(--ink);
     color: var(--paper);
-    border-color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
   }
-  .count:not(:empty)::before {
-    content: '·';
-    margin-right: 0.3rem;
-    opacity: 0.6;
+  .nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.9375rem;
+    order: 3;
+    width: 100%;
+  }
+  .nav a {
+    color: var(--graphite);
+    text-decoration: none;
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-underline-offset: 0.4em;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+  @media (min-width: 900px) {
+    .nav {
+      order: 0;
+      width: auto;
+      margin-left: 1rem;
+    }
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 6px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--wash);
+  }
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .switch:hover {
+    background: var(--wash);
+  }
+  .track {
+    position: relative;
+    width: 1.9rem;
+    height: 1.1rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    transition: background-color 160ms ease;
+  }
+  .thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(1.1rem - 6px);
+    height: calc(1.1rem - 6px);
+    border-radius: 999px;
+    background: var(--ink);
+    transition: transform 160ms ease;
+  }
+  .switch[aria-checked='true'] .track {
+    background: var(--ink);
+  }
+  .switch[aria-checked='true'] .thumb {
+    background: var(--paper);
+    transform: translateX(0.8rem);
+  }
+  .resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    margin-left: 0.25rem;
+    padding: 0 0.85rem;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .resume:hover {
+    opacity: 0.85;
+  }
+  /* The theme icon shows the theme you would switch to. */
+  .icon-btn :global(.sun) {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .icon-btn :global(.sun) {
+    display: inline-block;
+  }
+  :global(:root[data-theme='dark']) .icon-btn :global(.moon) {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .icon-btn :global(.sun) {
+      display: inline-block;
+    }
+    :global(:root:not([data-theme='light'])) .icon-btn :global(.moon) {
+      display: none;
+    }
+  }
+  .brand-short {
+    display: none;
+  }
+  /* Phones: row 1 = name, theme, résumé; row 2 = nav + Notes. Socials live in the hero and footer. */
+  @media (max-width: 560px) {
+    .brand-name,
+    .social {
+      display: none;
+    }
+    .brand-short {
+      display: inline;
+    }
+    .actions {
+      display: contents;
+    }
+    .brand {
+      order: 0;
+      margin-right: auto;
+    }
+    [data-theme-toggle] {
+      order: 1;
+    }
+    .resume {
+      order: 2;
+    }
+    .nav {
+      order: 3;
+      width: auto;
+      gap: 0.9rem;
+      font-size: 0.875rem;
+    }
+    .switch {
+      order: 4;
+      margin-left: auto;
+      padding: 0 0.25rem;
+    }
+    .bar {
+      gap: 0.5rem 0.75rem;
+    }
+  }
+  @media (max-width: 345px) {
+    .bar {
+      padding-inline: 1rem;
+    }
+    .switch-label {
+      display: none;
+    }
+    .nav {
+      gap: 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track,
+    .thumb {
+      transition: none;
+    }
   }
 </style>

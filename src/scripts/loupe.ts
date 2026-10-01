@@ -73,14 +73,24 @@ export function mountLoupe(frame: HTMLElement) {
   let lens: { x: number; y: number } | null = null
   let dirty: [number, number, number, number] | null = null
 
-  async function ensureLo() {
-    if (lo) return lo
-    lo = await bits(img!)
-    canvas!.width = lo.w * 2
-    canvas!.height = lo.h * 2
-    frameData = ctx!.createImageData(canvas!.width, canvas!.height)
-    paintBase()
+  async function loadLo() {
+    lo ??= await bits(img!)
+    // Resizing a canvas clears it, so only do it once.
+    if (canvas!.width !== lo.w * 2) {
+      canvas!.width = lo.w * 2
+      canvas!.height = lo.h * 2
+    }
     return lo
+  }
+
+  // The 2× base layer is only needed by the loupe, so it is built on first hover, not on load.
+  async function ensureLo() {
+    const l = await loadLo()
+    if (!frameData) {
+      frameData = ctx!.createImageData(canvas!.width, canvas!.height)
+      paintBase()
+    }
+    return l
   }
 
   function paintBase() {
@@ -108,33 +118,38 @@ export function mountLoupe(frame: HTMLElement) {
   }
 
   // ---- One-time develop: pixels appear in Bayer order --------------------------------------
+  // Drawn at 1× on a small offscreen canvas, only newly revealed pixels per frame, then scaled
+  // up without smoothing. Keeps every frame well under a millisecond of work.
   async function develop() {
-    const l = await ensureLo()
-    const W = canvas!.width
-    const H = canvas!.height
-    const out = ctx!.createImageData(W, H)
+    const l = await loadLo()
+    const off = document.createElement('canvas')
+    off.width = l.w
+    off.height = l.h
+    const octx = off.getContext('2d')
+    if (!octx) return
+    const small = octx.createImageData(l.w, l.h)
+    const order: number[] = []
+    for (let i = 0; i < l.on.length; i++) if (l.on[i]) order.push(i)
+    order.sort((a, b) => bayer(a % l.w, (a / l.w) | 0) - bayer(b % l.w, (b / l.w) | 0))
+    let shown = 0
+    ctx!.imageSmoothingEnabled = false
     frame.dataset.active = ''
     const start = performance.now()
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / DEVELOP_MS)
-      const eased = 1 - Math.pow(1 - t, 2)
-      out.data.fill(0)
-      for (let y = 0; y < l.h; y++)
-        for (let x = 0; x < l.w; x++) {
-          if (!l.on[y * l.w + x] || bayer(x, y) > eased) continue
-          for (let dy = 0; dy < 2; dy++)
-            for (let dx = 0; dx < 2; dx++) {
-              const i = ((y * 2 + dy) * W + x * 2 + dx) * 4
-              out.data[i] = ink[0]
-              out.data[i + 1] = ink[1]
-              out.data[i + 2] = ink[2]
-              out.data[i + 3] = 255
-            }
-        }
-      ctx!.putImageData(out, 0, 0)
+      const target = Math.round((1 - Math.pow(1 - t, 2)) * order.length)
+      for (; shown < target; shown++) {
+        const i = order[shown] * 4
+        small.data[i] = ink[0]
+        small.data[i + 1] = ink[1]
+        small.data[i + 2] = ink[2]
+        small.data[i + 3] = 255
+      }
+      octx.putImageData(small, 0, 0)
+      ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
+      ctx!.drawImage(off, 0, 0, canvas!.width, canvas!.height)
       if (t < 1) requestAnimationFrame(step)
       else {
-        ctx!.putImageData(frameData!, 0, 0)
         frame.dataset.done = ''
         delete frame.dataset.active
       }

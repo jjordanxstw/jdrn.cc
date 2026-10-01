@@ -20,8 +20,9 @@ export const contact = {
 
 export const nav = [
   { label: 'Work', href: '/#work' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Stack', href: '/#stack' },
   { label: 'About', href: '/about' },
-  { label: 'Résumé', href: contact.resume },
 ] as const
 
 export const hero = {
@@ -33,7 +34,6 @@ export const hero = {
 
 export const sculpture = {
   src: '/sculpture/victory-1bit.png',
-  source: '/sculpture/victory-gray.png',
   width: 600,
   height: 800,
   caption: 'Augustus Saint-Gaudens, Victory, 1892–1903.',
@@ -50,26 +50,40 @@ export interface Role {
   title: string
   org: string
   orgHref?: string
+  /** Single-colour mask from scripts/logos.mjs */
+  logo?: string
+  /** Percentage of the logo tile the mark fills (default 78). */
+  logoFill?: number
   period: string
   context?: string
   summary: string
+  /** Screenshot under the role, in src/assets/experience */
+  image?: { file: 'khavee'; alt: string; caption: string }
 }
 
 export const experience: { note: string; items: Role[] } = {
-  note: 'Each line says what the work was for, not which tools were open. Tools are in the toolbox below.',
+  note: 'Each line says what the work was for, not which tools were open. Tools are in the stack below.',
   items: [
     {
       title: 'Software Engineer',
       org: 'SolveServe Group',
       orgHref: 'https://solveserve.group',
+      logo: '/logos/solveserve.png',
       period: 'Dec 2025 – now',
       context: 'Part-time while finishing my degree, full-time from August 2026.',
       summary:
         'One of three engineers on Khavee AI, a web platform for real-time AI avatars. I work on both sides: the Next.js interface, where 3D VRM characters are animated from the Khavee SDK’s speech and motion, and the backend APIs and database migrations behind it.',
+      image: {
+        file: 'khavee',
+        alt: 'Khavee AI sign-in page with a full-body 3D anime-style avatar standing beside the form.',
+        caption: 'Khavee AI. The avatar is a VRM model rendered and animated in the browser.',
+      },
     },
     {
       title: 'Backend Developer Intern',
       org: 'Stream I.T. Consulting',
+      orgHref: 'https://www.stream.co.th',
+      logo: '/logos/stream.png',
       period: 'May – Jul 2026',
       summary:
         'Built REST endpoints and Oracle DB migrations in NestJS for a system delivered to Thailand’s Office of Insurance Commission, across 4 of the project’s 5 sprints. I turned Figma designs into API contracts the frontend could build on.',
@@ -77,33 +91,12 @@ export const experience: { note: string; items: Role[] } = {
     {
       title: 'Frontend Developer Intern',
       org: 'Index Living Mall',
+      orgHref: 'https://www.indexlivingmall.com',
+      logo: '/logos/index.png',
+      logoFill: 100,
       period: 'May – Jul 2024',
       summary:
         'Replaced spreadsheet-based staff scheduling with an internal React calendar app. My first production code in a review-and-merge workflow.',
-    },
-  ],
-}
-
-export const toolbox: { note: string; items: { term: string; detail: string }[] } = {
-  note: 'A logo wall shows how many things I have touched. A reason shows what I would pick for your problem.',
-  items: [
-    {
-      term: 'Day to day',
-      detail: 'TypeScript end to end: React and Next.js in front, Hono or NestJS behind.',
-    },
-    {
-      term: 'Data',
-      detail:
-        'PostgreSQL first. Anything that must stay correct under concurrency is written in SQL; Drizzle or Supabase for the rest.',
-    },
-    {
-      term: 'Runtime',
-      detail: 'Cloudflare Workers with Hyperdrive, R2 and KV, or Vercel. Docker for local parity.',
-    },
-    {
-      term: 'Habits',
-      detail:
-        'Zod at every boundary, a test for every invariant, migrations in version control, and a short “deliberately not built” list.',
     },
   ],
 }

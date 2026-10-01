@@ -37,25 +37,23 @@ themeButton?.addEventListener('click', () => {
 prefersDark.addEventListener('change', syncThemeButton)
 syncThemeButton()
 
-// ---- Annotation mode ("Why?") -----------------------------------
-const annotateButton = document.querySelector<HTMLButtonElement>('[data-annotate-toggle]')
+// ---- Annotation mode ("Notes" switch, or the A key) -------------------------
+const annotateSwitch = document.querySelector<HTMLButtonElement>('[data-annotate-toggle]')
 const noteCount = document.querySelectorAll('.note').length
 
 function setAnnotate(on: boolean) {
   if (on) root.dataset.annotate = ''
   else delete root.dataset.annotate
-  annotateButton?.setAttribute('aria-pressed', String(on))
+  annotateSwitch?.setAttribute('aria-checked', String(on))
   store('annotate', on ? '1' : '0')
 }
 
-if (annotateButton) {
+if (annotateSwitch) {
   if (noteCount === 0) {
-    annotateButton.hidden = true
+    annotateSwitch.hidden = true
   } else {
-    const count = annotateButton.querySelector('[data-note-count]')
-    if (count) count.textContent = String(noteCount)
-    annotateButton.setAttribute('aria-pressed', String('annotate' in root.dataset))
-    annotateButton.addEventListener('click', () => setAnnotate(!('annotate' in root.dataset)))
+    annotateSwitch.setAttribute('aria-checked', String('annotate' in root.dataset))
+    annotateSwitch.addEventListener('click', () => setAnnotate(!('annotate' in root.dataset)))
   }
 }
 
@@ -65,4 +63,21 @@ document.addEventListener('keydown', (event) => {
   const target = event.target as HTMLElement | null
   if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
   setAnnotate(!('annotate' in root.dataset))
+})
+
+// ---- Copy email -----------------------------------------------------------------
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+  const label = button.querySelector<HTMLElement>('[data-copy-label]')
+  const initial = label?.textContent ?? ''
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '')
+      if (label) label.textContent = 'Copied'
+    } catch {
+      if (label) label.textContent = 'Copy failed'
+    }
+    setTimeout(() => {
+      if (label) label.textContent = initial
+    }, 1800)
+  })
 })

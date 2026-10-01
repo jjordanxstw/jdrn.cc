@@ -29,6 +29,7 @@ npm run dev        # http://localhost:4321
 ## Editing content
 
 - Site copy: `src/data/site.ts`
+- Tech stack (groups, icons, where each was used): `src/data/tech.ts`
 - Case studies: `src/content/work/*.mdx`. Frontmatter is validated by `src/content.config.ts`.
   Use `<Decision>` for tradeoffs, `<Note>` for "why" annotations, `<Diagram spec={…} />` for
   system diagrams (data in `src/data/diagrams.ts`).
@@ -36,8 +37,8 @@ npm run dev        # http://localhost:4321
 
 ## Design
 
-Paper and ink: two values, no accent color, emphasis by inversion. Newsreader for reading,
-JetBrains Mono for engineering commentary. The one image is Augustus Saint-Gaudens' _Victory_
+Paper and ink: two values, no accent color in the UI, emphasis by inversion. Set in Geist and
+Geist Mono. Brand icons from Simple Icons, UI icons from Lucide. Product screenshots stay in full colour. The one image is Augustus Saint-Gaudens' _Victory_
 (The Metropolitan Museum of Art, 17.90.1, public domain, CC0 image), dithered to 1-bit at build time.
 On pointer devices a loupe shows a 2× dither under the cursor.
 
