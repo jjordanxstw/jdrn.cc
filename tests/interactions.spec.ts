@@ -1,21 +1,17 @@
 import { expect, test } from '@playwright/test'
 
-test('notes switch toggles with click and the A key, and persists', async ({ page }) => {
-  await page.goto('/')
-  const notes = page.getByRole('switch', { name: 'Notes' })
-  const note = page.locator('.note').first()
-  await expect(note).toBeHidden()
-
-  await notes.click()
-  await expect(notes).toHaveAttribute('aria-checked', 'true')
-  await expect(note).toBeVisible()
-
-  await page.reload()
-  await expect(page.locator('.note').first()).toBeVisible()
-
-  await page.keyboard.press('a')
-  await expect(page.locator('.note').first()).toBeHidden()
-  await expect(notes).toHaveAttribute('aria-checked', 'false')
+test('Why notes show on case studies only, always visible', async ({ page }) => {
+  for (const route of ['/work/arthen', '/work/meducation']) {
+    await page.goto(route)
+    const notes = page.locator('.note')
+    expect(await notes.count()).toBeGreaterThan(0)
+    await expect(notes.first()).toBeVisible()
+  }
+  for (const route of ['/', '/about']) {
+    await page.goto(route)
+    await expect(page.locator('.note')).toHaveCount(0)
+  }
+  await expect(page.getByRole('switch')).toHaveCount(0)
 })
 
 test('theme toggle switches and persists', async ({ page }) => {

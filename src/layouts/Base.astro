@@ -26,7 +26,8 @@ const ogImage = new URL(seo.ogImage, Astro.site)
     <meta name="author" content={identity.name} />
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- No custom icon: browsers show their default. The empty data URI also stops a /favicon.ico 404. -->
+    <link rel="icon" href="data:," />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
@@ -38,7 +39,7 @@ const ogImage = new URL(seo.ogImage, Astro.site)
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Theme + annotation preference before first paint (no flash). -->
+    <!-- Theme preference before first paint (no flash). -->
     <script is:inline>
       ;(function () {
         const root = document.documentElement
@@ -46,9 +47,8 @@ const ogImage = new URL(seo.ogImage, Astro.site)
         try {
           const theme = localStorage.getItem('theme')
           if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
-          if (localStorage.getItem('annotate') === '1') root.dataset.annotate = ''
         } catch {
-          /* storage unavailable: fall back to system theme, notes off */
+          /* storage unavailable: fall back to the system theme */
         }
       })()
     </script>

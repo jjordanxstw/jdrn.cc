@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro'
-import Note from '../components/Note.astro'
 import { contact, sculpture } from '../data/site'
 ---
 
@@ -28,10 +27,6 @@ import { contact, sculpture } from '../data/site'
       </p>
 
       <h2>How I work</h2>
-      <Note>
-        Principles are only worth listing if each one shows up in the work. Each of these has a
-        matching decision in a case study.
-      </Note>
       <ul>
         <li>
           <strong>Write down what must never happen, then make it impossible</strong> rather than
@@ -62,13 +57,13 @@ import { contact, sculpture } from '../data/site'
 
       <h2>About this site</h2>
       <p>
-        It's built to be read in thirty seconds and studied in five minutes. Press <kbd>A</kbd>, or
-        the “Notes” switch in the header, and the page shows the reasoning behind its own layout in
-        the margin. It's static HTML from Astro, set in Geist and Geist Mono, with a few kilobytes
-        of script and no tracking.
+        It's built to be read in thirty seconds and studied in five minutes. The case studies put
+        the reasoning behind each architecture decision in the margin, next to the decision itself.
+        It's static HTML from Astro, set in Geist and Geist Mono, with a few kilobytes of script and
+        no tracking.
       </p>
       <p>
-        The only image is {sculpture.caption} {sculpture.credit} It's dithered to one bit, black or
+        The sculpture is {sculpture.caption} {sculpture.credit} It's dithered to one bit, black or
         white, the same two values as the rest of the page.{' '}
         <a href={sculpture.creditHref}>See the original at The Met.</a>
       </p>
@@ -83,12 +78,5 @@ import { contact, sculpture } from '../data/site'
     font-weight: 400;
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  kbd {
-    font-family: var(--font-mono);
-    font-size: 0.8em;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0 0.3em;
   }
 </style>

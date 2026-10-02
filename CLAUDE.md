@@ -54,8 +54,10 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 6. **JS budget < 10 KB gzipped per page**, vanilla TS only. Adding a UI framework needs a reason.
 7. **Every decorative visual has a caption and credit; every diagram has a text equivalent**
    (`<details>` in `Diagram.astro`).
-8. **Annotations (`<Note>`) explain decisions**, never repeat the content. Hidden by default; the
-   header **Notes** switch or the `A` key reveals them.
+8. **"Why" notes appear only on case-study pages, always visible, and only for architecture
+   reasoning.** Put them on a decision with `<Decision why="…">` (margin on wide screens, after the
+   decision on phones), or use a standalone `<Note>` after the paragraph it explains. No notes on the
+   home or About page, and no toggle.
 9. **Image rights:** only public-domain / CC0, owned, or the owner's own product screenshots.
    Screenshots come from local builds with seed data and say so in the caption. Brand logos identify
    tools and employers only. The sculpture is Saint-Gaudens,
@@ -69,8 +71,7 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 
 ## Accessibility (must keep passing)
 
-- `npm test` runs axe (WCAG 2.2 AA) on every page in light and dark with notes on — 0 violations.
-- The Notes control is a real `role="switch"` with `aria-checked`; filter chips and diagram flows use
-  `aria-pressed`; diagram nodes are focusable and keyboard-operable; screenshots open in a native `<dialog>`.
+- `npm test` runs axe (WCAG 2.2 AA) on every page in light and dark — 0 violations.
+- Filter chips and diagram flows use `aria-pressed`; diagram nodes are focusable and keyboard-operable; screenshots open in a native `<dialog>`.
 - Theme + annotation preferences are applied by the inline script in `Base.astro` before paint;
   `localStorage` access is always wrapped in try/catch.

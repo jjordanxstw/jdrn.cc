@@ -2,7 +2,6 @@
 // Grouped stack with evidence: every tool says where it was used, and the filter answers the
 // question a reviewer actually has ("what did he use on ARTHEN?").
 import Icon from './Icon.astro'
-import Note from './Note.astro'
 import { evidenceLabel, places, stack } from '../data/tech'
 
 const total = stack.reduce((n, g) => n + g.items.length, 0)
@@ -17,10 +16,6 @@ const total = stack.reduce((n, g) => n + g.items.length, 0)
       What I reach for, grouped by layer. Each tool lists where I used it in production or in the
       work above.
     </p>
-    <Note inline>
-      Logos help you scan; the "used in" line is the evidence. Filter by project to see a whole
-      stack at once.
-    </Note>
   </div>
 
   <div class="filters js-only" role="group" aria-label="Filter tools by project">

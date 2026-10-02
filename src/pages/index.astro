@@ -4,11 +4,10 @@ import Base from '../layouts/Base.astro'
 import CompanyLogo from '../components/CompanyLogo.astro'
 import Figure from '../components/Figure.astro'
 import Icon from '../components/Icon.astro'
-import Note from '../components/Note.astro'
 import Sculpture from '../components/Sculpture.astro'
 import StackSection from '../components/StackSection.astro'
 import WorkCard from '../components/WorkCard.astro'
-import { closing, contact, experience, hero, identity, workIntro } from '../data/site'
+import { closing, contact, experience, hero, identity } from '../data/site'
 import khavee from '../assets/experience/khavee.webp'
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
@@ -29,7 +28,6 @@ const flagship = work[0]
         </span>
       </p>
       <h1 class="statement">{hero.statement}</h1>
-      <Note inline>{hero.note}</Note>
       <p class="now">{hero.now}</p>
       <div class="ctas">
         {flagship && (
@@ -58,7 +56,6 @@ const flagship = work[0]
       <h2 id="work-title" class="section-title">
         Selected work
       </h2>
-      <Note inline>{workIntro.note}</Note>
     </div>
     <div class="work-grid">
       {work.map((entry, i) => (
@@ -72,7 +69,6 @@ const flagship = work[0]
       <h2 id="experience-title" class="section-title">
         Experience
       </h2>
-      <Note inline>{experience.note}</Note>
       <ol class="roles">
         {experience.items.map((role) => (
           <li class="role">

@@ -29,7 +29,6 @@ export const hero = {
   statement:
     'I’m a full-stack engineer who works on the parts of a product that can’t be wrong: orders, payments, auth, and the data underneath them.',
   now: 'Software Engineer at SolveServe Group in Bangkok. Computer Engineering at Chulalongkorn University, class of 2026.',
-  note: 'One sentence, one focus. A list of frameworks says what I have touched; this says what I can be trusted with.',
 }
 
 export const sculpture = {
@@ -39,11 +38,6 @@ export const sculpture = {
   caption: 'Augustus Saint-Gaudens, Victory, 1892–1903.',
   credit: 'The Metropolitan Museum of Art, 17.90.1. Public domain, image CC0.',
   creditHref: 'https://www.metmuseum.org/art/collection/search/12019',
-  note: 'The only decoration on the site. It is 1-bit because the palette is: two values, black and white. A carry-over from the first version of this portfolio, minus the WebGL.',
-}
-
-export const workIntro = {
-  note: 'Two systems I can defend line by line, instead of eight I would have to summarize. Depth over breadth.',
 }
 
 export interface Role {
@@ -61,8 +55,7 @@ export interface Role {
   image?: { file: 'khavee'; alt: string; caption: string }
 }
 
-export const experience: { note: string; items: Role[] } = {
-  note: 'Each line says what the work was for, not which tools were open. Tools are in the stack below.',
+export const experience: { items: Role[] } = {
   items: [
     {
       title: 'Software Engineer',

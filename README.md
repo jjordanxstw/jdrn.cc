@@ -1,7 +1,8 @@
 # Suttawit Kaewmuangfang — portfolio
 
 Source for [jdrn.cc](https://jdrn.cc). A compact, static portfolio for a full-stack engineer: two deep
-case studies, an experience list, and a page that can explain its own design decisions (press **A**).
+case studies whose architecture decisions carry their reasoning in the margin, an experience list,
+and a grouped stack.
 
 - **Astro 7** static output, **Tailwind CSS v4**, **MDX** case studies
 - A few kilobytes of vanilla TypeScript; no UI framework runtime
@@ -31,7 +32,7 @@ npm run dev        # http://localhost:4321
 - Site copy: `src/data/site.ts`
 - Tech stack (groups, icons, where each was used): `src/data/tech.ts`
 - Case studies: `src/content/work/*.mdx`. Frontmatter is validated by `src/content.config.ts`.
-  Use `<Decision>` for tradeoffs, `<Note>` for "why" annotations, `<Diagram spec={…} />` for
+  Use `<Decision why="…">` for tradeoffs with their reasoning, `<Note>` for other architecture "why"s, `<Diagram spec={…} />` for
   system diagrams (data in `src/data/diagrams.ts`).
 - Résumé: replace `public/resume.pdf`.
 

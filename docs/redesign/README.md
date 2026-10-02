@@ -20,6 +20,8 @@ looking like a component-library template.
 | 2026-10-02 | Imagery | Real product screenshots in full colour, monochrome tech/social icons, company logo marks, Khavee screenshot |
 | 2026-10-02 | Stack | Grouped Stack section with logos and "used in" evidence + project filter; replaces the prose Toolbox |
 | 2026-10-02 | UX | Round-2 audit, 15 fixes ([08-ux-audit.md](08-ux-audit.md)) |
+| 2026-10-02 | Notes | Toggle removed. "Why" notes are always visible, case studies only, architecture reasoning only (owner) |
+| 2026-10-02 | Branding | "S" monogram and favicon removed; browsers show their default tab icon (owner) |
 | 2026-10-02 | Title | "Software Engineer". Read senior, don't claim it (see 02) |
 
 ## Documents

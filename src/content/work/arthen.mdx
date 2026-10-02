@@ -51,11 +51,6 @@ ARTHEN is a streetwear label I co-founded with a close friend. He owns the brand
 marketing. I own everything that runs on a server. The first launch is one product, sold as a limited
 pre-order.
 
-<Note>
-  The context comes first because the stakes decide the design. Without them, a conditional UPDATE
-  is just a detail.
-</Note>
-
 Most of a drop's demand arrives in the first minutes. Payment is PromptPay, Thailand's bank-transfer QR
 standard, so a "paid" order can wait hours for someone to check the transfer slip. If two people can
 claim the last unit, one of them pays for something that doesn't exist.
@@ -82,17 +77,13 @@ later.**
 ## The decisions that matter
 
 <Decision
+  why="A lock held in application code lives outside the transaction that writes the order, so a Worker that dies halfway can leave the two disagreeing. A single UPDATE either happens or it doesn't, and Postgres already serializes writes to the same row, so the guarantee costs nothing extra."
   title="Concurrency belongs to the database"
   considered="Check the stock in TypeScript and then write it, or add an application-level lock."
   chose="Every quota and stock change is a single conditional UPDATE inside a SQL function. It only succeeds if the result stays within the limit."
   because="Postgres row locks serialize the callers, so there is no gap between the check and the write for a second buyer to slip into."
   cost="The most important logic lives in SQL migrations, which are harder to read and refactor than TypeScript."
 />
-
-<Note>
-  This is the one decision that would survive a rewrite of everything else. That's how I chose the
-  key call for the summary at the top.
-</Note>
 
 The test that matters fires 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a
 stock of 10. Exactly 10 succeed, every run.
@@ -105,6 +96,7 @@ stock of 10. Exactly 10 succeed, every run.
 />
 
 <Decision
+  why="Stock comes back in more than one way: a cancellation, an expired hold, a refund. With a movement row for each, the count can always be rebuilt from what happened, and a wrong number can be traced to the row that caused it."
   title="The ledger is the truth; counters are a cache"
   considered="Increment and decrement stock columns directly."
   chose="Every inventory change writes a movement row in the same transaction. Every order status change goes through one state-machine check and is guarded by the status it expects to move from."
@@ -120,6 +112,7 @@ stock of 10. Exactly 10 succeed, every run.
 />
 
 <Decision
+  why="A dependency rule that only lives in a README erodes the first time someone is in a hurry. As a failing test, the boundary holds without anyone having to remember it."
   title="Business rules don't import frameworks"
   considered="Pricing and order logic inside the API route handlers. It's the fastest thing to write."
   chose="A framework-free core package holds the money type, pricing, the order state machine, the PromptPay payload and the payment-provider interface. A test fails the build if it imports Hono, React, Next, Drizzle or Cloudflare."
@@ -128,6 +121,7 @@ stock of 10. Exactly 10 succeed, every run.
 />
 
 <Decision
+  why="Neon suspends a database after five idle minutes, and the free plan allows about 400 compute-hours a month. A job that wakes it every five minutes means it never sleeps, so the allowance is spent on idle time."
   title="The free tier is a design constraint"
   considered="An expiry job that checks the database every five minutes."
   chose="The cron reads a watermark from KV and touches Postgres only when a hold has actually expired. A closed shop answers every request from KV, without a single query."
@@ -148,8 +142,8 @@ stock of 10. Exactly 10 succeed, every run.
 Every item below was a real option. Each one has a trigger for when it becomes worth building.
 
 <Note>
-  A design is defined as much by what it leaves out. Every "not yet" has a trigger, which makes it a
-  decision rather than a gap.
+  Each "not yet" names what would change the answer: a third client, a new payment method, 100× the
+  volume. That keeps the architecture small now without blocking what comes next.
 </Note>
 
 | Not built                | Why not, yet                                                                                                                       |
@@ -167,6 +161,12 @@ bounded four ways: a cap on units per order, a cap on open unpaid orders per ema
 rate limit per IP, and an optional bot challenge. The idempotent expiry job releases anything past its
 window. Payment pages also require a random per-order token, so guessing sequential order numbers only
 returns uniform 404s.
+
+<Note>
+  A hold has to outlast a real customer's bank transfer and slip review, so a short timer alone
+  can't stop someone locking up stock. The caps per order, per contact and per IP do that; the timer
+  is the backstop.
+</Note>
 
 <Figure
   src={pay}

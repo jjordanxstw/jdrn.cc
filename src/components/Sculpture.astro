@@ -1,6 +1,5 @@
 ---
 import { sculpture } from '../data/site'
-import Note from './Note.astro'
 
 const hiSrc = sculpture.src.replace('.png', '@2x.png')
 ---
@@ -21,7 +20,6 @@ const hiSrc = sculpture.src.replace('.png', '@2x.png')
     Fig. 1. {sculpture.caption} <a href={sculpture.creditHref}>The Met</a>, public domain.{' '}
     <span class="hint">Hover to look closer.</span>
   </figcaption>
-  <Note inline>{sculpture.note}</Note>
 </figure>
 
 <style>
