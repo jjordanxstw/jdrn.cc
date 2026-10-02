@@ -35,7 +35,8 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 - Diagram data: `src/data/diagrams.ts`, rendered by `src/components/Diagram.astro`
 - Tech stack (groups, icons, where each tool was used): `src/data/tech.ts`
 - Screenshots: `src/assets/work/<project>/*.webp`, `src/assets/experience/*.webp` (optimized by `astro:assets`)
-- Icons: `src/components/Icon.astro` (`si:<slug>` = Simple Icons, otherwise a Lucide name)
+- Icons: `src/components/Icon.astro` (`si:<slug>` = Simple Icons, `dev:<name>` = Devicon, otherwise a
+  Lucide name; `brand` = official colour)
 - Tokens (color, fonts, layout widths): top of `src/styles/global.css`
 - Client behaviour: `src/scripts/{ui,diagram,loupe,lightbox}.ts`
 - Pages: `src/pages/{index,about,404}.astro`, `src/pages/work/[slug].astro`
@@ -49,9 +50,11 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 3. **No scroll hijacking.** No smooth-scroll library, no pinned or scroll-scrubbed sections.
 4. **Motion budget:** one load moment (the sculpture "develops"); everything else answers user input.
    All of it is skipped under `prefers-reduced-motion`.
-5. **No accent color in the UI.** Emphasis = inversion (`--ink` ↔ `--paper`). Icons and company
-   logos are single-colour and follow `--ink`. Product screenshots are the one place full colour is
-   allowed, because they show the real product.
+5. **No accent color in the UI.** Emphasis = inversion (`--ink` ↔ `--paper`). UI icons, social icons
+   and company logos are single-colour and follow `--ink`. Full colour appears in exactly two places:
+   product screenshots, and **tech-stack logos in their official brand colours on a fixed dark badge**
+   (`<Icon brand>` inside `.brand-badge`). A brand colour that would not read on the badge falls back
+   to white, as those brands do on dark backgrounds.
 6. **JS budget < 10 KB gzipped per page**, vanilla TS only. Adding a UI framework needs a reason.
 7. **Every decorative visual has a caption and credit; every diagram has a text equivalent**
    (`<details>` in `Diagram.astro`).

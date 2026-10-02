@@ -23,6 +23,7 @@ looking like a component-library template.
 | 2026-10-02 | Notes | Toggle removed. "Why" notes are always visible, case studies only, architecture reasoning only (owner) |
 | 2026-10-02 | Branding | "S" monogram and favicon removed; browsers show their default tab icon (owner) |
 | 2026-10-02 | Live links | arthencloth.com, medpi-edu.vercel.app (owner chose to link it although it names the school), platform.khavee.ai, shown as a browser address bar on each screenshot plus a Visit button |
+| 2026-10-02 | Logo colour | Tech-stack logos in official brand colours on a fixed dark badge (owner); Playwright and Oracle from Devicon |
 | 2026-10-02 | Title | "Software Engineer". Read senior, don't claim it (see 02) |
 
 ## Documents

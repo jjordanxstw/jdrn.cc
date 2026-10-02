@@ -39,7 +39,8 @@ npm run dev        # http://localhost:4321
 ## Design
 
 Paper and ink: two values, no accent color in the UI, emphasis by inversion. Set in Geist and
-Geist Mono. Brand icons from Simple Icons, UI icons from Lucide. Product screenshots stay in full colour. The one image is Augustus Saint-Gaudens' _Victory_
+Geist Mono. Tech logos (Simple Icons, Devicon) in their official colours on dark badges; UI icons from Lucide.
+Product screenshots stay in full colour. The one image is Augustus Saint-Gaudens' _Victory_
 (The Metropolitan Museum of Art, 17.90.1, public domain, CC0 image), dithered to 1-bit at build time.
 On pointer devices a loupe shows a 2× dither under the cursor.
 

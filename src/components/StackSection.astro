@@ -40,8 +40,8 @@ const total = stack.reduce((n, g) => n + g.items.length, 0)
         <ul>
           {group.items.map((t) => (
             <li class="tool" data-used={t.usedIn.join('|')}>
-              <span class="tile">
-                <Icon name={t.icon} size={18} />
+              <span class="brand-badge tile">
+                <Icon name={t.icon} size={18} brand />
               </span>
               <span class="text">
                 <span class="name">{t.name}</span>
@@ -133,12 +133,8 @@ const total = stack.reduce((n, g) => n + g.items.length, 0)
     transition: opacity 160ms ease;
   }
   .tile {
-    display: grid;
-    place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    flex: none;
-    border: 1px solid var(--rule);
     border-radius: 8px;
   }
   .text {
