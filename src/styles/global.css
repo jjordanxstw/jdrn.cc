@@ -14,6 +14,10 @@
   --wash: #ededea;
   color-scheme: light;
 
+  /* Brand logos keep their official colours on a fixed near-black badge, in both themes.
+     Keep in sync with BADGE in src/components/Icon.astro. */
+  --badge: #0b0b0b;
+
   /* text column + margin column (Tufte-style sidenotes) */
   --measure: 40rem;
   --gap: 3rem;
@@ -275,6 +279,15 @@ html:not(.js) .js-only {
   vertical-align: top;
   border-bottom: 1px solid var(--rule);
   padding: 0.6rem 1rem 0.6rem 0;
+}
+
+/* Dark "app icon" badge behind a brand logo (Icon with the `brand` prop). */
+.brand-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--badge);
+  border: 1px solid var(--rule);
 }
 
 /* ============================================================

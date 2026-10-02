@@ -9,7 +9,7 @@ export type Place = (typeof places)[number] | 'Index Living Mall' | 'TOI'
 
 export interface Tech {
   name: string
-  /** `si:<slug>` for Simple Icons brand marks, otherwise a Lucide icon name. */
+  /** `si:<slug>` (Simple Icons) or `dev:<name>` (Devicon) for brand logos, otherwise a Lucide icon. */
   icon: string
   usedIn: Place[]
 }
@@ -71,7 +71,7 @@ export const stack: TechGroup[] = [
       { name: 'Drizzle', icon: 'si:drizzle', usedIn: ['ARTHEN'] },
       { name: 'Supabase', icon: 'si:supabase', usedIn: ['Meducation'] },
       { name: 'Neon', icon: 'si:neon', usedIn: ['ARTHEN'] },
-      { name: 'Oracle DB', icon: 'Database', usedIn: ['Stream I.T.'] },
+      { name: 'Oracle DB', icon: 'dev:oracle', usedIn: ['Stream I.T.'] },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const stack: TechGroup[] = [
     why: 'A test for every invariant, and errors I hear about before users report them.',
     items: [
       { name: 'Vitest', icon: 'si:vitest', usedIn: ['ARTHEN'] },
-      { name: 'Playwright', icon: 'FlaskConical', usedIn: ['Meducation', 'This site'] },
+      { name: 'Playwright', icon: 'dev:playwright', usedIn: ['Meducation', 'This site'] },
       { name: 'Sentry', icon: 'si:sentry', usedIn: ['ARTHEN'] },
       {
         name: 'Git',

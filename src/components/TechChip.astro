@@ -9,7 +9,9 @@ const t = tech(Astro.props.name)
 ---
 
 <li class="chip">
-  <Icon name={t.icon} size={14} />
+  <span class="brand-badge badge">
+    <Icon name={t.icon} size={12} brand />
+  </span>
   <span>{t.name}</span>
 </li>
 
@@ -17,13 +19,18 @@ const t = tech(Astro.props.name)
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     height: 1.75rem;
-    padding: 0 0.6rem;
+    padding: 0 0.65rem 0 0.25rem;
     border: 1px solid var(--rule);
     border-radius: 999px;
     font-size: 0.8125rem;
     line-height: 1;
     white-space: nowrap;
+  }
+  .badge {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
   }
 </style>
