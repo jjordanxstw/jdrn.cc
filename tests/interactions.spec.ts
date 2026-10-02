@@ -27,14 +27,43 @@ test('theme toggle switches and persists', async ({ page }) => {
 test('the whole project card is one link to its case study', async ({ page }) => {
   await page.goto('/')
   const card = page.locator('#work article').first()
-  await expect(card.getByRole('link')).toHaveCount(1)
-  await expect(card.getByRole('link')).toHaveAccessibleName(/ARTHEN case study/)
+  // Two targets on purpose: the card (case study) and the live site's domain.
+  await expect(card.getByRole('link')).toHaveCount(2)
+  await expect(card.getByRole('link', { name: /ARTHEN case study/ })).toBeVisible()
+  await expect(card.getByRole('link', { name: /arthencloth.com/ })).toHaveAttribute(
+    'href',
+    'https://arthencloth.com',
+  )
   // A real click on the cover image (not the title) still navigates: the link covers the card.
   await card.scrollIntoViewIfNeeded()
   const box = await card.locator('.cover').boundingBox()
   if (!box) throw new Error('cover not rendered')
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await expect(page).toHaveURL(/\/work\/arthen$/)
+})
+
+test('live product links: case-study button, address bar and Khavee', async ({ page }) => {
+  const live = {
+    arthen: 'https://arthencloth.com',
+    meducation: 'https://medpi-edu.vercel.app',
+  }
+  for (const [slug, url] of Object.entries(live)) {
+    await page.goto('/work/' + slug)
+    const visit = page.getByRole('link', { name: /^Visit / })
+    await expect(visit).toHaveAttribute('href', url)
+    await expect(visit).toHaveAttribute('target', '_blank')
+    await expect(
+      page
+        .locator('figure')
+        .first()
+        .getByRole('link', { name: new URL(url).host }),
+    ).toBeVisible()
+  }
+  await page.goto('/#experience')
+  await expect(page.getByRole('link', { name: /platform.khavee.ai/ })).toHaveAttribute(
+    'href',
+    'https://platform.khavee.ai',
+  )
 })
 
 test('stack filter narrows tools to one project', async ({ page }) => {

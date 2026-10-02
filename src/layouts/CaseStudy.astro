@@ -13,6 +13,7 @@ interface Props {
 }
 const { entry, minutes, next } = Astro.props
 const d = entry.data
+const host = new URL(d.site.url).host
 const meta = [
   ['Role', d.role],
   ['Team', d.team],
@@ -54,20 +55,23 @@ const meta = [
           </dd>
         </div>
       </dl>
-      {d.links.length > 0 && (
-        <p class="links">
-          {d.links.map((l) => (
-            <a class="btn btn-small" href={l.href} target="_blank" rel="noopener noreferrer">
-              <Icon name="si:github" size={14} />
-              {l.label}
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          ))}
-        </p>
-      )}
+      <div class="links">
+        <a class="btn btn-primary" href={d.site.url} target="_blank" rel="noopener noreferrer">
+          Visit {host}
+          <Icon name="ArrowUpRight" size={16} />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        {d.links.map((l) => (
+          <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+            <Icon name="si:github" size={15} />
+            {l.label}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
     </header>
 
-    <Figure src={d.cover} alt={d.coverAlt} caption={d.coverCaption} wide eager />
+    <Figure src={d.cover} alt={d.coverAlt} caption={d.coverCaption} site={d.site} wide eager />
 
     <div class="mt-10">
       <AtAGlance glance={d.glance} />
@@ -133,8 +137,9 @@ const meta = [
   }
   .links {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
   .next {
     display: grid;

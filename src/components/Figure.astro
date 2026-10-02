@@ -3,6 +3,8 @@
 // larger version in a native <dialog>, so it works with keyboard and Esc.
 import { Picture, getImage } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
+import SiteBar from './SiteBar.astro'
+import type { LiveSite } from '../data/site'
 
 interface Props {
   src: ImageMetadata
@@ -13,28 +15,33 @@ interface Props {
   eager?: boolean
   /** Override when the figure is narrower than the reading column. */
   sizes?: string
+  /** Show a browser address bar linking to the live product. */
+  site?: LiveSite
 }
-const { src, alt, caption, wide = false, eager = false, sizes } = Astro.props
+const { src, alt, caption, wide = false, eager = false, sizes, site } = Astro.props
 const full = await getImage({ src, width: Math.min(src.width, 2400), format: 'webp' })
 ---
 
 <figure class:list={['figure', { wide }]}>
-  <button type="button" class="zoom" data-zoom={full.src} data-alt={alt}>
-    <Picture
-      src={src}
-      alt={alt}
-      formats={['avif', 'webp']}
-      widths={[480, 640, 960, 1280, 1600]}
-      sizes={
-        sizes ??
-        (wide
-          ? '(min-width: 1100px) 58rem, calc(100vw - 2.5rem)'
-          : '(min-width: 720px) 40rem, calc(100vw - 2.5rem)')
-      }
-      loading={eager ? 'eager' : 'lazy'}
-    />
-    <span class="sr-only">Open larger image</span>
-  </button>
+  <div class="frame">
+    {site && <SiteBar site={site} />}
+    <button type="button" class="zoom" data-zoom={full.src} data-alt={alt}>
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[480, 640, 960, 1280, 1600]}
+        sizes={
+          sizes ??
+          (wide
+            ? '(min-width: 1100px) 58rem, calc(100vw - 2.5rem)'
+            : '(min-width: 720px) 40rem, calc(100vw - 2.5rem)')
+        }
+        loading={eager ? 'eager' : 'lazy'}
+      />
+      <span class="sr-only">Open larger image</span>
+    </button>
+  </div>
   <figcaption>{caption}</figcaption>
 </figure>
 
@@ -49,18 +56,21 @@ const full = await getImage({ src, width: Math.min(src.width, 2400), format: 'we
       max-width: calc(var(--measure) + var(--gap) + var(--side));
     }
   }
+  .frame {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--wash);
+    transition: border-color 120ms ease;
+  }
+  .frame:has(.zoom:hover) {
+    border-color: var(--ink);
+  }
   .zoom {
     display: block;
     width: 100%;
     padding: 0;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    overflow: hidden;
     cursor: zoom-in;
-    background: var(--wash);
-  }
-  .zoom:hover {
-    border-color: var(--ink);
   }
   .zoom :global(img) {
     display: block;

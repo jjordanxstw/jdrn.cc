@@ -1,0 +1,117 @@
+---
+// A minimal browser address bar above a product screenshot. The domain is the real link to the
+// live product; the status says what a visitor will find there before they click.
+import Icon from './Icon.astro'
+import type { LiveSite } from '../data/site'
+
+interface Props {
+  site: LiveSite
+  /** Smaller variant for cards. */
+  compact?: boolean
+}
+const { site, compact = false } = Astro.props
+const host = new URL(site.url).host
+---
+
+<div class:list={['bar', { compact }]}>
+  <a class="address" href={site.url} target="_blank" rel="noopener noreferrer">
+    <Icon name={site.state === 'private' ? 'Lock' : 'Globe'} size={compact ? 12 : 13} />
+    <span class="host">{host}</span>
+    <Icon name="ArrowUpRight" size={compact ? 12 : 13} class="go" />
+    <span class="sr-only">, {site.status} (opens in a new tab)</span>
+  </a>
+  <span class="status" data-state={site.state} aria-hidden="true">
+    <span class="dot"></span>
+    <span class="status-text">{site.status}</span>
+  </span>
+</div>
+
+<style>
+  .bar {
+    position: relative;
+    z-index: 2; /* above a card's stretched link, so the domain stays its own target */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    height: 1.9rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--wash);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: border-color 120ms ease;
+  }
+  .address:hover {
+    border-color: var(--ink);
+  }
+  .host {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .address :global(.go) {
+    color: var(--graphite);
+    transition: transform 120ms ease;
+  }
+  .address:hover :global(.go) {
+    color: var(--ink);
+    transform: translate(1px, -1px);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+  /* Monochrome state: filled = live, ring = temporarily closed, dashed ring = private. */
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+  }
+  [data-state='live'] .dot {
+    background: var(--ink);
+  }
+  [data-state='private'] .dot {
+    border-style: dashed;
+  }
+  .compact {
+    padding: 0.4rem 0.5rem;
+  }
+  .compact .address {
+    height: 1.6rem;
+    padding: 0 0.55rem;
+    font-size: 0.72rem;
+  }
+  .compact .status {
+    font-size: 0.72rem;
+  }
+  /* Narrow cards keep the state dot; the full status is still in the link's accessible name. */
+  @media (max-width: 420px) {
+    .compact .status-text {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .address,
+    .address :global(.go) {
+      transition: none;
+    }
+  }
+</style>

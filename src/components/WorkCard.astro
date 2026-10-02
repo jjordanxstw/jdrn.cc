@@ -1,9 +1,11 @@
 ---
-// A whole-card link: the title's link is stretched over the card, so the card is one obvious,
-// single tab stop with a real accessible name ("ARTHEN case study"), not a nest of links.
+// A whole-card link: the title's link is stretched over the card, so the card is one obvious
+// target with a real accessible name ("ARTHEN case study"). The only other link is the live site's
+// domain in the address bar, which sits above the stretched link.
 import { Picture } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import Icon from './Icon.astro'
+import SiteBar from './SiteBar.astro'
 import TechChip from './TechChip.astro'
 
 interface Props {
@@ -16,15 +18,18 @@ const href = `/work/${entry.id}`
 ---
 
 <article class="card">
-  <div class="cover">
-    <Picture
-      src={d.cover}
-      alt=""
-      formats={['avif', 'webp']}
-      widths={[400, 560, 720, 960, 1280]}
-      sizes="(min-width: 860px) 28rem, calc(100vw - 2.5rem)"
-      loading={eager ? 'eager' : 'lazy'}
-    />
+  <div class="shot">
+    <SiteBar site={d.site} compact />
+    <div class="cover">
+      <Picture
+        src={d.cover}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[400, 560, 720, 960, 1280]}
+        sizes="(min-width: 860px) 28rem, calc(100vw - 2.5rem)"
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    </div>
   </div>
   <div class="body">
     <p class="kicker">
@@ -69,10 +74,12 @@ const href = `/work/${entry.id}`
     outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
+  .shot {
+    border-bottom: 1px solid var(--rule);
+  }
   .cover {
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-bottom: 1px solid var(--rule);
     background: var(--wash);
   }
   .cover :global(img) {

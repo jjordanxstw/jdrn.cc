@@ -30,7 +30,8 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 ## Where things live
 
 - Site copy (single source of truth): `src/data/site.ts`
-- Case studies: `src/content/work/*.mdx` (schema in `src/content.config.ts`)
+- Case studies: `src/content/work/*.mdx` (schema in `src/content.config.ts`; `site` = live product link
+  shown as an address bar on covers via `SiteBar.astro`)
 - Diagram data: `src/data/diagrams.ts`, rendered by `src/components/Diagram.astro`
 - Tech stack (groups, icons, where each tool was used): `src/data/tech.ts`
 - Screenshots: `src/assets/work/<project>/*.webp`, `src/assets/experience/*.webp` (optimized by `astro:assets`)

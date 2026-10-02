@@ -23,6 +23,12 @@ const work = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       coverCaption: z.string(),
+      /** The live product (shown as an address bar on the cover and as a Visit button). */
+      site: z.object({
+        url: z.url(),
+        state: z.enum(['live', 'holding', 'private']),
+        status: z.string(),
+      }),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       glance: z.object({
         problem: z.string(),

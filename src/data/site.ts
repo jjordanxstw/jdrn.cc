@@ -40,6 +40,15 @@ export const sculpture = {
   creditHref: 'https://www.metmuseum.org/art/collection/search/12019',
 }
 
+/** A live product link, shown as a browser address bar above its screenshot. */
+export interface LiveSite {
+  url: string
+  /** live = open to everyone; holding = temporarily closed; private = sign-in required */
+  state: 'live' | 'holding' | 'private'
+  /** What a visitor will find, in a few words. */
+  status: string
+}
+
 export interface Role {
   title: string
   org: string
@@ -52,7 +61,7 @@ export interface Role {
   context?: string
   summary: string
   /** Screenshot under the role, in src/assets/experience */
-  image?: { file: 'khavee'; alt: string; caption: string }
+  image?: { file: 'khavee'; alt: string; caption: string; site?: LiveSite }
 }
 
 export const experience: { items: Role[] } = {
@@ -70,6 +79,7 @@ export const experience: { items: Role[] } = {
         file: 'khavee',
         alt: 'Khavee AI sign-in page with a full-body 3D anime-style avatar standing beside the form.',
         caption: 'Khavee AI. The avatar is a VRM model rendered and animated in the browser.',
+        site: { url: 'https://platform.khavee.ai', state: 'live', status: 'Live' },
       },
     },
     {
