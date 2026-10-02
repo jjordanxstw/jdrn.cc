@@ -1,0 +1,51 @@
+---
+interface Props {
+  glance: { problem: string; role: string; decision: string; outcome: string }
+}
+const { glance } = Astro.props
+const rows = [
+  ['Problem', glance.problem],
+  ['My role', glance.role],
+  ['Key call', glance.decision],
+  ['Outcome', glance.outcome],
+] as const
+---
+
+<section aria-label="At a glance" class="glance">
+  <dl>
+    {rows.map(([term, detail]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .glance {
+    max-width: var(--measure);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.75rem 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  dl > div + div {
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 600;
+  }
+  @media (max-width: 480px) {
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

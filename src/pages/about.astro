@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro'
+import { contact, sculpture } from '../data/site'
+---
+
+<Base
+  title="About"
+  description="How Suttawit Kaewmuangfang works: decide what must never happen, then make it impossible."
+>
+  <article class="wrap">
+    <header class="col pt-12 md:pt-20">
+      <h1 class="headline">I learned to think harder, not type faster.</h1>
+    </header>
+
+    <div class="prose mt-10">
+      <p>
+        In 2022 I was selected for the second camp of the Thailand Olympiad in Informatics, a
+        national training camp for algorithms and data structures. The people who did well there
+        weren't the fastest typists. They knew what had to be true before they wrote a line.
+      </p>
+      <p>
+        I still work that way, just on products instead of puzzles. On{' '}
+        <a href="/work/arthen">ARTHEN</a>, the rules ("no order changes status without the state
+        machine", "no stock changes without a ledger row") were written down before any feature. On{' '}
+        <a href="/work/meducation">Meducation</a>, the contract between the three apps existed
+        before the apps did.
+      </p>
+
+      <h2>How I work</h2>
+      <ul>
+        <li>
+          <strong>Write down what must never happen, then make it impossible</strong> rather than
+          unlikely. Usually that means pushing the rule down to where it can't be skipped: a SQL
+          statement, a type, or a test that fails the build.
+        </li>
+        <li>
+          <strong>Keep business rules out of frameworks.</strong> Frameworks change every few years;
+          what an order costs shouldn't.
+        </li>
+        <li>
+          <strong>Prefer boring infrastructure</strong> I can explain at 3 a.m., and keep a written
+          list of what I chose not to build and why.
+        </li>
+        <li>
+          <strong>Write so the next person doesn't need me in the room:</strong> architecture notes,
+          runbooks, and commit messages that explain why.
+        </li>
+      </ul>
+
+      <h2>Now</h2>
+      <p>
+        I'm a Software Engineer at SolveServe Group in Bangkok, working on Khavee AI. I finish my
+        B.Eng. in Computer Engineering and Digital Technology at Chulalongkorn University in 2026.
+        I'm happy to talk about full-stack roles and about systems that have to be right:{' '}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+
+      <h2>About this site</h2>
+      <p>
+        It's built to be read in thirty seconds and studied in five minutes. The case studies put
+        the reasoning behind each architecture decision in the margin, next to the decision itself.
+        It's static HTML from Astro, set in Geist and Geist Mono, with a few kilobytes of script and
+        no tracking.
+      </p>
+      <p>
+        The sculpture is {sculpture.caption} {sculpture.credit} It's dithered to one bit, black or
+        white, the same two values as the rest of the page.{' '}
+        <a href={sculpture.creditHref}>See the original at The Met.</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .headline {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+</style>

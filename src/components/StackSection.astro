@@ -1,0 +1,195 @@
+---
+// Grouped stack with evidence: every tool says where it was used, and the filter answers the
+// question a reviewer actually has ("what did he use on ARTHEN?").
+import Icon from './Icon.astro'
+import { evidenceLabel, places, stack } from '../data/tech'
+
+const total = stack.reduce((n, g) => n + g.items.length, 0)
+---
+
+<section id="stack" class="wrap section" aria-labelledby="stack-title">
+  <div class="col">
+    <h2 id="stack-title" class="section-title">
+      Stack
+    </h2>
+    <p class="intro">
+      What I reach for, grouped by layer. Each tool lists where I used it in production or in the
+      work above.
+    </p>
+  </div>
+
+  <div class="filters js-only" role="group" aria-label="Filter tools by project">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">
+      All
+    </button>
+    {places.map((p) => (
+      <button type="button" class="filter" data-filter={p} aria-pressed="false">
+        {p}
+      </button>
+    ))}
+    <span class="status" aria-live="polite" data-filter-status>
+      {total} tools
+    </span>
+  </div>
+
+  <div class="groups" data-stack>
+    {stack.map((group) => (
+      <section class="group" data-group>
+        <h3>{group.name}</h3>
+        <p class="why">{group.why}</p>
+        <ul>
+          {group.items.map((t) => (
+            <li class="tool" data-used={t.usedIn.join('|')}>
+              <span class="tile">
+                <Icon name={t.icon} size={18} />
+              </span>
+              <span class="text">
+                <span class="name">{t.name}</span>
+                <span class="where">{t.usedIn.map((p) => evidenceLabel[p] ?? p).join(', ')}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .intro {
+    max-width: 36rem;
+    color: var(--graphite);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .filter {
+    height: 2rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .filter:hover {
+    border-color: var(--ink);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .status {
+    margin-left: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--graphite);
+  }
+  .groups {
+    display: grid;
+    gap: 2rem 2.5rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 720px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1040px) {
+    .groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .group h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .why {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  /* Side-by-side groups: reserve three lines so every tool list starts on the same baseline. */
+  @media (min-width: 720px) {
+    .why {
+      min-height: 4.5em;
+    }
+  }
+  .group ul {
+    margin-top: 0.75rem;
+  }
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    transition: opacity 160ms ease;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .text {
+    display: grid;
+    min-width: 0;
+  }
+  .name {
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .where {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--graphite);
+  }
+  .tool[data-dim] {
+    opacity: 0.22;
+  }
+  .group[data-dim] h3,
+  .group[data-dim] .why {
+    opacity: 0.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-stack]')
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')]
+  const status = document.querySelector<HTMLElement>('[data-filter-status]')
+  if (root) {
+    const tools = [...root.querySelectorAll<HTMLElement>('.tool')]
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')]
+    const apply = (place: string) => {
+      let shown = 0
+      for (const tool of tools) {
+        const on = place === 'all' || (tool.dataset.used ?? '').split('|').includes(place)
+        tool.toggleAttribute('data-dim', !on)
+        if (on) shown++
+      }
+      for (const g of groups) {
+        g.toggleAttribute('data-dim', !g.querySelector('.tool:not([data-dim])'))
+      }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === place)))
+      if (status)
+        status.textContent = place === 'all' ? `${shown} tools` : `${shown} tools used in ${place}`
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')))
+  }
+</script>

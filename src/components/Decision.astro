@@ -1,0 +1,80 @@
+---
+// One engineering decision, written as a tradeoff rather than a feature.
+// `why` is the deeper reasoning: in the margin beside the title on wide screens,
+// after the tradeoff rows on phones (so the reason follows the decision, not the other way round).
+import Note from './Note.astro'
+
+interface Props {
+  title: string
+  considered: string
+  chose: string
+  because: string
+  cost: string
+  why?: string
+}
+const { title, considered, chose, because, cost, why } = Astro.props
+const rows = [
+  ['Considered', considered],
+  ['Chose', chose],
+  ['Because', because],
+  ['Cost', cost],
+] as const
+---
+
+<div class="decision">
+  {why && <Note>{why}</Note>}
+  <h3>{title}</h3>
+  <dl>
+    {rows.map(([term, detail]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    ))}
+  </dl>
+  <slot />
+</div>
+
+<style>
+  .decision {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2.25rem;
+  }
+  .decision :global(.note) {
+    order: 1;
+    margin: 1rem 0 0;
+  }
+  @media (min-width: 1100px) {
+    .decision {
+      display: block;
+    }
+    .decision :global(.note) {
+      margin: 0.35rem calc(-1 * (var(--side) + var(--gap))) 1rem 0;
+    }
+  }
+  .decision h3 {
+    margin: 0 0 0.6rem;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.35rem 0;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 2.2;
+    color: var(--graphite);
+  }
+  dl > div:nth-child(2) dd {
+    font-weight: 600;
+  }
+  @media (max-width: 480px) {
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

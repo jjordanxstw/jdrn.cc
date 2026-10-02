@@ -1,0 +1,190 @@
+---
+title: ARTHEN
+headline: Overselling a drop should be impossible, not unlikely
+kind: Commerce platform for my streetwear label
+summary: A storefront, admin and API, built solo in two weeks, where overselling a limited drop is impossible by construction.
+year: 2026
+role: Co-founder and sole engineer
+team: Two founders. I built all of the software; my co-founder runs brand, product and marketing, and tests every release.
+status: Live in production behind a holding page while the first samples are made.
+stack:
+  - TypeScript
+  - Hono
+  - Cloudflare Workers
+  - PostgreSQL
+  - Drizzle
+  - Next.js
+  - React
+  - Vite
+  - TanStack
+  - Neon
+  - Better Auth
+  - Turborepo
+  - Vitest
+  - Sentry
+  - GitHub Actions
+cover: ../../assets/work/arthen/cover.webp
+coverAlt: ARTHEN storefront gate. A pixel-art temple with columns, a moon and a great stone wing, with the shop menu on the left.
+coverCaption: The storefront opens on a gate, a menu the way a game opens. Local build with seed data.
+site:
+  url: https://arthencloth.com
+  state: holding
+  status: Holding page until the first drop
+order: 1
+glance:
+  problem: Limited drops sell out in minutes, and payment is a bank transfer that a person checks later. Every oversold unit is a refund and an apology to someone who already paid.
+  role: Co-founder and sole engineer. Architecture, data model, API, storefront, admin and deploys.
+  decision: Stock and quota change only inside single conditional SQL statements, so the database, not application code, makes overselling impossible.
+  outcome: Built in two weeks and live behind a holding page. In tests, 50 concurrent claims on a quota of 10, and 200 concurrent reservations on a stock of 10, each succeed exactly 10 times.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Figure from '../../components/Figure.astro'
+import Note from '../../components/Note.astro'
+import dashboard from '../../assets/work/arthen/dashboard.webp'
+import holding from '../../assets/work/arthen/holding.webp'
+import orders from '../../assets/work/arthen/orders.webp'
+import pay from '../../assets/work/arthen/pay.webp'
+import product from '../../assets/work/arthen/product.webp'
+import { arthen } from '../../data/diagrams'
+
+## A drop is a concurrency problem dressed as a shop
+
+ARTHEN is a streetwear label I co-founded with a close friend. He owns the brand, the clothes and the
+marketing. I own everything that runs on a server. The first launch is one product, sold as a limited
+pre-order.
+
+Most of a drop's demand arrives in the first minutes. Payment is PromptPay, Thailand's bank-transfer QR
+standard, so a "paid" order can wait hours for someone to check the transfer slip. If two people can
+claim the last unit, one of them pays for something that doesn't exist.
+
+The second requirement was quieter. The brand plans to grow to 20–50 products, card payments, stocked
+inventory and customer accounts over three to five years. **Launching small could not mean rebuilding
+later.**
+
+<Figure
+  src={product}
+  wide
+  alt="ARTHEN product page for Varuna Pants: pre-order price, size buttons with XXL crossed out, and a progress bar reading 17 of 40 pieces reserved."
+  caption="A pre-order product page. '17 of 40 pieces reserved' is the same counter the SQL function guards, and the crossed-out XXL is a quota that reached its limit. Local build with seed data."
+/>
+
+## Four constraints shaped everything
+
+- **One engineer, two weeks.** Anything that wasn't the core problem had to be boring.
+- **Manual payments.** Slip review is a person, so a reservation has to outlive the checkout.
+- **An edge runtime.** Cloudflare Workers can't keep a database connection between requests.
+- **Free tiers.** Postgres runs on Neon, which suspends after five idle minutes and allows about 400
+  compute-hours a month.
+
+## The decisions that matter
+
+<Decision
+  why="A lock held in application code lives outside the transaction that writes the order, so a Worker that dies halfway can leave the two disagreeing. A single UPDATE either happens or it doesn't, and Postgres already serializes writes to the same row, so the guarantee costs nothing extra."
+  title="Concurrency belongs to the database"
+  considered="Check the stock in TypeScript and then write it, or add an application-level lock."
+  chose="Every quota and stock change is a single conditional UPDATE inside a SQL function. It only succeeds if the result stays within the limit."
+  because="Postgres row locks serialize the callers, so there is no gap between the check and the write for a second buyer to slip into."
+  cost="The most important logic lives in SQL migrations, which are harder to read and refactor than TypeScript."
+/>
+
+The test that matters fires 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a
+stock of 10. Exactly 10 succeed, every run.
+
+<Figure
+  src={dashboard}
+  wide
+  alt="ARTHEN admin dashboard: orders today, revenue this drop, one slip to review, and per-size bars of claimed units against each size's quota."
+  caption="The admin dashboard reads the same counters: claimed per size against each quota, with the slips that need a person surfaced first. Seed data."
+/>
+
+<Decision
+  why="Stock comes back in more than one way: a cancellation, an expired hold, a refund. With a movement row for each, the count can always be rebuilt from what happened, and a wrong number can be traced to the row that caused it."
+  title="The ledger is the truth; counters are a cache"
+  considered="Increment and decrement stock columns directly."
+  chose="Every inventory change writes a movement row in the same transaction. Every order status change goes through one state-machine check and is guarded by the status it expects to move from."
+  because="When a number looks wrong, the ledger says why. And a race that tries to move an order twice fails loudly instead of counting twice."
+  cost="More rows per order, and a stricter write path for every future feature."
+/>
+
+<Figure
+  src={orders}
+  wide
+  alt="ARTHEN admin orders list with ten orders, each in a different status from awaiting payment to refunded, with slip review state per order."
+  caption="Every status in this list was reached through the state machine. No code path writes a status directly. Seed data, with one order in every status."
+/>
+
+<Decision
+  why="A dependency rule that only lives in a README erodes the first time someone is in a hurry. As a failing test, the boundary holds without anyone having to remember it."
+  title="Business rules don't import frameworks"
+  considered="Pricing and order logic inside the API route handlers. It's the fastest thing to write."
+  chose="A framework-free core package holds the money type, pricing, the order state machine, the PromptPay payload and the payment-provider interface. A test fails the build if it imports Hono, React, Next, Drizzle or Cloudflare."
+  because="The same code prices an order on the server and formats it in the browser, and the rules are tested in milliseconds without a database. Adding card payments is one new provider with no order-logic changes."
+  cost="More packages and indirection than a one-product launch strictly needs."
+/>
+
+<Decision
+  why="Neon suspends a database after five idle minutes, and the free plan allows about 400 compute-hours a month. A job that wakes it every five minutes means it never sleeps, so the allowance is spent on idle time."
+  title="The free tier is a design constraint"
+  considered="An expiry job that checks the database every five minutes."
+  chose="The cron reads a watermark from KV and touches Postgres only when a hold has actually expired. A closed shop answers every request from KV, without a single query."
+  because="The naive cron alone would wake the database 288 times a day, spending most of the free compute allowance on doing nothing."
+  cost="Two places that hold state. A daily unconditional sweep covers the case where a KV write is lost."
+/>
+
+<Figure
+  src={holding}
+  alt="ARTHEN holding page: the logo, 'we are updating', an email sign-up field and a password link, on black."
+  caption="The 'close the shop' holding page, the one visitors see today (rendered from a local build). While the shop is closed, every request is answered from KV without a database query."
+/>
+
+<Diagram spec={arthen} />
+
+## What I deliberately didn't build
+
+Every item below was a real option. Each one has a trigger for when it becomes worth building.
+
+<Note>
+  Each "not yet" names what would change the answer: a third client, a new payment method, 100× the
+  volume. That keeps the architecture small now without blocking what comes next.
+</Note>
+
+| Not built                | Why not, yet                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Microservices or a queue | One Worker, one database. Post-response work uses `waitUntil`, schedules use cron. A queue earns its place at ~100× launch volume. |
+| Redis                    | KV covers rate limiting; Postgres covers everything durable.                                                                       |
+| GraphQL                  | The API has exactly two clients. Typed REST with shared Zod schemas is already typed end to end.                                   |
+| Automated slip OCR       | Manual review takes minutes a day at launch volume and catches what OCR would miss. The fields OCR would fill already exist.       |
+| Event sourcing           | The inventory ledger and the admin audit log already give the audit trail that matters.                                            |
+
+## Abuse is part of the spec
+
+Checking out over and over and letting the timers run is a cheap way to lock up a drop. So holds are
+bounded four ways: a cap on units per order, a cap on open unpaid orders per email or phone, a checkout
+rate limit per IP, and an optional bot challenge. The idempotent expiry job releases anything past its
+window. Payment pages also require a random per-order token, so guessing sequential order numbers only
+returns uniform 404s.
+
+<Note>
+  A hold has to outlast a real customer's bank transfer and slip review, so a short timer alone
+  can't stop someone locking up stock. The caps per order, per contact and per IP do that; the timer
+  is the backstop.
+</Note>
+
+<Figure
+  src={pay}
+  wide
+  alt="ARTHEN payment page for order PO-261002-0001: amount due, a reservation countdown, a PromptPay QR code, transfer steps and a slip upload area."
+  caption="A pending order's payment page. The QR is generated per request, the countdown is the reservation's hold, and the page opens only with the order's random token. Seed data with a dev account, not a real one."
+/>
+
+## Where it stands
+
+The platform is finished and running in production behind its own "close the shop" holding page while
+the first samples are made. What can be verified today: no overselling under concurrent load in tests,
+a database that sleeps when nobody is shopping, and a growth path (cards, more products, stocked
+inventory) that only adds code. Switching a product from pre-order to stocked is a setting, not a
+migration.
+
+The first drop will be the real load test.

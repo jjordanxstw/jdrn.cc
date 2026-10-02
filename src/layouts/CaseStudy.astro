@@ -1,0 +1,175 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Base from './Base.astro'
+import AtAGlance from '../components/AtAGlance.astro'
+import Figure from '../components/Figure.astro'
+import Icon from '../components/Icon.astro'
+import TechChip from '../components/TechChip.astro'
+
+interface Props {
+  entry: CollectionEntry<'work'>
+  minutes: number
+  next?: CollectionEntry<'work'>
+}
+const { entry, minutes, next } = Astro.props
+const d = entry.data
+const host = new URL(d.site.url).host
+const meta = [
+  ['Role', d.role],
+  ['Team', d.team],
+  ['Status', d.status],
+] as const
+---
+
+<Base title={`${d.title}: ${d.headline}`} description={d.summary}>
+  <article class="wrap">
+    <header class="col pt-10 md:pt-16">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href="/#work">
+          <Icon name="ArrowLeft" size={14} /> All work
+        </a>
+        <span aria-hidden="true">/</span>
+        <span>{d.title}</span>
+        <span aria-hidden="true">/</span>
+        <span>{minutes} min read</span>
+      </nav>
+      <h1 class="headline mt-5">{d.headline}</h1>
+      <p class="mt-4 text-[1.125rem] leading-normal text-graphite">
+        {d.title}. {d.kind}.
+      </p>
+      <dl class="meta mt-8">
+        {meta.map(([term, detail]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Stack</dt>
+          <dd>
+            <ul class="chips" aria-label="Technologies">
+              {d.stack.map((name) => (
+                <TechChip name={name} />
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      <div class="links">
+        <a class="btn btn-primary" href={d.site.url} target="_blank" rel="noopener noreferrer">
+          Visit {host}
+          <Icon name="ArrowUpRight" size={16} />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        {d.links.map((l) => (
+          <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+            <Icon name="si:github" size={15} />
+            {l.label}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <Figure src={d.cover} alt={d.coverAlt} caption={d.coverCaption} site={d.site} wide eager />
+
+    <div class="mt-10">
+      <AtAGlance glance={d.glance} />
+    </div>
+
+    <div class="prose case mt-6">
+      <slot />
+    </div>
+
+    <nav aria-label="More work" class="col mt-24 border-t border-ink pt-5">
+      {next ? (
+        <a class="next" href={`/work/${next.id}`}>
+          <span class="text-graphite text-[0.875rem]">Next case study</span>
+          <span class="next-title">
+            {next.data.title}: {next.data.headline}
+            <Icon name="ArrowRight" size={18} />
+          </span>
+        </a>
+      ) : null}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .headline {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .meta > div {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.3rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 2.1;
+    color: var(--graphite);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .next {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  .next-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .next:hover .next-title {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .case {
+    counter-reset: section;
+  }
+  .case :global(h2)::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--graphite);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0;
+  }
+</style>

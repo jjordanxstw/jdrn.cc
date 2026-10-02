@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro'
+import { tech } from '../data/tech'
+
+interface Props {
+  name: string
+}
+const t = tech(Astro.props.name)
+---
+
+<li class="chip">
+  <Icon name={t.icon} size={14} />
+  <span>{t.name}</span>
+</li>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro'
+import { contact, identity, sculpture } from '../data/site'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="who">
+      <p class="font-medium text-ink">{identity.name}</p>
+      <p>
+        {identity.role}, {identity.location}
+      </p>
+    </div>
+    <ul class="social" aria-label="Elsewhere">
+      <li>
+        <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} title="Email">
+          <Icon name="Mail" size={18} />
+        </a>
+      </li>
+      <li>
+        <a href={contact.github} aria-label="GitHub profile" title="GitHub">
+          <Icon name="si:github" size={18} />
+        </a>
+      </li>
+      <li>
+        <a href={contact.linkedin} aria-label="LinkedIn profile" title="LinkedIn">
+          <Icon name="linkedin" size={17} />
+        </a>
+      </li>
+      <li>
+        <a href={contact.resume} aria-label="Résumé (PDF)" title="Résumé">
+          <Icon name="FileText" size={18} />
+        </a>
+      </li>
+    </ul>
+    <p class="colophon">
+      © {year}. Built with Astro, set in Geist. No tracking. Sculpture: {sculpture.caption}{' '}
+      <a href={sculpture.creditHref}>The Met</a>, public domain. Logos belong to their owners.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 7rem;
+    border-top: 1px solid var(--rule);
+  }
+  .inner {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 2rem 2.5rem;
+    font-size: 0.875rem;
+    color: var(--graphite);
+  }
+  @media (min-width: 720px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    .colophon {
+      grid-column: 1 / -1;
+    }
+  }
+  .social {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    color: var(--ink);
+  }
+  .social a:hover {
+    background: var(--wash);
+  }
+  .colophon {
+    max-width: 48rem;
+    line-height: 1.6;
+  }
+</style>

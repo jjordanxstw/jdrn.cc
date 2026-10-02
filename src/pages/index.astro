@@ -1,0 +1,326 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import CompanyLogo from '../components/CompanyLogo.astro'
+import Figure from '../components/Figure.astro'
+import Icon from '../components/Icon.astro'
+import Sculpture from '../components/Sculpture.astro'
+import StackSection from '../components/StackSection.astro'
+import WorkCard from '../components/WorkCard.astro'
+import { closing, contact, experience, hero, identity } from '../data/site'
+import khavee from '../assets/experience/khavee.webp'
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
+const images = { khavee }
+const flagship = work[0]
+---
+
+<Base>
+  <section class="wrap hero" aria-label="Introduction">
+    <div class="hero-text">
+      <p class="hello">
+        <span class="font-medium text-ink">{identity.name}</span>
+        <span class="sep" aria-hidden="true">
+          /
+        </span>
+        <span>
+          {identity.role}, {identity.location.split(',')[0]}
+        </span>
+      </p>
+      <h1 class="statement">{hero.statement}</h1>
+      <p class="now">{hero.now}</p>
+      <div class="ctas">
+        {flagship && (
+          <a class="btn btn-primary" href={`/work/${flagship.id}`}>
+            Read the {flagship.data.title} case study
+            <Icon name="ArrowRight" size={16} />
+          </a>
+        )}
+        <a class="btn" href={contact.resume}>
+          <Icon name="Download" size={16} />
+          Résumé
+        </a>
+        <a class="btn" href={`mailto:${contact.email}`}>
+          <Icon name="Mail" size={16} />
+          Email
+        </a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <Sculpture />
+    </div>
+  </section>
+
+  <section id="work" class="wrap section" aria-labelledby="work-title">
+    <div class="col">
+      <h2 id="work-title" class="section-title">
+        Selected work
+      </h2>
+    </div>
+    <div class="work-grid">
+      {work.map((entry, i) => (
+        <WorkCard entry={entry} eager={i === 0} />
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="wrap section" aria-labelledby="experience-title">
+    <div class="col">
+      <h2 id="experience-title" class="section-title">
+        Experience
+      </h2>
+      <ol class="roles">
+        {experience.items.map((role) => (
+          <li class="role">
+            <CompanyLogo src={role.logo} name={role.org} fill={role.logoFill} />
+            <div class="role-body">
+              <div class="role-head">
+                <h3 class="role-title">
+                  {role.title}
+                  <span class="role-org">
+                    {role.orgHref ? (
+                      <a href={role.orgHref} target="_blank" rel="noopener noreferrer">
+                        {role.org}
+                        <Icon name="ArrowUpRight" size={14} />
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      role.org
+                    )}
+                  </span>
+                </h3>
+                <p class="role-period tabular">{role.period}</p>
+              </div>
+              {role.context && <p class="role-context">{role.context}</p>}
+              <p class="role-summary">{role.summary}</p>
+              {role.image && (
+                <Figure
+                  src={images[role.image.file]}
+                  alt={role.image.alt}
+                  caption={role.image.caption}
+                  site={role.image.site}
+                  sizes="(min-width: 720px) 30rem, calc(100vw - 6.25rem)"
+                />
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="education">
+        <CompanyLogo name="Chulalongkorn University" />
+        <p>
+          <span class="font-medium">B.Eng. Computer Engineering and Digital Technology</span>,
+          Chulalongkorn University, 2023–2026. Before that, the{' '}
+          <a href="/about">Thailand Olympiad in Informatics camp</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <StackSection />
+
+  <section id="contact" class="wrap section" aria-labelledby="contact-title">
+    <div class="col">
+      <h2 id="contact-title" class="section-title">
+        Contact
+      </h2>
+      <p class="closing">{closing.line}</p>
+      <div class="email-row">
+        <a class="email" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+        <button type="button" class="btn btn-small js-only" data-copy={contact.email}>
+          <Icon name="Copy" size={14} />
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+      <ul class="links">
+        <li>
+          <a href={contact.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="si:github" size={16} /> GitHub
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" size={15} /> LinkedIn
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href={contact.resume}>
+            <Icon name="FileText" size={16} /> Résumé (PDF)
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 3rem;
+  }
+  .hello {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--graphite);
+  }
+  @media (max-width: 560px) {
+    .hello {
+      flex-direction: column;
+      gap: 0;
+    }
+    .hello .sep {
+      display: none;
+    }
+  }
+  .statement {
+    margin-top: 1.25rem;
+    font-size: clamp(1.85rem, 1.2rem + 2.2vw, 2.75rem);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+  }
+  .now {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    color: var(--graphite);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 1000px) {
+    .hero {
+      grid-template-columns: minmax(0, var(--measure)) 360px;
+      column-gap: var(--gap);
+      align-items: center;
+      padding-top: 4rem;
+    }
+  }
+  /* Wide screens: the figure keeps the margin column's left edge and runs past the page frame. */
+  @media (min-width: 1240px) {
+    .hero {
+      grid-template-columns: minmax(0, var(--measure)) var(--side);
+    }
+    .hero-figure {
+      width: 360px;
+    }
+  }
+
+  .work-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 860px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .roles {
+    display: grid;
+    gap: 2rem;
+  }
+  .role {
+    display: flex;
+    gap: 1rem;
+  }
+  .role-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .role-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .role-org {
+    font-weight: 400;
+    color: var(--graphite);
+  }
+  .role-org a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    text-decoration: none;
+  }
+  .role-org a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .role-period {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: var(--graphite);
+  }
+  .role-context {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    color: var(--graphite);
+  }
+  .role-summary {
+    margin-top: 0.4rem;
+  }
+  .role-body :global(.figure) {
+    max-width: 30rem;
+    margin: 1rem 0 0;
+  }
+  .education {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--graphite);
+    font-size: 0.9375rem;
+  }
+
+  .closing {
+    font-size: 1.35rem;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .email {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+</style>

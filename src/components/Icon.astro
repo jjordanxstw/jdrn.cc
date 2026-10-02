@@ -1,0 +1,78 @@
+---
+// One icon API for the whole site, rendered to inline SVG at build time (zero runtime JS).
+//   brand icons → Simple Icons (CC0 paths; marks belong to their owners, used to identify the tool)
+//   UI icons    → Lucide (ISC)
+// Every icon inherits currentColor, so it follows the paper/ink theme.
+import * as brands from 'simple-icons'
+import * as lucide from 'lucide-static'
+import type { SimpleIcon } from 'simple-icons'
+
+interface Props {
+  name: string
+  size?: number
+  class?: string
+  /** Accessible name. Omit for decorative icons next to visible text. */
+  label?: string
+}
+
+// LinkedIn's mark is no longer in Simple Icons; this is the standard "in" glyph from its brand kit.
+const LINKEDIN =
+  'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'
+
+const { name, size = 16, class: className, label } = Astro.props
+
+let path: string | undefined
+let svg: string | undefined
+
+if (name === 'linkedin') path = LINKEDIN
+else if (name.startsWith('si:')) {
+  const key = 'si' + name.slice(3).charAt(0).toUpperCase() + name.slice(4)
+  const icon = (brands as unknown as Record<string, SimpleIcon | undefined>)[key]
+  if (!icon) throw new Error(`Unknown Simple Icons slug: ${name}`)
+  path = icon.path
+} else {
+  const raw = (lucide as unknown as Record<string, string | undefined>)[name]
+  if (!raw) throw new Error(`Unknown Lucide icon: ${name}`)
+  // Strip the outer <svg> so we control size and attributes; keep Lucide's stroke styling.
+  svg = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+}
+---
+
+{path ? (
+  <svg
+    class:list={['icon', className]}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : 'true'}
+  >
+    <path d={path} />
+  </svg>
+) : (
+  <svg
+    class:list={['icon', className]}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    role={label ? 'img' : undefined}
+    aria-label={label}
+    aria-hidden={label ? undefined : 'true'}
+    set:html={svg}
+  />
+)}
+
+<style>
+  .icon {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.125em;
+  }
+</style>
