@@ -1,6 +1,7 @@
 ---
 // A minimal browser address bar above a product screenshot. The domain is the real link to the
-// live product; the status says what a visitor will find there before they click.
+// live product; the status says what a visitor will find there before they click. A product with
+// no public address yet (state `dev`) shows its label instead, as plain text, not a link.
 import Icon from './Icon.astro'
 import type { LiveSite } from '../data/site'
 
@@ -10,16 +11,25 @@ interface Props {
   compact?: boolean
 }
 const { site, compact = false } = Astro.props
-const host = new URL(site.url).host
+const host = site.url ? new URL(site.url).host : undefined
+const icon = site.state === 'private' ? 'Lock' : site.state === 'dev' ? 'Smartphone' : 'Globe'
 ---
 
 <div class:list={['bar', { compact }]}>
-  <a class="address" href={site.url} target="_blank" rel="noopener noreferrer">
-    <Icon name={site.state === 'private' ? 'Lock' : 'Globe'} size={compact ? 12 : 13} />
-    <span class="host">{host}</span>
-    <Icon name="ArrowUpRight" size={compact ? 12 : 13} class="go" />
-    <span class="sr-only">, {site.status} (opens in a new tab)</span>
-  </a>
+  {site.url ? (
+    <a class="address" href={site.url} target="_blank" rel="noopener noreferrer">
+      <Icon name={icon} size={compact ? 12 : 13} />
+      <span class="host">{host}</span>
+      <Icon name="ArrowUpRight" size={compact ? 12 : 13} class="go" />
+      <span class="sr-only">, {site.status} (opens in a new tab)</span>
+    </a>
+  ) : (
+    <span class="address static">
+      <Icon name={icon} size={compact ? 12 : 13} />
+      <span class="host">{site.label}</span>
+      <span class="sr-only">, {site.status}</span>
+    </span>
+  )}
   <span class="status" data-state={site.state} aria-hidden="true">
     <span class="dot"></span>
     <span class="status-text">{site.status}</span>
@@ -55,6 +65,12 @@ const host = new URL(site.url).host
   }
   .address:hover {
     border-color: var(--ink);
+  }
+  .address.static {
+    font-family: var(--font-sans);
+  }
+  .address.static:hover {
+    border-color: var(--rule);
   }
   .host {
     overflow: hidden;

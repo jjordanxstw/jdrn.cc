@@ -129,3 +129,12 @@ test('reduced motion shows the static sculpture immediately', async ({ browser }
   await expect(page.locator('[data-loupe] img')).toBeVisible()
   await ctx.close()
 })
+
+test('an unreleased product shows its label, not a link or a Visit button', async ({ page }) => {
+  await page.goto('/work/pookie')
+  const bar = page.locator('figure').first().locator('.bar')
+  await expect(bar).toContainText('iOS & Android app')
+  await expect(bar.getByRole('link')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /^Visit / })).toHaveCount(0)
+  await expect(page.locator('.note').first()).toBeVisible()
+})

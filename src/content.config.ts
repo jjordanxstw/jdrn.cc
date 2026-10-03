@@ -24,11 +24,14 @@ const work = defineCollection({
       coverAlt: z.string(),
       coverCaption: z.string(),
       /** The live product (shown as an address bar on the cover and as a Visit button). */
-      site: z.object({
-        url: z.url(),
-        state: z.enum(['live', 'holding', 'private']),
-        status: z.string(),
-      }),
+      site: z
+        .object({
+          url: z.url().optional(),
+          label: z.string().optional(),
+          state: z.enum(['live', 'holding', 'private', 'dev']),
+          status: z.string(),
+        })
+        .refine((s) => s.url || s.label, 'site needs a url or, for unreleased products, a label'),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
       glance: z.object({
         problem: z.string(),

@@ -59,7 +59,7 @@ const flagship = work[0]
     </div>
     <div class="work-grid">
       {work.map((entry, i) => (
-        <WorkCard entry={entry} eager={i === 0} />
+        <WorkCard entry={entry} eager={i === 0} featured={i === 0} />
       ))}
     </div>
   </section>
@@ -93,6 +93,14 @@ const flagship = work[0]
               </div>
               {role.context && <p class="role-context">{role.context}</p>}
               <p class="role-summary">{role.summary}</p>
+              {role.caseStudy && (
+                <p class="role-link">
+                  <a href={role.caseStudy.href}>
+                    {role.caseStudy.label}
+                    <Icon name="ArrowRight" size={14} />
+                  </a>
+                </p>
+              )}
               {role.image && (
                 <Figure
                   src={images[role.image.file]}
@@ -219,9 +227,13 @@ const flagship = work[0]
     display: grid;
     gap: 1.25rem;
   }
+  /* The flagship spans the row; the rest pair up beneath it. */
   @media (min-width: 860px) {
     .work-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work-grid > :global(.featured) {
+      grid-column: 1 / -1;
     }
   }
 
@@ -286,6 +298,16 @@ const flagship = work[0]
   }
   .role-summary {
     margin-top: 0.4rem;
+  }
+  .role-link {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .role-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
   }
   .role-body :global(.figure) {
     max-width: 30rem;

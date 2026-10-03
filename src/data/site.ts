@@ -42,9 +42,13 @@ export const sculpture = {
 
 /** A live product link, shown as a browser address bar above its screenshot. */
 export interface LiveSite {
-  url: string
-  /** live = open to everyone; holding = temporarily closed; private = sign-in required */
-  state: 'live' | 'holding' | 'private'
+  /** Omit for a product that has no public address yet (then `label` is shown instead). */
+  url?: string
+  /** Shown in the address pill when there is no URL, e.g. "iOS & Android app". */
+  label?: string
+  /** live = open to everyone; holding = temporarily closed; private = sign-in required;
+   *  dev = not released yet */
+  state: 'live' | 'holding' | 'private' | 'dev'
   /** What a visitor will find, in a few words. */
   status: string
 }
@@ -58,6 +62,8 @@ export interface Role {
   period: string
   context?: string
   summary: string
+  /** Link to a case study of work done in this role */
+  caseStudy?: { label: string; href: string }
   /** Screenshot under the role, in src/assets/experience */
   image?: { file: 'khavee'; alt: string; caption: string; site?: LiveSite }
 }
@@ -72,7 +78,8 @@ export const experience: { items: Role[] } = {
       period: 'Dec 2025 – now',
       context: 'Part-time while finishing my degree, full-time from August 2026.',
       summary:
-        'One of three engineers on Khavee AI, a web platform for real-time AI avatars. I work on both sides: the Next.js interface, where 3D VRM characters are animated from the Khavee SDK’s speech and motion, and the backend APIs and database migrations behind it.',
+        'Two products. On Pookie Woofie, a dog-matching mobile app, I own the backend, the shared API contract and the CI/CD pipeline that deploys it to Dokploy. On Khavee AI, a web platform for real-time AI avatars, I am one of three engineers, working on the Next.js interface, where 3D VRM characters are animated from the Khavee SDK’s speech and motion, and on the backend APIs and migrations behind it.',
+      caseStudy: { label: 'Read the Pookie Woofie case study', href: '/work/pookie' },
       image: {
         file: 'khavee',
         alt: 'Khavee AI sign-in page with a full-body 3D anime-style avatar standing beside the form.',
@@ -116,6 +123,6 @@ export const closing = {
 export const seo = {
   title: 'Suttawit Kaewmuangfang — Software Engineer',
   description:
-    'Full-stack engineer in Bangkok working on the parts of a product that can’t be wrong: orders, payments, auth and data. Case studies: ARTHEN, Meducation.',
+    'Full-stack engineer in Bangkok working on the parts of a product that can’t be wrong: orders, payments, auth and data. Case studies: ARTHEN, Pookie Woofie, Meducation.',
   ogImage: '/og.png',
 }

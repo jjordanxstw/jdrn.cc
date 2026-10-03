@@ -11,13 +11,15 @@ import TechChip from './TechChip.astro'
 interface Props {
   entry: CollectionEntry<'work'>
   eager?: boolean
+  /** Full-width flagship layout: cover left, story right (wide screens). */
+  featured?: boolean
 }
-const { entry, eager = false } = Astro.props
+const { entry, eager = false, featured = false } = Astro.props
 const d = entry.data
 const href = `/work/${entry.id}`
 ---
 
-<article class="card">
+<article class:list={['card', { featured }]}>
   <div class="shot">
     <SiteBar site={d.site} compact />
     <div class="cover">
@@ -26,7 +28,11 @@ const href = `/work/${entry.id}`
         alt=""
         formats={['avif', 'webp']}
         widths={[400, 560, 720, 960, 1280]}
-        sizes="(min-width: 860px) 28rem, calc(100vw - 2.5rem)"
+        sizes={
+          featured
+            ? '(min-width: 860px) 34rem, calc(100vw - 2.5rem)'
+            : '(min-width: 860px) 28rem, calc(100vw - 2.5rem)'
+        }
         loading={eager ? 'eager' : 'lazy'}
       />
     </div>
@@ -167,6 +173,30 @@ const href = `/work/${entry.id}`
     }
     .card:hover .cover :global(img) {
       transform: none;
+    }
+  }
+  /* Flagship: cover and story side by side on wide screens. */
+  @media (min-width: 860px) {
+    .card.featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+    .card.featured .shot {
+      border-bottom: 0;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured .cover {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .card.featured .body {
+      padding: 1.75rem 1.75rem 1.5rem;
+    }
+    .card.featured .title {
+      font-size: 2rem;
     }
   }
 </style>

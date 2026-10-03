@@ -13,12 +13,14 @@ edge runtimes for delivery.
 
 **Software Engineer**, SolveServe Group, Bangkok  **Dec 2025 – Present**
 *Part-time while completing my degree; full-time since Aug 2026*
-- One of three engineers building **Khavee AI**, a web platform for real-time AI avatars. I work on
-  both sides of the product: the Next.js interface and the backend APIs and database migrations.
-- Built the browser client that renders and animates 3D VRM characters with Three.js and drives them
-  from the Khavee SDK's generated speech and motion.
-- Ship through a review-and-merge workflow with a small team, taking features from UI design to API to
-  schema change.
+- **Pookie Woofie** (dog-matching mobile app): own the backend, the monorepo architecture and the
+  CI/CD. NestJS API with 22 feature modules over 36 Prisma models on PostgreSQL/PostGIS and Redis,
+  shared with the Expo app and Next.js admin through one ts-rest contract.
+- Moved image builds off the RAM-limited Dokploy server (builds were killed with exit code 137) into
+  GitHub Actions: three gates (unit + coverage, API integration on real PostGIS/Redis with a
+  migration-drift check, Playwright e2e), then registry images that Dokploy pulls via webhook.
+- **Khavee AI** (real-time AI avatars): one of three engineers, across the Next.js client that renders
+  and animates 3D VRM characters with Three.js and the backend APIs and migrations behind it.
 
 **Backend Developer Intern**, Stream I.T. Consulting, Bangkok  **May 2026 – Jul 2026**
 - Built REST endpoints and Oracle DB migrations in NestJS for a system delivered to Thailand's

@@ -1,0 +1,156 @@
+---
+title: Pookie Woofie
+headline: The server that runs the app shouldn't also build it
+kind: Dog-matching mobile app at SolveServe
+summary: A mobile app, admin console and API for matching dogs. I own the backend, the shared contract and the pipeline that ships it, and nothing deploys unless three gates pass.
+year: 2026
+role: Backend engineer, architecture and CI/CD
+team: Two engineers in the repo at SolveServe Group. A teammate leads the mobile app; I own the backend, the shared contract, the admin surface and the delivery pipeline.
+status: In development. Staging runs on Dokploy; the mobile app builds through EAS.
+stack:
+  - TypeScript
+  - NestJS
+  - PostgreSQL
+  - Prisma
+  - Redis
+  - GitHub Actions
+  - Docker
+  - Dokploy
+  - Socket.IO
+  - Zod
+  - Next.js
+  - Expo
+  - Turborepo
+  - pnpm
+  - Jest
+  - Playwright
+cover: ../../assets/work/pookie/cover.webp
+coverAlt: Pookie Woofie's admin dashboard beside the mobile app's map of pet-friendly places in Bangkok, on the brand's cream background with its "You had me at woof woof" mark.
+coverCaption: The admin console (staging, test accounts) next to the mobile app's places map.
+site:
+  label: iOS & Android app
+  state: dev
+  status: In development
+order: 2
+glance:
+  problem: Three apps and six shared packages in one repo, deployed to a self-hosted Dokploy server too small to build them. Builds there were killed for running out of memory (exit code 137).
+  role: Backend engineer at SolveServe. The API and data model, the shared contract, the monorepo architecture and the delivery pipeline.
+  decision: Build and verify in GitHub Actions, publish images to a private registry, and let Dokploy only pull and restart.
+  outcome: Every push to develop that passes all three CI gates deploys staging; main is wired the same way for production. No build runs on the server that serves the app.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Figure from '../../components/Figure.astro'
+import Note from '../../components/Note.astro'
+import admin from '../../assets/work/pookie/admin.webp'
+import map from '../../assets/work/pookie/map.webp'
+import { pookie } from '../../data/diagrams'
+
+## A matching app is three products in one repo
+
+Pookie Woofie is a dog-matching platform built at SolveServe Group. Owners swipe through a deck of
+dogs, chat when they match and find pet-friendly places nearby. Admins verify dog certificates by
+hand, moderate posts and run announcements and ad campaigns from a web console.
+
+That is three apps: an Expo mobile app, a Next.js admin console and a NestJS API over PostgreSQL
+with PostGIS and Redis. They live in one pnpm and Turborepo monorepo, with six shared packages
+between them.
+
+<Figure
+  src={map}
+  narrow
+  alt="Pookie Woofie mobile app, places tab in Thai: a map of Bangkok with pins, a search field, category chips with pet hotels selected, and a list of pet hotels with photos, districts and ratings."
+  caption="The places tab: pet-friendly places from a PostGIS nearby query, filtered by category. Staging build."
+/>
+
+## Constraints
+
+- **A small, self-hosted server.** Dokploy runs the apps, Postgres and Redis on one machine with
+  limited memory.
+- **Two engineers working in parallel.** Mobile and backend move at the same time, so the API had to
+  be a contract both sides could build against before the other side was finished.
+- **A fixed client scope.** Certificates are reviewed by a person, not an algorithm, and payments are
+  deferred by the client.
+
+## The decisions that matter
+
+<Decision
+  why="The contract is where a mobile engineer and a backend engineer working in parallel meet. As code rather than a document, it can't quietly go out of date."
+  title="One contract for every client"
+  considered="An OpenAPI spec with a generated client. The first version of the repo did exactly that."
+  chose="A ts-rest contract package: routes with Zod request and response schemas. The NestJS API implements it; the admin console and the mobile app call it through a typed client with React Query hooks. No code generation."
+  because="A route change becomes a compile error in all three apps at once, and there are no generated files to fall behind. Shared enums are tested against the Prisma schema, so drift fails a test instead of a release."
+  cost="Every app moves with the contract, so a breaking change has to land everywhere in one go."
+/>
+
+<Decision
+  why="A server that serves users shouldn't also be the build machine. Building elsewhere turns a deploy on the server into a pull and a restart."
+  title="Build where there is memory to spare"
+  considered="Let Dokploy build each deploy from the Git source, its default setup."
+  chose="GitHub-hosted runners build the API and admin images and push them to a private registry. Dokploy only pulls the new tag and restarts the container."
+  because="The Dokploy server ran out of memory mid-build and the build was killed with exit code 137. Every image is also tagged with its commit, so any release can be pinned or rolled back."
+  cost="A registry to run and credentials to manage, and deploys now depend on GitHub Actions."
+/>
+
+<Decision
+  why="Unit tests here are hand-mocked on purpose, so they stay fast. That makes them blind to exactly what breaks in a deploy, and the other two gates exist to see it."
+  title="Nothing ships unless three gates pass"
+  considered="Deploy on every push and rely on unit tests."
+  chose="The publish job waits for three jobs: format, lint, types and unit tests with coverage floors; the API integration suite against a real PostGIS and Redis; and Playwright driving production builds of the API and admin."
+  because="The integration and browser jobs catch what mocks cannot: real migrations, the cookie session, the content security policy, real API responses."
+  cost="Slower feedback on every push. A newer push cancels the run it replaces, so the queue never backs up."
+/>
+
+<Figure
+  src={admin}
+  wide
+  alt="Pookie Woofie admin dashboard on staging: account, onboarding and verified-dog counts, charts of owner gender and dog sex, and top breeds, with a sidebar of moderation and content queues."
+  caption="The admin console on staging, with test accounts. Every admin action goes through the admin API, which audit-logs every change; the browser suite signs in and walks these queues on each run."
+/>
+
+<Decision
+  why="Schema drift only shows itself when a real database meets the code. The pipeline makes CI that meeting point, so a deploy never is."
+  title="Migrations are checked before anything runs them"
+  considered="Trust every schema change to come with its migration."
+  chose="CI replays every migration into a separate shadow database and diffs the result against schema.prisma; any difference fails the build. On deploy, the API applies migrations before it starts and the API rolls out before the admin."
+  because="The admin calls the API, so the API's migrations have to land first. And a migration that fails stops the API from starting instead of letting new code run against an old schema."
+  cost="A second database in CI. The first version of this check reused the test database and wiped it, which is why it now gets its own."
+/>
+
+<Diagram spec={pookie} />
+
+## Every outside service sits behind a port
+
+Storage, SMS, mail, push notifications and OCR are interfaces with adapters chosen by configuration:
+S3, R2 or RustFS for storage, a log adapter or a real provider for messages. In production the API
+refuses to boot with the development log adapters, so a missing provider fails loudly at deploy
+instead of silently never sending a code.
+
+<Note>
+  A guard that checks configuration at boot turns a silent outage (codes that never arrive) into a
+  failed deploy that someone notices in minutes.
+</Note>
+
+## What the architecture leaves out
+
+Each of these was on the table. Each one has a reason to wait.
+
+<Note>
+  Each row removes moving parts from a two-engineer project, and each one leaves an interface
+  behind, so adding it later is an addition, not a rewrite.
+</Note>
+
+| Not built                      | Why not                                                                                                                                |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Microservices                  | A modular monolith: one NestJS app split into bounded feature modules. Any one can be extracted later; at this scale none needs to be. |
+| A job queue                    | Notifications fan out from in-process domain events after the transaction commits; scheduled jobs run behind a Redis leader lock.      |
+| Automatic certificate approval | An admin reviews every certificate. OCR is at most a pre-fill assist behind a port, and nothing is approved automatically.             |
+| Payments                       | Deferred by the client. A payment port keeps the seam, so billing can be added without restructuring.                                  |
+
+## Where it stands
+
+Pookie is in development. Staging runs on Dokploy and is redeployed by every push to develop that
+passes CI; main is wired to deploy production the same way. The mobile app is built with EAS. The API has 22
+feature modules over 36 Prisma models and 25 migrations, with a unit suite, an integration suite and
+nine Playwright specs guarding it.

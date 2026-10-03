@@ -71,6 +71,8 @@ npm run assets:logos -- <dir>  # company/university logos → trimmed real-colou
 10. **Private work stays private:** ARTHEN's repo is private, so describe its design in prose, diagrams
     and screenshots, with no code excerpts. Meducation's school is not named, and its screenshot is cropped to
     remove the school name.
+    Pookie Woofie (SolveServe client project, in development) may be named; never show its internal
+    registry or staging hosts, and no code excerpts.
 11. **Stack evidence is real:** every `usedIn` in `src/data/tech.ts` must be a place the tool was
     actually used.
 

@@ -13,7 +13,7 @@ interface Props {
 }
 const { entry, minutes, next } = Astro.props
 const d = entry.data
-const host = new URL(d.site.url).host
+const host = d.site.url ? new URL(d.site.url).host : undefined
 const meta = [
   ['Role', d.role],
   ['Team', d.team],
@@ -56,11 +56,13 @@ const meta = [
         </div>
       </dl>
       <div class="links">
-        <a class="btn btn-primary" href={d.site.url} target="_blank" rel="noopener noreferrer">
-          Visit {host}
-          <Icon name="ArrowUpRight" size={16} />
-          <span class="sr-only"> (opens in a new tab)</span>
-        </a>
+        {d.site.url && (
+          <a class="btn btn-primary" href={d.site.url} target="_blank" rel="noopener noreferrer">
+            Visit {host}
+            <Icon name="ArrowUpRight" size={16} />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
         {d.links.map((l) => (
           <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
             <Icon name="si:github" size={15} />
