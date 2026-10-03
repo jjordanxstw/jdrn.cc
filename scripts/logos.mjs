@@ -14,7 +14,7 @@ import sharp from 'sharp'
 const dir = process.argv[2]
 if (!dir) throw new Error('Pass the folder that holds the downloaded source logos')
 
-const MAX = 256 // longest side of the output, plenty for a 72×44 plate at 3× density
+const MAX = 160 // longest side of the output: sharp at 3× density on an 88×48 plate
 
 const sources = {
   solveserve: 'solveserve.png',
@@ -37,7 +37,7 @@ for (const [name, file] of Object.entries(sources)) {
     if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) data[i + 3] = 0
   }
   await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .png({ compressionLevel: 9 })
+    .png({ compressionLevel: 9, palette: true, quality: 92, effort: 10 })
     .toFile(`public/logos/${name}.png`)
   console.log(`public/logos/${name}.png  ${info.width}×${info.height}`)
 }
