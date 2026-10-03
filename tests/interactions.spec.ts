@@ -60,10 +60,25 @@ test('live product links: case-study button, address bar and Khavee', async ({ p
     ).toBeVisible()
   }
   await page.goto('/#experience')
-  await expect(page.getByRole('link', { name: /platform.khavee.ai/ })).toHaveAttribute(
+  const khavee = page.locator('#experience .tile', { hasText: 'Khavee AI' })
+  await expect(khavee.getByRole('link', { name: /^Khavee AI/ })).toHaveAttribute(
     'href',
     'https://platform.khavee.ai',
   )
+  await expect(khavee.getByRole('link', { name: /^Khavee AI/ })).toHaveAttribute('target', '_blank')
+})
+
+test('the SolveServe role shows product tiles, and Pookie opens its case study', async ({
+  page,
+}) => {
+  await page.goto('/#experience')
+  const pookie = page.locator('#experience .tile', { hasText: 'Pookie Woofie' })
+  await expect(pookie.locator('img')).toBeVisible()
+  await pookie.scrollIntoViewIfNeeded()
+  const box = await pookie.locator('.shot').boundingBox()
+  if (!box) throw new Error('tile image not rendered')
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(page).toHaveURL(/\/work\/pookie$/)
 })
 
 test('stack filter narrows tools to one project', async ({ page }) => {

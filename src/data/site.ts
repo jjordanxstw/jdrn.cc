@@ -62,11 +62,21 @@ export interface Role {
   period: string
   context?: string
   summary: string
-  /** Link to a case study of work done in this role */
-  caseStudy?: { label: string; href: string }
-  /** Screenshot under the role, in src/assets/experience */
-  image?: { file: 'khavee'; alt: string; caption: string; site?: LiveSite }
+  /** Products worked on in this role, shown as screenshot tiles under the summary. */
+  products?: RoleProduct[]
 }
+
+/** A product tile under a role: either a case study (image and status come from its MDX)
+ *  or a live product with its own screenshot in src/assets/experience. */
+export type RoleProduct =
+  | { caseStudy: string; blurb: string }
+  | {
+      name: string
+      blurb: string
+      image: 'khavee'
+      position?: string
+      site: LiveSite & { url: string }
+    }
 
 export const experience: { items: Role[] } = {
   items: [
@@ -78,14 +88,20 @@ export const experience: { items: Role[] } = {
       period: 'Dec 2025 – now',
       context: 'Part-time while finishing my degree, full-time from August 2026.',
       summary:
-        'Two products. On Pookie Woofie, a dog-matching mobile app, I own the backend, the shared API contract and the CI/CD pipeline that deploys it to Dokploy. On Khavee AI, a web platform for real-time AI avatars, I am one of three engineers, working on the Next.js interface, where 3D VRM characters are animated from the Khavee SDK’s speech and motion, and on the backend APIs and migrations behind it.',
-      caseStudy: { label: 'Read the Pookie Woofie case study', href: '/work/pookie' },
-      image: {
-        file: 'khavee',
-        alt: 'Khavee AI sign-in page with a full-body 3D anime-style avatar standing beside the form.',
-        caption: 'Khavee AI. The avatar is a VRM model rendered and animated in the browser.',
-        site: { url: 'https://platform.khavee.ai', state: 'live', status: 'Live' },
-      },
+        'Two products at a software house. On Pookie Woofie I own the backend, the shared API contract and the CI/CD pipeline. On Khavee AI I am one of three engineers, across the Next.js client that animates 3D avatars and the APIs behind it.',
+      products: [
+        {
+          caseStudy: 'pookie',
+          blurb: 'Dog-matching mobile app. Backend, architecture and CI/CD.',
+        },
+        {
+          name: 'Khavee AI',
+          blurb: 'Real-time AI avatars: VRM characters animated in the browser.',
+          image: 'khavee',
+          position: 'center',
+          site: { url: 'https://platform.khavee.ai', state: 'live', status: 'Live' },
+        },
+      ],
     },
     {
       title: 'Backend Developer Intern',

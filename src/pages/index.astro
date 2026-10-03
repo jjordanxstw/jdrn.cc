@@ -2,17 +2,45 @@
 import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import CompanyLogo from '../components/CompanyLogo.astro'
-import Figure from '../components/Figure.astro'
 import Icon from '../components/Icon.astro'
+import ProductTile from '../components/ProductTile.astro'
 import Sculpture from '../components/Sculpture.astro'
 import StackSection from '../components/StackSection.astro'
 import WorkCard from '../components/WorkCard.astro'
 import { closing, contact, education, experience, hero, identity } from '../data/site'
+import type { RoleProduct } from '../data/site'
 import khavee from '../assets/experience/khavee.webp'
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
 const images = { khavee }
 const flagship = work[0]
+const byId = new Map(work.map((entry) => [entry.id, entry]))
+
+// A product under a role links to its case study when it has one, otherwise to the live product.
+function tile(p: RoleProduct) {
+  if ('caseStudy' in p) {
+    const entry = byId.get(p.caseStudy)
+    if (!entry) throw new Error(`Unknown case study "${p.caseStudy}" in site.ts experience`)
+    return {
+      href: `/work/${entry.id}`,
+      title: entry.data.title,
+      blurb: p.blurb,
+      action: 'Read the case study',
+      image: entry.data.cover,
+      site: entry.data.site,
+    }
+  }
+  return {
+    href: p.site.url,
+    external: true,
+    title: p.name,
+    blurb: p.blurb,
+    action: `Visit ${new URL(p.site.url).host}`,
+    image: images[p.image],
+    position: p.position,
+    site: p.site,
+  }
+}
 ---
 
 <Base>
@@ -93,22 +121,12 @@ const flagship = work[0]
               </div>
               {role.context && <p class="role-context">{role.context}</p>}
               <p class="role-summary">{role.summary}</p>
-              {role.caseStudy && (
-                <p class="role-link">
-                  <a href={role.caseStudy.href}>
-                    {role.caseStudy.label}
-                    <Icon name="ArrowRight" size={14} />
-                  </a>
-                </p>
-              )}
-              {role.image && (
-                <Figure
-                  src={images[role.image.file]}
-                  alt={role.image.alt}
-                  caption={role.image.caption}
-                  site={role.image.site}
-                  sizes="(min-width: 720px) 30rem, calc(100vw - 6.25rem)"
-                />
+              {role.products && (
+                <div class="products">
+                  {role.products.map((p) => (
+                    <ProductTile {...tile(p)} />
+                  ))}
+                </div>
               )}
             </div>
           </li>
@@ -299,19 +317,15 @@ const flagship = work[0]
   .role-summary {
     margin-top: 0.4rem;
   }
-  .role-link {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
+  .products {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.1rem;
   }
-  .role-link a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-  .role-body :global(.figure) {
-    max-width: 30rem;
-    margin: 1rem 0 0;
+  @media (min-width: 560px) {
+    .products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .education {
     display: flex;
