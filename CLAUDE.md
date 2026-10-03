@@ -24,7 +24,7 @@ npm run knip           # unused files / deps / exports — must be clean
 npm test               # Playwright: smoke, interactions, axe a11y (needs a build first)
 npm run assets:sculpture   # rebuild the 1-bit sculpture PNGs (scripts/dither.mjs)
 npm run assets:og          # rebuild public/og.png (scripts/og.mjs)
-npm run assets:logos -- <dir>  # company logos → single-colour masks in public/logos
+npm run assets:logos -- <dir>  # company/university logos → trimmed real-colour PNGs in public/logos
 ```
 
 ## Where things live
@@ -50,11 +50,12 @@ npm run assets:logos -- <dir>  # company logos → single-colour masks in public
 3. **No scroll hijacking.** No smooth-scroll library, no pinned or scroll-scrubbed sections.
 4. **Motion budget:** one load moment (the sculpture "develops"); everything else answers user input.
    All of it is skipped under `prefers-reduced-motion`.
-5. **No accent color in the UI.** Emphasis = inversion (`--ink` ↔ `--paper`). UI icons, social icons
-   and company logos are single-colour and follow `--ink`. Full colour appears in exactly two places:
-   product screenshots, and **tech-stack logos in their official brand colours on a fixed dark badge**
-   (`<Icon brand>` inside `.brand-badge`). A brand colour that would not read on the badge falls back
-   to white, as those brands do on dark backgrounds.
+5. **No accent color in the UI.** Emphasis = inversion (`--ink` ↔ `--paper`). UI and social icons
+   are single-colour and follow `--ink`. Full colour appears in exactly three places: product
+   screenshots; **tech-stack logos** in their official colours on a fixed dark badge (`<Icon brand>`
+   inside `.brand-badge`, falling back to white where a colour would not read); and **company /
+   university logos** in their real colours on a fixed white plate (`CompanyLogo.astro`, assets from
+   `npm run assets:logos`).
 6. **JS budget < 10 KB gzipped per page**, vanilla TS only. Adding a UI framework needs a reason.
 7. **Every decorative visual has a caption and credit; every diagram has a text equivalent**
    (`<details>` in `Diagram.astro`).

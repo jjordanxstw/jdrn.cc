@@ -53,10 +53,8 @@ export interface Role {
   title: string
   org: string
   orgHref?: string
-  /** Single-colour mask from scripts/logos.mjs */
+  /** Real-colour logo from scripts/logos.mjs, shown on a white plate */
   logo?: string
-  /** Percentage of the logo tile the mark fills (default 78). */
-  logoFill?: number
   period: string
   context?: string
   summary: string
@@ -96,12 +94,19 @@ export const experience: { items: Role[] } = {
       org: 'Index Living Mall',
       orgHref: 'https://www.indexlivingmall.com',
       logo: '/logos/index.png',
-      logoFill: 100,
       period: 'May – Jul 2024',
       summary:
         'Replaced spreadsheet-based staff scheduling with an internal React calendar app. My first production code in a review-and-merge workflow.',
     },
   ],
+}
+
+export const education = {
+  degree: 'B.Eng. Computer Engineering and Digital Technology',
+  school: 'Chulalongkorn University',
+  logo: '/logos/chula.png',
+  years: '2023–2026',
+  before: 'Thailand Olympiad in Informatics camp',
 }
 
 export const closing = {

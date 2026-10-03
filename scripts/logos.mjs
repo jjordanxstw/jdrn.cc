@@ -1,53 +1,43 @@
-// Turns company logos into single-colour alpha masks (public/logos/*.png) so they render in the
-// site's ink colour via CSS `mask`, in both themes. Sources are the companies' own public site
-// assets; marks belong to their owners and are shown only to identify where I worked.
+// Prepares company and university logos (public/logos/*.png) in their real colours.
+// Sources are each organisation's own public site assets; marks belong to their owners and are
+// shown only to identify where I worked or studied. They render on a fixed white plate
+// (CompanyLogo.astro), the background these logos were designed for, in both themes.
 //
-// Usage: node scripts/logos.mjs <dir-with-downloaded-sources>
+// Usage: npm run assets:logos -- <dir-with-downloaded-sources>
+//   solveserve.png       https://solveserve.group/SolveServe_Light.png
+//   stream.png           https://www.stream.co.th/wp-content/uploads/2024/06/cropped-favicon-192x192.png
+//   index-wordmark.png   https://www.indexlivingmall.com/static/images/logo-2x_1-jKE.png
+//   chula.webp           https://web-cdn.chula.ac.th/web-dev/2026/07/favicon-1-300x300.webp
 
 import sharp from 'sharp'
 
 const dir = process.argv[2]
 if (!dir) throw new Error('Pass the folder that holds the downloaded source logos')
 
-const SIZE = 128
-const PAD = 16
+const MAX = 256 // longest side of the output, plenty for a 72×44 plate at 3× density
 
-// Each source needs a different rule for "which pixels are the mark".
 const sources = {
-  solveserve: { file: 'solveserve.png', ink: (r, g, b) => 255 - (r + g + b) / 3 > 60 },
-  stream: { file: 'stream.png', ink: (r, g, b, a) => a > 40 },
-  // The wordmark is "Index" (yellow) + "livingmall" (black); the yellow word is the brand mark.
-  index: {
-    pad: 4,
-    file: 'index-wordmark.png',
-    ink: (r, g, b, a) => a > 40 && r > 180 && g > 120 && b < 110,
-  },
+  solveserve: 'solveserve.png',
+  stream: 'stream.png',
+  index: 'index-wordmark.png',
+  chula: 'chula.webp',
 }
 
-for (const [name, { file, ink, pad = PAD }] of Object.entries(sources)) {
-  const { data, info } = await sharp(`${dir}/${file}`)
+for (const [name, file] of Object.entries(sources)) {
+  // Trim the margin (white or transparent) so every mark is sized by its own artwork,
+  // then make near-white pixels transparent so the plate shows through cleanly.
+  const trimmed = await sharp(`${dir}/${file}`)
     .ensureAlpha()
+    .trim({ threshold: 12 }) // trims whatever the corner colour is: white or transparent
+    .resize(MAX, MAX, { fit: 'inside', withoutEnlargement: true })
     .raw()
     .toBuffer({ resolveWithObject: true })
-  const out = Buffer.alloc(info.width * info.height * 4)
-  for (let i = 0; i < info.width * info.height; i++) {
-    const [r, g, b, a] = data.subarray(i * 4, i * 4 + 4)
-    out[i * 4 + 3] = ink(r, g, b, a) ? 255 : 0
+  const { data, info } = trimmed
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i] > 245 && data[i + 1] > 245 && data[i + 2] > 245) data[i + 3] = 0
   }
-  await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .trim({ threshold: 1 })
-    .resize(SIZE - pad * 2, SIZE - pad * 2, {
-      fit: 'contain',
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .extend({
-      top: pad,
-      bottom: pad,
-      left: pad,
-      right: pad,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
     .png({ compressionLevel: 9 })
     .toFile(`public/logos/${name}.png`)
-  console.log(`public/logos/${name}.png`)
+  console.log(`public/logos/${name}.png  ${info.width}×${info.height}`)
 }

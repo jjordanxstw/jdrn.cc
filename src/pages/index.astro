@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro'
 import Sculpture from '../components/Sculpture.astro'
 import StackSection from '../components/StackSection.astro'
 import WorkCard from '../components/WorkCard.astro'
-import { closing, contact, experience, hero, identity } from '../data/site'
+import { closing, contact, education, experience, hero, identity } from '../data/site'
 import khavee from '../assets/experience/khavee.webp'
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
@@ -72,7 +72,7 @@ const flagship = work[0]
       <ol class="roles">
         {experience.items.map((role) => (
           <li class="role">
-            <CompanyLogo src={role.logo} name={role.org} fill={role.logoFill} />
+            <CompanyLogo src={role.logo} name={role.org} />
             <div class="role-body">
               <div class="role-head">
                 <h3 class="role-title">
@@ -107,11 +107,10 @@ const flagship = work[0]
         ))}
       </ol>
       <div class="education">
-        <CompanyLogo name="Chulalongkorn University" />
+        <CompanyLogo src={education.logo} name={education.school} />
         <p>
-          <span class="font-medium">B.Eng. Computer Engineering and Digital Technology</span>,
-          Chulalongkorn University, 2023–2026. Before that, the{' '}
-          <a href="/about">Thailand Olympiad in Informatics camp</a>.
+          <span class="font-medium text-ink">{education.degree}</span>, {education.school},{' '}
+          {education.years}. Before that, the <a href="/about">{education.before}</a>.
         </p>
       </div>
     </div>
@@ -233,6 +232,15 @@ const flagship = work[0]
   .role {
     display: flex;
     gap: 1rem;
+  }
+  /* Phones: logo above the role so the text keeps the full width. */
+  @media (max-width: 560px) {
+    .role,
+    .education {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
   }
   .role-body {
     flex: 1;

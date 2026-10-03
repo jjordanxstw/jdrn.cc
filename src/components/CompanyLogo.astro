@@ -1,13 +1,12 @@
 ---
-// Company marks are single-colour alpha masks (scripts/logos.mjs) painted in --ink,
-// so they sit in the black-and-white palette and follow the theme.
+// Company and university logos in their real colours, on a fixed white plate in both themes —
+// the background these marks were designed for (the mirror of the dark .brand-badge behind tech
+// logos). Landscape so a wordmark (Index Living Mall) is as legible as a square emblem.
 interface Props {
   src?: string
   name: string
-  /** How much of the tile the mark fills; wide wordmarks need more. */
-  fill?: number
 }
-const { src, name, fill = 78 } = Astro.props
+const { src, name } = Astro.props
 const initials = name
   .split(/\s+/)
   .map((w) => w[0])
@@ -15,34 +14,41 @@ const initials = name
   .slice(0, 2)
 ---
 
-<span class="logo" aria-hidden="true">
+<span class="plate" aria-hidden="true">
   {src ? (
-    <span class="mark" style={`--logo: url(${src}); --fill: ${fill}%`} />
+    <img src={src} alt="" loading="lazy" decoding="async" />
   ) : (
     <span class="initials">{initials}</span>
   )}
 </span>
 
 <style>
-  .logo {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
+  .plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
+    box-sizing: border-box;
+    width: 5.5rem;
+    height: 3rem;
+    padding: 0.375rem;
+    overflow: hidden;
     border: 1px solid var(--rule);
     border-radius: 8px;
-    background: var(--paper);
+    background: #ffffff;
   }
-  .mark {
-    width: 100%;
-    height: 100%;
-    background: var(--ink);
-    mask: var(--logo) center / var(--fill) no-repeat;
-    -webkit-mask: var(--logo) center / var(--fill) no-repeat;
+  /* Fixed-height flex box gives max-height a definite reference, so every mark fits inside. */
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
   .initials {
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    color: #000000;
   }
 </style>
