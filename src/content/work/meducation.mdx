@@ -1,6 +1,6 @@
 ---
 title: Meducation
-headline: Three apps, one contract, zero budget
+headline: Three apps sharing one contract, on free-tier hosting
 kind: Private study portal for medical students
 summary: A students-only portal with 233 student accounts and 682 lectures. Three apps share one contract, and it runs through exam season on free tiers.
 year: 2026
@@ -43,7 +43,7 @@ import Note from '../../components/Note.astro'
 import { meducation } from '../../data/diagrams'
 import admin from '../../assets/work/meducation/admin.webp'
 
-## A small audience with sharp peaks
+## A small audience with busy exam weeks
 
 The portal belongs to one medical school's students and is private to them. Students share video and
 document links before exams and review what others have shared. Admins curate it. Today it holds **682
@@ -66,7 +66,7 @@ handle that peak on infrastructure that costs nothing.
 - **Two very different users.** Many students with low privilege; a few admins who can change what
   everyone sees.
 
-## The decisions that matter
+## Key decisions
 
 <Decision
   why="Types generated from the database mirror the tables, but the front ends depend on the API's responses. With the contract in between, the schema can change without breaking a client, and no client can rely on a column the API never promised."
@@ -97,7 +97,7 @@ handle that peak on infrastructure that costs nothing.
 
 <Diagram spec={meducation} />
 
-## Built for the exam-week peak
+## Handling exam-week traffic
 
 Low average traffic with short bursts favours fewer, cheaper requests over more servers. Session checks
 on the student app are cached so navigation doesn't hit the API every time. Responses are compressed,
@@ -105,8 +105,8 @@ and the API standardizes validation, errors and request tracing, so a problem du
 traced from one log line.
 
 <Note>
-  Free tiers cap resources, not just cost, so scaling out isn't an option. The cheapest request
-  during a peak is the one the client never sends.
+  Free tiers limit resources as well as cost, so adding servers isn't an option. Sending fewer
+  requests from the client is what helps most.
 </Note>
 
 ## Where it stands

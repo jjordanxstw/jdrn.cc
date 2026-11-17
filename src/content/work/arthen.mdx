@@ -1,8 +1,8 @@
 ---
 title: ARTHEN
-headline: Overselling a drop should be impossible, not unlikely
+headline: Preventing overselling in limited drops
 kind: Commerce platform for my streetwear label
-summary: A storefront, admin and API, built solo in two weeks, where overselling a limited drop is impossible by construction.
+summary: A storefront, admin and API that I built solo in two weeks, designed so a limited drop can’t be oversold.
 year: 2026
 role: Co-founder and solo engineer
 team: Two founders. I built the software; my co-founder runs brand, product and marketing, and tests every release.
@@ -34,7 +34,7 @@ order: 1
 glance:
   problem: Limited drops sell out in minutes, and payment is a bank transfer that a person checks later. Every oversold unit is a refund and an apology to someone who already paid.
   role: Co-founder and solo engineer. Architecture, data model, API, storefront, admin and deploys.
-  decision: Stock and quota change only inside single conditional SQL statements, so the database, not application code, makes overselling impossible.
+  decision: Stock and quota change only inside single conditional SQL statements, so the database, not application code, prevents overselling.
   outcome: Built in two weeks and live behind a holding page. In tests, 50 concurrent claims on a quota of 10, and 200 concurrent reservations on a stock of 10, each succeed exactly 10 times.
 ---
 
@@ -49,7 +49,7 @@ import pay from '../../assets/work/arthen/pay.webp'
 import product from '../../assets/work/arthen/product.webp'
 import { arthen } from '../../data/diagrams'
 
-## A drop is a concurrency problem dressed as a shop
+## Many buyers, limited stock
 
 ARTHEN is a streetwear label I co-founded with a close friend. He owns the brand, the clothes and the
 marketing. I own everything that runs on a server. The first launch is one product, sold as a limited
@@ -70,15 +70,15 @@ later.**
   caption="A pre-order product page. '17 of 40 pieces reserved' is the same counter the SQL function guards, and the crossed-out XXL is a quota that reached its limit. Local build with seed data."
 />
 
-## Four constraints shaped everything
+## Constraints
 
-- **One engineer, two weeks.** Anything that wasn't the core problem had to be boring.
+- **One engineer, two weeks.** Anything outside the core problem used simple, well-known tools.
 - **Manual payments.** Slip review is a person, so a reservation has to outlive the checkout.
 - **An edge runtime.** Cloudflare Workers can't keep a database connection between requests.
 - **Free tiers.** Postgres runs on Neon, which suspends after five idle minutes and allows about 400
   compute-hours a month.
 
-## The decisions that matter
+## Key decisions
 
 <Decision
   why="A lock held in application code lives outside the transaction that writes the order, so a Worker that dies halfway can leave the two disagreeing. A single UPDATE either happens or it doesn't, and Postgres already serializes writes to the same row, so the guarantee costs nothing extra."
@@ -89,7 +89,7 @@ later.**
   cost="The most important logic lives in SQL migrations, which are harder to read and refactor than TypeScript."
 />
 
-The test that matters fires 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a
+The main concurrency test fires 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a
 stock of 10. Exactly 10 succeed, every run.
 
 <Figure
@@ -104,7 +104,7 @@ stock of 10. Exactly 10 succeed, every run.
   title="The ledger is the truth; counters are a cache"
   considered="Increment and decrement stock columns directly."
   chose="Every inventory change writes a movement row in the same transaction. Every order status change goes through one state-machine check and is guarded by the status it expects to move from."
-  because="When a number looks wrong, the ledger says why. And a race that tries to move an order twice fails loudly instead of counting twice."
+  because="When a number looks wrong, the ledger says why. And a race that tries to move an order twice fails with an error instead of counting twice."
   cost="More rows per order, and a stricter write path for every future feature."
 />
 
@@ -141,7 +141,7 @@ stock of 10. Exactly 10 succeed, every run.
 
 <Diagram spec={arthen} />
 
-## What I deliberately didn't build
+## What I chose not to build yet
 
 Every item below was a real option. Each one has a trigger for when it becomes worth building.
 
@@ -158,7 +158,7 @@ Every item below was a real option. Each one has a trigger for when it becomes w
 | Automated slip OCR       | Manual review takes minutes a day at launch volume and catches what OCR would miss. The fields OCR would fill already exist.       |
 | Event sourcing           | The inventory ledger and the admin audit log already give the audit trail that matters.                                            |
 
-## Abuse is part of the spec
+## Limiting abuse
 
 Checking out over and over and letting the timers run is a cheap way to lock up a drop. So holds are
 bounded four ways: a cap on units per order, a cap on open unpaid orders per email or phone, a checkout
@@ -181,7 +181,7 @@ returns uniform 404s.
 
 ## Where it stands
 
-The platform is finished and running in production behind its own "close the shop" holding page while
+The platform is running in production behind its own "close the shop" holding page while
 the first samples are made. What can be verified today: no overselling under concurrent load in tests,
 a database that sleeps when nobody is shopping, and a growth path (cards, more products, stocked
 inventory) that only adds code. Switching a product from pre-order to stocked is a setting, not a

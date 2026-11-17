@@ -27,7 +27,7 @@ const resume = {
     { text: 'linkedin.com/in/jjordanxstw', href: 'https://www.linkedin.com/in/jjordanxstw' },
   ],
   summary:
-    'Full-stack engineer who works on the parts of a product that can’t be wrong: orders, payments, auth and the data underneath them. TypeScript end to end, PostgreSQL for anything that must stay correct, edge runtimes for delivery.',
+    'Full-stack software engineer working mostly on the backend: APIs, PostgreSQL, sign-in, and order and payment flows. TypeScript with NestJS, Hono and Next.js, deployed to Cloudflare Workers, Vercel and Docker-based hosts.',
   experience: [
     {
       role: 'Software Engineer',
@@ -65,7 +65,7 @@ const resume = {
       note: 'TypeScript, Hono on Cloudflare Workers, Next.js 16, PostgreSQL + Drizzle, Turborepo',
       points: [
         'Designed and built the platform (storefront, admin and API) solo in two weeks. It runs in production behind a holding page while the first product samples are made.',
-        'Made overselling a limited drop **impossible by construction**: every stock and quota change is a single conditional SQL statement. Tests firing 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a stock of 10, succeed exactly 10 times each.',
+        'Prevented overselling of limited drops at the **database level**: every stock and quota change is a single conditional SQL statement. Tests firing 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a stock of 10, succeed exactly 10 times each.',
         'Kept business rules in a framework-free core (money, pricing, order state machine, payment-provider interface) with layer boundaries enforced by a test. Adding card payments is one new provider with no order-logic changes.',
         'Designed for free-tier infrastructure: a KV watermark stopped the 5-minute expiry cron from waking the database 288 times a day, and a closed shop serves every request without a single query.',
       ],
@@ -77,9 +77,9 @@ const resume = {
       note: 'NestJS, Next.js, Refine, Supabase PostgreSQL, pnpm monorepo',
       points: [
         'Built and maintain a students-only portal for sharing exam-prep resources at a Thai medical school, used by **233 student accounts** and holding 682 lectures across 24 subjects.',
-        'Architected 3 apps (student web, admin and API) on one shared contracts package for types and error codes, so the front ends and API can’t drift apart silently.',
+        'Designed 3 apps (student web, admin and API) on one shared contracts package for types and error codes, so the front ends and API can’t drift apart silently.',
         'Implemented two auth models for two threat levels: OAuth for students, and JWT with rotating refresh tokens and a single active session for admins, with rate-limited auth routes.',
-        'Kept it stable through exam-season traffic spikes on zero budget (Supabase, Render and Vercel free tiers) with SQL-first migrations, retention jobs and reduced request churn.',
+        'Runs on free tiers (Supabase, Render and Vercel) through exam-season traffic peaks, with SQL migrations, data-retention jobs and fewer API calls per page.',
       ],
     },
   ],

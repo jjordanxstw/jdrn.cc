@@ -41,7 +41,7 @@ export interface DiagramSpec {
 
 export const arthen: DiagramSpec = {
   id: 'arthen',
-  title: 'ARTHEN: three apps, one core, and a database that decides who gets the last unit.',
+  title: 'ARTHEN: three apps, a shared core, and the database that enforces stock limits.',
   width: 680,
   height: 400,
   node: { w: 180, h: 56 },
@@ -108,7 +108,7 @@ export const arthen: DiagramSpec = {
         {
           nodes: ['api', 'db'],
           edges: ['api-db'],
-          text: 'The UPDATE is guarded by the status it expects to move from. If another admin got there first, nothing changes and the second click fails loudly.',
+          text: 'The UPDATE is guarded by the status it expects to move from. If another admin got there first, nothing changes and the second click gets an error.',
         },
         {
           nodes: ['api', 'notify'],

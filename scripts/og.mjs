@@ -24,7 +24,7 @@ const html = `<!doctype html>
   img { position: absolute; right: 40px; bottom: 0; width: 405px; height: 540px; image-rendering: pixelated; }
 </style></head><body>
   <div class="name">Suttawit Kaewmuangfang</div>
-  <div class="line">Full-stack engineer for the parts of a product that can’t be wrong.</div>
+  <div class="line">Full-stack engineer, mostly backend: APIs, databases and payments.</div>
   <div class="meta">jdrn.cc  /  Software Engineer, Bangkok</div>
   <img src="${sculpture}" alt="">
 </body></html>`

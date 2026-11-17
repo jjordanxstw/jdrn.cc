@@ -26,8 +26,7 @@ export const nav = [
 ] as const
 
 export const hero = {
-  statement:
-    'I’m a full-stack engineer who works on the parts of a product that can’t be wrong: orders, payments, auth, and the data underneath them.',
+  statement: 'I’m a full-stack engineer who works mostly on backends and databases.',
   now: 'Software Engineer at SolveServe Group in Bangkok. B.Eng. in Computer Engineering and Digital Technology, Chulalongkorn University, 2026.',
 }
 
@@ -113,12 +112,12 @@ export const education = {
 }
 
 export const closing = {
-  line: 'Happy to talk about full-stack roles, and about systems that have to be right.',
+  line: 'I’m open to full-stack and backend roles. Email is the best way to reach me.',
 }
 
 export const seo = {
   title: 'Suttawit Kaewmuangfang — Software Engineer',
   description:
-    'Full-stack engineer in Bangkok working on the parts of a product that can’t be wrong: orders, payments, auth and data. Case studies: ARTHEN and Meducation.',
+    'Suttawit Kaewmuangfang, a full-stack software engineer in Bangkok. Case studies: ARTHEN and Meducation.',
   ogImage: '/og.png',
 }

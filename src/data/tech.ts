@@ -24,7 +24,7 @@ export interface TechGroup {
 export const stack: TechGroup[] = [
   {
     name: 'Languages',
-    why: 'TypeScript for everything that ships. SQL wherever correctness under concurrency matters.',
+    why: 'Mostly TypeScript, with SQL for database work.',
     items: [
       {
         name: 'TypeScript',
@@ -42,7 +42,7 @@ export const stack: TechGroup[] = [
   },
   {
     name: 'Frontend & mobile',
-    why: 'React everywhere: Next.js for products, Vite for admin tools, Expo for mobile, Astro for content.',
+    why: 'React in most projects: Next.js for products, Vite for admin tools, Expo for mobile, Astro for this site.',
     items: [
       {
         name: 'React',
@@ -68,7 +68,7 @@ export const stack: TechGroup[] = [
   },
   {
     name: 'Backend & APIs',
-    why: 'Typed REST with a schema at every boundary. Hono at the edge, NestJS for larger services.',
+    why: 'REST APIs with request validation. Hono on Cloudflare Workers, NestJS for larger services.',
     items: [
       {
         name: 'Node.js',
@@ -84,7 +84,7 @@ export const stack: TechGroup[] = [
   },
   {
     name: 'Data',
-    why: 'PostgreSQL first. Critical paths in SQL, the rest through Drizzle, Prisma or Supabase.',
+    why: 'Mostly PostgreSQL, through Drizzle, Prisma or Supabase, with plain SQL where it matters.',
     items: [
       { name: 'PostgreSQL', icon: 'si:postgresql', usedIn: ['ARTHEN', 'SolveServe', 'Meducation'] },
       { name: 'Prisma', icon: 'si:prisma', usedIn: ['SolveServe'] },
@@ -97,7 +97,7 @@ export const stack: TechGroup[] = [
   },
   {
     name: 'Infrastructure',
-    why: 'Boring, cheap and explainable. Edge Workers, Vercel or a self-hosted Dokploy server, with images built in CI.',
+    why: 'Simple, low-cost hosting: Cloudflare Workers, Vercel, Render or a self-hosted Dokploy server, with deploys from CI.',
     items: [
       { name: 'Docker', icon: 'si:docker', usedIn: ['ARTHEN', 'SolveServe'] },
       { name: 'GitHub Actions', icon: 'si:githubactions', usedIn: ['ARTHEN', 'SolveServe'] },
@@ -111,7 +111,7 @@ export const stack: TechGroup[] = [
   },
   {
     name: 'Quality',
-    why: 'A test for every invariant, and errors I hear about before users report them.',
+    why: 'Tests for the rules that matter most, and error tracking in production.',
     items: [
       { name: 'Vitest', icon: 'si:vitest', usedIn: ['ARTHEN'] },
       { name: 'Jest', icon: 'si:jest', usedIn: ['SolveServe'] },
