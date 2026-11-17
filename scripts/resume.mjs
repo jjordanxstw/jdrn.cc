@@ -36,7 +36,7 @@ const resume = {
       note: 'Part-time while completing my degree; full-time since Aug 2026',
       points: [
         'Designed the architecture and built the backend and CI/CD for a client’s mobile app: moved a Firebase prototype to a NestJS and PostgreSQL monorepo with CI-gated deploys to staging and production.',
-        'One of three engineers on the company’s real-time 3D avatar product: integrated a third-party AI 3D-model generation API end to end (signed webhooks to generator UI) and rebuilt the web app and landing site to a new design. Prototyped low-cost webcam motion capture (a second camera for depth) for simple avatar clips such as idle and talking.',
+        'One of three engineers on the company’s real-time 3D avatar product: integrated a third-party AI 3D-model generation API end to end (from signed webhooks to the generator UI) and rebuilt the web app and landing site to a new design. Prototyped low-cost webcam motion capture (a second camera for depth) for simple clips such as idle and talking.',
         'Set up and built most of a private hospital’s bilingual WordPress site; CI lints every push and builds the exact zip that ships, released as a backup restore because the host allows wp-admin access only.',
       ],
     },
@@ -60,11 +60,11 @@ const resume = {
   projects: [
     {
       role: 'ARTHEN',
-      org: 'Commerce platform for my streetwear label (co-founder, sole engineer)',
+      org: 'Commerce platform for my streetwear label (co-founder, solo engineer)',
       dates: '2026',
       note: 'TypeScript, Hono on Cloudflare Workers, Next.js 16, PostgreSQL + Drizzle, Turborepo',
       points: [
-        'Designed and built the entire platform (storefront, admin and API) solo in two weeks. It runs in production behind a holding page while the first product samples are made.',
+        'Designed and built the platform (storefront, admin and API) solo in two weeks. It runs in production behind a holding page while the first product samples are made.',
         'Made overselling a limited drop **impossible by construction**: every stock and quota change is a single conditional SQL statement. Tests firing 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a stock of 10, succeed exactly 10 times each.',
         'Kept business rules in a framework-free core (money, pricing, order state machine, payment-provider interface) with layer boundaries enforced by a test. Adding card payments is one new provider with no order-logic changes.',
         'Designed for free-tier infrastructure: a KV watermark stopped the 5-minute expiry cron from waking the database 288 times a day, and a closed shop serves every request without a single query.',
@@ -76,7 +76,7 @@ const resume = {
       dates: '2026',
       note: 'NestJS, Next.js, Refine, Supabase PostgreSQL, pnpm monorepo',
       points: [
-        'Built and run a students-only portal for sharing exam-prep resources at a Thai medical school, used by **233 student accounts** and holding 682 lectures across 24 subjects.',
+        'Built and maintain a students-only portal for sharing exam-prep resources at a Thai medical school, used by **233 student accounts** and holding 682 lectures across 24 subjects.',
         'Architected 3 apps (student web, admin and API) on one shared contracts package for types and error codes, so the front ends and API can’t drift apart silently.',
         'Implemented two auth models for two threat levels: OAuth for students, and JWT with rotating refresh tokens and a single active session for admins, with rate-limited auth routes.',
         'Kept it stable through exam-season traffic spikes on zero budget (Supabase, Render and Vercel free tiers) with SQL-first migrations, retention jobs and reduced request churn.',

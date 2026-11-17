@@ -4,8 +4,8 @@ headline: Overselling a drop should be impossible, not unlikely
 kind: Commerce platform for my streetwear label
 summary: A storefront, admin and API, built solo in two weeks, where overselling a limited drop is impossible by construction.
 year: 2026
-role: Co-founder and sole engineer
-team: Two founders. I built all of the software; my co-founder runs brand, product and marketing, and tests every release.
+role: Co-founder and solo engineer
+team: Two founders. I built the software; my co-founder runs brand, product and marketing, and tests every release.
 status: Live in production behind a holding page while the first samples are made.
 stack:
   - TypeScript
@@ -33,7 +33,7 @@ site:
 order: 1
 glance:
   problem: Limited drops sell out in minutes, and payment is a bank transfer that a person checks later. Every oversold unit is a refund and an apology to someone who already paid.
-  role: Co-founder and sole engineer. Architecture, data model, API, storefront, admin and deploys.
+  role: Co-founder and solo engineer. Architecture, data model, API, storefront, admin and deploys.
   decision: Stock and quota change only inside single conditional SQL statements, so the database, not application code, makes overselling impossible.
   outcome: Built in two weeks and live behind a holding page. In tests, 50 concurrent claims on a quota of 10, and 200 concurrent reservations on a stock of 10, each succeed exactly 10 times.
 ---

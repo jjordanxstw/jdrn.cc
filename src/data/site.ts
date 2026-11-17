@@ -28,7 +28,7 @@ export const nav = [
 export const hero = {
   statement:
     'I’m a full-stack engineer who works on the parts of a product that can’t be wrong: orders, payments, auth, and the data underneath them.',
-  now: 'Software Engineer at SolveServe Group in Bangkok. B.Eng. in Computer Engineering, Chulalongkorn University, 2026.',
+  now: 'Software Engineer at SolveServe Group in Bangkok. B.Eng. in Computer Engineering and Digital Technology, Chulalongkorn University, 2026.',
 }
 
 export const sculpture = {
@@ -90,7 +90,7 @@ export const experience: { items: Role[] } = {
       logo: '/logos/stream.png',
       period: 'May – Jul 2026',
       summary:
-        'Built REST endpoints and Oracle DB migrations in NestJS from Figma designs, on a system for a Thai government regulator, across four of its five sprints.',
+        'Built REST endpoints and Oracle DB migrations in NestJS from Figma designs, on a system for a Thai government regulator, across four of the project’s five sprints.',
     },
     {
       title: 'Frontend Developer Intern',
