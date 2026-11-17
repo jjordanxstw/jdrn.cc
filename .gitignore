@@ -14,3 +14,6 @@ dist
 # v1 3D source scans (third-party, license unknown); kept locally, never committed
 models-src/
 .cache/
+
+# Résumé copy with a phone number (scripts/resume.mjs); never committed
+/private/

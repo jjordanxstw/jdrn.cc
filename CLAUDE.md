@@ -24,6 +24,7 @@ npm run knip           # unused files / deps / exports — must be clean
 npm test               # Playwright: smoke, interactions, axe a11y (needs a build first)
 npm run assets:sculpture   # rebuild the 1-bit sculpture PNGs (scripts/dither.mjs)
 npm run assets:og          # rebuild public/og.png (scripts/og.mjs)
+npm run assets:resume      # rebuild public/resume.pdf, one A4 page (content in scripts/resume.mjs)
 npm run assets:logos -- <dir>  # company/university logos → trimmed real-colour PNGs in public/logos
 ```
 

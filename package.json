@@ -15,7 +15,8 @@
     "test": "playwright test",
     "assets:sculpture": "node scripts/dither.mjs",
     "assets:og": "node scripts/og.mjs",
-    "assets:logos": "node scripts/logos.mjs"
+    "assets:logos": "node scripts/logos.mjs",
+    "assets:resume": "node scripts/resume.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",
