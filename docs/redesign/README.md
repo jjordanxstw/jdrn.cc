@@ -26,6 +26,10 @@ looking like a component-library template.
 | 2026-10-02 | Logo colour | Tech-stack logos in official brand colours on a fixed dark badge (owner); Playwright and Oracle from Devicon |
 | 2026-10-04 | Company logos | Real colours on a fixed white plate (88×68, fits the Index Living Mall wordmark); Chula emblem added to education (owner) |
 | 2026-10-04 | Pookie Woofie | Third case study (SolveServe, backend + architecture + CI/CD); ARTHEN becomes a full-width featured card; owner-supplied screenshots composed into the cover; Stack filter "SolveServe" renamed "Khavee AI" |
+| 2026-11-18 | Meducation | New cover (subject library, live, cropped: no student name, no MedPi mark) and an admin-dashboard figure (another admin's username painted out). 194 → 233 student accounts; 682 lectures across 24 subjects (owner, from the production admin) |
+| 2026-11-18 | SolveServe role | Summary + 3 unnamed bullets (client mobile app; avatar product: 3D-generation API + redesign; hospital WordPress site), each checked against git history. Tool names (Tripo, Brilliant/MCP) left for interviews (owner can override) |
+| 2026-11-17 | SolveServe products | Pookie Woofie case study and Khavee AI tile removed; the role is described in prose without product names or images, like Stream I.T. Selected work = ARTHEN + Meducation; Stack filter chip "SolveServe" replaces "Pookie" and "Khavee AI" (owner) |
+| 2026-11-17 | Legitimacy pass | Pookie compacted and credited to the team (3 engineers per git history; prototype by teammates); OIC → "a Thai government regulator"; Khavee = SolveServe's own product; degree completed 2026; full-time at SolveServe since Aug 2026 (owner) |
 | 2026-10-02 | Title | "Software Engineer". Read senior, don't claim it (see 02) |
 
 ## Documents
@@ -56,8 +60,6 @@ looking like a component-library template.
 
 ## Open items for the owner
 
-- Check the inferred month in "full-time from August 2026" (site + resume).
-- Check your Stream I.T. internship agreement for an NDA before OIC is named publicly.
 - Replace `public/resume.pdf` with the new Canva export of `resume-new.md`.
 - Review the drafted principles on `/about`. They're written from your work; make sure they sound like you.
 - When ready: `git push -u origin refactor/redesign` and open the PR (and push the `v1-noir` tag).

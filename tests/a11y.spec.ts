@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/about', '/work/arthen', '/work/pookie', '/work/meducation']
+const routes = ['/', '/about', '/work/arthen', '/work/meducation']
 
 for (const scheme of ['light', 'dark'] as const) {
   for (const route of routes) {

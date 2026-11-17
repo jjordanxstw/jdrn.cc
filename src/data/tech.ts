@@ -5,14 +5,7 @@
 // ============================================================
 
 /** Filter chips in the Stack section, in display order. */
-export const places = [
-  'ARTHEN',
-  'Pookie',
-  'Meducation',
-  'Khavee AI',
-  'Stream I.T.',
-  'This site',
-] as const
+export const places = ['ARTHEN', 'Meducation', 'SolveServe', 'Stream I.T.', 'This site'] as const
 export type Place = (typeof places)[number] | 'Index Living Mall' | 'TOI'
 
 export interface Tech {
@@ -36,9 +29,13 @@ export const stack: TechGroup[] = [
       {
         name: 'TypeScript',
         icon: 'si:typescript',
-        usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Khavee AI', 'This site'],
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation', 'This site'],
       },
-      { name: 'SQL', icon: 'Database', usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Stream I.T.'] },
+      {
+        name: 'SQL',
+        icon: 'Database',
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation', 'Stream I.T.'],
+      },
       { name: 'JavaScript', icon: 'si:javascript', usedIn: ['Index Living Mall'] },
       { name: 'C++', icon: 'si:cplusplus', usedIn: ['TOI'] },
     ],
@@ -50,22 +47,22 @@ export const stack: TechGroup[] = [
       {
         name: 'React',
         icon: 'si:react',
-        usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Khavee AI', 'Index Living Mall'],
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation', 'Index Living Mall'],
       },
       {
         name: 'Next.js',
         icon: 'si:nextdotjs',
-        usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Khavee AI'],
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation'],
       },
-      { name: 'Expo', icon: 'si:expo', usedIn: ['Pookie'] },
+      { name: 'Expo', icon: 'si:expo', usedIn: ['SolveServe'] },
       { name: 'Vite', icon: 'si:vite', usedIn: ['ARTHEN', 'Meducation'] },
-      { name: 'TanStack', icon: 'si:tanstack', usedIn: ['ARTHEN', 'Pookie', 'Meducation'] },
+      { name: 'TanStack', icon: 'si:tanstack', usedIn: ['ARTHEN', 'SolveServe', 'Meducation'] },
       {
         name: 'Tailwind CSS',
         icon: 'si:tailwindcss',
-        usedIn: ['Pookie', 'Meducation', 'This site'],
+        usedIn: ['SolveServe', 'Meducation', 'This site'],
       },
-      { name: 'Three.js', icon: 'si:threedotjs', usedIn: ['Khavee AI'] },
+      { name: 'Three.js', icon: 'si:threedotjs', usedIn: ['SolveServe'] },
       { name: 'Astro', icon: 'si:astro', usedIn: ['This site'] },
     ],
   },
@@ -76,12 +73,12 @@ export const stack: TechGroup[] = [
       {
         name: 'Node.js',
         icon: 'si:nodedotjs',
-        usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Stream I.T.'],
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation', 'Stream I.T.'],
       },
-      { name: 'NestJS', icon: 'si:nestjs', usedIn: ['Pookie', 'Meducation', 'Stream I.T.'] },
+      { name: 'NestJS', icon: 'si:nestjs', usedIn: ['SolveServe', 'Meducation', 'Stream I.T.'] },
       { name: 'Hono', icon: 'si:hono', usedIn: ['ARTHEN'] },
-      { name: 'Zod', icon: 'si:zod', usedIn: ['ARTHEN', 'Pookie'] },
-      { name: 'Socket.IO', icon: 'si:socketdotio', usedIn: ['Pookie'] },
+      { name: 'Zod', icon: 'si:zod', usedIn: ['ARTHEN', 'SolveServe'] },
+      { name: 'Socket.IO', icon: 'si:socketdotio', usedIn: ['SolveServe'] },
       { name: 'Better Auth', icon: 'si:betterauth', usedIn: ['ARTHEN'] },
     ],
   },
@@ -89,10 +86,10 @@ export const stack: TechGroup[] = [
     name: 'Data',
     why: 'PostgreSQL first. Critical paths in SQL, the rest through Drizzle, Prisma or Supabase.',
     items: [
-      { name: 'PostgreSQL', icon: 'si:postgresql', usedIn: ['ARTHEN', 'Pookie', 'Meducation'] },
-      { name: 'Prisma', icon: 'si:prisma', usedIn: ['Pookie'] },
-      { name: 'Drizzle', icon: 'si:drizzle', usedIn: ['ARTHEN'] },
-      { name: 'Redis', icon: 'si:redis', usedIn: ['Pookie'] },
+      { name: 'PostgreSQL', icon: 'si:postgresql', usedIn: ['ARTHEN', 'SolveServe', 'Meducation'] },
+      { name: 'Prisma', icon: 'si:prisma', usedIn: ['SolveServe'] },
+      { name: 'Drizzle', icon: 'si:drizzle', usedIn: ['ARTHEN', 'SolveServe'] },
+      { name: 'Redis', icon: 'si:redis', usedIn: ['SolveServe'] },
       { name: 'Supabase', icon: 'si:supabase', usedIn: ['Meducation'] },
       { name: 'Neon', icon: 'si:neon', usedIn: ['ARTHEN'] },
       { name: 'Oracle DB', icon: 'dev:oracle', usedIn: ['Stream I.T.'] },
@@ -102,14 +99,14 @@ export const stack: TechGroup[] = [
     name: 'Infrastructure',
     why: 'Boring, cheap and explainable. Edge Workers, Vercel or a self-hosted Dokploy server, with images built in CI.',
     items: [
-      { name: 'Docker', icon: 'si:docker', usedIn: ['ARTHEN', 'Pookie'] },
-      { name: 'GitHub Actions', icon: 'si:githubactions', usedIn: ['ARTHEN', 'Pookie'] },
-      { name: 'Dokploy', icon: 'Server', usedIn: ['Pookie'] },
+      { name: 'Docker', icon: 'si:docker', usedIn: ['ARTHEN', 'SolveServe'] },
+      { name: 'GitHub Actions', icon: 'si:githubactions', usedIn: ['ARTHEN', 'SolveServe'] },
+      { name: 'Dokploy', icon: 'Server', usedIn: ['SolveServe'] },
       { name: 'Cloudflare Workers', icon: 'si:cloudflareworkers', usedIn: ['ARTHEN'] },
       { name: 'Vercel', icon: 'si:vercel', usedIn: ['Meducation', 'This site'] },
       { name: 'Render', icon: 'si:render', usedIn: ['Meducation'] },
-      { name: 'Turborepo', icon: 'si:turborepo', usedIn: ['ARTHEN', 'Pookie'] },
-      { name: 'pnpm', icon: 'si:pnpm', usedIn: ['ARTHEN', 'Pookie', 'Meducation'] },
+      { name: 'Turborepo', icon: 'si:turborepo', usedIn: ['ARTHEN', 'SolveServe'] },
+      { name: 'pnpm', icon: 'si:pnpm', usedIn: ['ARTHEN', 'SolveServe', 'Meducation'] },
     ],
   },
   {
@@ -117,13 +114,17 @@ export const stack: TechGroup[] = [
     why: 'A test for every invariant, and errors I hear about before users report them.',
     items: [
       { name: 'Vitest', icon: 'si:vitest', usedIn: ['ARTHEN'] },
-      { name: 'Jest', icon: 'si:jest', usedIn: ['Pookie'] },
-      { name: 'Playwright', icon: 'dev:playwright', usedIn: ['Pookie', 'Meducation', 'This site'] },
+      { name: 'Jest', icon: 'si:jest', usedIn: ['SolveServe'] },
+      {
+        name: 'Playwright',
+        icon: 'dev:playwright',
+        usedIn: ['SolveServe', 'Meducation', 'This site'],
+      },
       { name: 'Sentry', icon: 'si:sentry', usedIn: ['ARTHEN'] },
       {
         name: 'Git',
         icon: 'si:git',
-        usedIn: ['ARTHEN', 'Pookie', 'Meducation', 'Khavee AI', 'Stream I.T.'],
+        usedIn: ['ARTHEN', 'SolveServe', 'Meducation', 'Stream I.T.'],
       },
     ],
   },

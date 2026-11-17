@@ -34,7 +34,7 @@ npm run assets:logos -- <dir>  # company/university logos → trimmed real-colou
   shown as an address bar on covers via `SiteBar.astro`)
 - Diagram data: `src/data/diagrams.ts`, rendered by `src/components/Diagram.astro`
 - Tech stack (groups, icons, where each tool was used): `src/data/tech.ts`
-- Screenshots: `src/assets/work/<project>/*.webp`, `src/assets/experience/*.webp` (optimized by `astro:assets`)
+- Screenshots: `src/assets/work/<project>/*.webp` (optimized by `astro:assets`)
 - Icons: `src/components/Icon.astro` (`si:<slug>` = Simple Icons, `dev:<name>` = Devicon, otherwise a
   Lucide name; `brand` = official colour)
 - Tokens (color, fonts, layout widths): top of `src/styles/global.css`
@@ -64,15 +64,18 @@ npm run assets:logos -- <dir>  # company/university logos → trimmed real-colou
    decision on phones), or use a standalone `<Note>` after the paragraph it explains. No notes on the
    home or About page, and no toggle.
 9. **Image rights:** only public-domain / CC0, owned, or the owner's own product screenshots.
-   Screenshots come from local builds with seed data and say so in the caption. Brand logos identify
+   Screenshots come from local builds with seed data, or from the live product cropped to remove
+   personal data; the caption says which. Brand logos identify
    tools and employers only. The sculpture is Saint-Gaudens,
    _Victory_, The Met 17.90.1 (CC0). The v1 `.glb` models had unknown licences and were removed —
    do not reintroduce them (`models-src/` stays gitignored).
 10. **Private work stays private:** ARTHEN's repo is private, so describe its design in prose, diagrams
     and screenshots, with no code excerpts. Meducation's school is not named, and its screenshot is cropped to
     remove the school name.
-    Pookie Woofie (SolveServe client project, in development) may be named; never show its internal
-    registry or staging hosts, and no code excerpts.
+    **Employer work is never named or shown:** SolveServe's products (a client's mobile app, the
+    company's own avatar product) and Stream I.T.'s client ("a Thai government regulator") appear only
+    as loose prose in Experience, with no product names, screenshots, case studies or code. Selected
+    work is personal projects only.
 11. **Stack evidence is real:** every `usedIn` in `src/data/tech.ts` must be a place the tool was
     actually used.
 

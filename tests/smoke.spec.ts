@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/about', '/work/arthen', '/work/pookie', '/work/meducation']
+const routes = ['/', '/about', '/work/arthen', '/work/meducation']
 
 for (const route of routes) {
   test(`${route} renders without console errors or horizontal scroll`, async ({ page }) => {

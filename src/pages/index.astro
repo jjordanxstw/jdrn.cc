@@ -3,44 +3,13 @@ import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import CompanyLogo from '../components/CompanyLogo.astro'
 import Icon from '../components/Icon.astro'
-import ProductTile from '../components/ProductTile.astro'
 import Sculpture from '../components/Sculpture.astro'
 import StackSection from '../components/StackSection.astro'
 import WorkCard from '../components/WorkCard.astro'
 import { closing, contact, education, experience, hero, identity } from '../data/site'
-import type { RoleProduct } from '../data/site'
-import khavee from '../assets/experience/khavee.webp'
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order)
-const images = { khavee }
 const flagship = work[0]
-const byId = new Map(work.map((entry) => [entry.id, entry]))
-
-// A product under a role links to its case study when it has one, otherwise to the live product.
-function tile(p: RoleProduct) {
-  if ('caseStudy' in p) {
-    const entry = byId.get(p.caseStudy)
-    if (!entry) throw new Error(`Unknown case study "${p.caseStudy}" in site.ts experience`)
-    return {
-      href: `/work/${entry.id}`,
-      title: entry.data.title,
-      blurb: p.blurb,
-      action: 'Read the case study',
-      image: entry.data.cover,
-      site: entry.data.site,
-    }
-  }
-  return {
-    href: p.site.url,
-    external: true,
-    title: p.name,
-    blurb: p.blurb,
-    action: `Visit ${new URL(p.site.url).host}`,
-    image: images[p.image],
-    position: p.position,
-    site: p.site,
-  }
-}
 ---
 
 <Base>
@@ -87,7 +56,11 @@ function tile(p: RoleProduct) {
     </div>
     <div class="work-grid">
       {work.map((entry, i) => (
-        <WorkCard entry={entry} eager={i === 0} featured={i === 0} />
+        <WorkCard
+          entry={entry}
+          eager={i === 0}
+          featured={i === 0 || (i === work.length - 1 && i % 2 === 1)}
+        />
       ))}
     </div>
   </section>
@@ -121,12 +94,12 @@ function tile(p: RoleProduct) {
               </div>
               {role.context && <p class="role-context">{role.context}</p>}
               <p class="role-summary">{role.summary}</p>
-              {role.products && (
-                <div class="products">
-                  {role.products.map((p) => (
-                    <ProductTile {...tile(p)} />
+              {role.points && (
+                <ul class="role-points">
+                  {role.points.map((point) => (
+                    <li>{point}</li>
                   ))}
-                </div>
+                </ul>
               )}
             </div>
           </li>
@@ -245,7 +218,7 @@ function tile(p: RoleProduct) {
     display: grid;
     gap: 1.25rem;
   }
-  /* The flagship spans the row; the rest pair up beneath it. */
+  /* The flagship spans the row and the rest pair up; a last card left alone spans it too. */
   @media (min-width: 860px) {
     .work-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -317,15 +290,20 @@ function tile(p: RoleProduct) {
   .role-summary {
     margin-top: 0.4rem;
   }
-  .products {
+  .role-points {
     display: grid;
-    gap: 1rem;
-    margin-top: 1.1rem;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
   }
-  @media (min-width: 560px) {
-    .products {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .role-points li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .role-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--graphite);
   }
   .education {
     display: flex;

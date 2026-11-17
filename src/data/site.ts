@@ -28,7 +28,7 @@ export const nav = [
 export const hero = {
   statement:
     'I’m a full-stack engineer who works on the parts of a product that can’t be wrong: orders, payments, auth, and the data underneath them.',
-  now: 'Software Engineer at SolveServe Group in Bangkok. Computer Engineering at Chulalongkorn University, class of 2026.',
+  now: 'Software Engineer at SolveServe Group in Bangkok. B.Eng. in Computer Engineering, Chulalongkorn University, 2026.',
 }
 
 export const sculpture = {
@@ -62,21 +62,9 @@ export interface Role {
   period: string
   context?: string
   summary: string
-  /** Products worked on in this role, shown as screenshot tiles under the summary. */
-  products?: RoleProduct[]
+  /** Separate pieces of work in this role, one line each, shown as a list under the summary. */
+  points?: string[]
 }
-
-/** A product tile under a role: either a case study (image and status come from its MDX)
- *  or a live product with its own screenshot in src/assets/experience. */
-export type RoleProduct =
-  | { caseStudy: string; blurb: string }
-  | {
-      name: string
-      blurb: string
-      image: 'khavee'
-      position?: string
-      site: LiveSite & { url: string }
-    }
 
 export const experience: { items: Role[] } = {
   items: [
@@ -86,21 +74,13 @@ export const experience: { items: Role[] } = {
       orgHref: 'https://solveserve.group',
       logo: '/logos/solveserve.png',
       period: 'Dec 2025 – now',
-      context: 'Part-time while finishing my degree, full-time from August 2026.',
-      summary:
-        'Two products at a software house. On Pookie Woofie I own the backend, the shared API contract and the CI/CD pipeline. On Khavee AI I am one of three engineers, across the Next.js client that animates 3D avatars and the APIs behind it.',
-      products: [
-        {
-          caseStudy: 'pookie',
-          blurb: 'Dog-matching mobile app. Backend, architecture and CI/CD.',
-        },
-        {
-          name: 'Khavee AI',
-          blurb: 'Real-time AI avatars: VRM characters animated in the browser.',
-          image: 'khavee',
-          position: 'center',
-          site: { url: 'https://platform.khavee.ai', state: 'live', status: 'Live' },
-        },
+      context: 'Part-time while finishing my degree, full-time since August 2026.',
+      summary: 'Full-stack work across several products at a software house.',
+      points: [
+        'Designed the architecture and built the backend and CI/CD for a client’s mobile app, moving a Firebase prototype to a NestJS and PostgreSQL monorepo with CI-gated deploys to staging and production.',
+        'One of three engineers on the company’s real-time 3D avatar product. Integrated a third-party AI 3D-model generation API end to end, from signed webhooks to the generator UI, and rebuilt the web app and landing site to a new design.',
+        'Prototyped low-cost motion capture for the avatars instead of hiring an animator: added a second webcam to an open-source pose tracker for depth, good enough for simple clips like idle and talking.',
+        'Set up and built most of a private hospital’s bilingual WordPress site. CI lints every push and builds the exact zip that ships; the host allows only wp-admin access, so releases go out as a backup restore.',
       ],
     },
     {
@@ -110,7 +90,7 @@ export const experience: { items: Role[] } = {
       logo: '/logos/stream.png',
       period: 'May – Jul 2026',
       summary:
-        'Built REST endpoints and Oracle DB migrations in NestJS for a system delivered to Thailand’s Office of Insurance Commission, across 4 of the project’s 5 sprints. I turned Figma designs into API contracts the frontend could build on.',
+        'Built REST endpoints and Oracle DB migrations in NestJS from Figma designs, on a system for a Thai government regulator, across four of its five sprints.',
     },
     {
       title: 'Frontend Developer Intern',
@@ -119,7 +99,7 @@ export const experience: { items: Role[] } = {
       logo: '/logos/index.png',
       period: 'May – Jul 2024',
       summary:
-        'Replaced spreadsheet-based staff scheduling with an internal React calendar app. My first production code in a review-and-merge workflow.',
+        'Built an internal React calendar app to replace spreadsheet-based staff scheduling.',
     },
   ],
 }
@@ -139,6 +119,6 @@ export const closing = {
 export const seo = {
   title: 'Suttawit Kaewmuangfang — Software Engineer',
   description:
-    'Full-stack engineer in Bangkok working on the parts of a product that can’t be wrong: orders, payments, auth and data. Case studies: ARTHEN, Pookie Woofie, Meducation.',
+    'Full-stack engineer in Bangkok working on the parts of a product that can’t be wrong: orders, payments, auth and data. Case studies: ARTHEN and Meducation.',
   ogImage: '/og.png',
 }

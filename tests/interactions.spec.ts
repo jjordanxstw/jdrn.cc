@@ -42,7 +42,7 @@ test('the whole project card is one link to its case study', async ({ page }) =>
   await expect(page).toHaveURL(/\/work\/arthen$/)
 })
 
-test('live product links: case-study button, address bar and Khavee', async ({ page }) => {
+test('live product links: case-study button and address bar', async ({ page }) => {
   const live = {
     arthen: 'https://arthencloth.com',
     meducation: 'https://medpi-edu.vercel.app',
@@ -59,26 +59,6 @@ test('live product links: case-study button, address bar and Khavee', async ({ p
         .getByRole('link', { name: new URL(url).host }),
     ).toBeVisible()
   }
-  await page.goto('/#experience')
-  const khavee = page.locator('#experience .tile', { hasText: 'Khavee AI' })
-  await expect(khavee.getByRole('link', { name: /^Khavee AI/ })).toHaveAttribute(
-    'href',
-    'https://platform.khavee.ai',
-  )
-  await expect(khavee.getByRole('link', { name: /^Khavee AI/ })).toHaveAttribute('target', '_blank')
-})
-
-test('the SolveServe role shows product tiles, and Pookie opens its case study', async ({
-  page,
-}) => {
-  await page.goto('/#experience')
-  const pookie = page.locator('#experience .tile', { hasText: 'Pookie Woofie' })
-  await expect(pookie.locator('img')).toBeVisible()
-  await pookie.scrollIntoViewIfNeeded()
-  const box = await pookie.locator('.shot').boundingBox()
-  if (!box) throw new Error('tile image not rendered')
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-  await expect(page).toHaveURL(/\/work\/pookie$/)
 })
 
 test('stack filter narrows tools to one project', async ({ page }) => {
@@ -143,13 +123,4 @@ test('reduced motion shows the static sculpture immediately', async ({ browser }
   await page.goto('/')
   await expect(page.locator('[data-loupe] img')).toBeVisible()
   await ctx.close()
-})
-
-test('an unreleased product shows its label, not a link or a Visit button', async ({ page }) => {
-  await page.goto('/work/pookie')
-  const bar = page.locator('figure').first().locator('.bar')
-  await expect(bar).toContainText('iOS & Android app')
-  await expect(bar.getByRole('link')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: /^Visit / })).toHaveCount(0)
-  await expect(page.locator('.note').first()).toBeVisible()
 })

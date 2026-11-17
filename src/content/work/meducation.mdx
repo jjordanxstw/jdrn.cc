@@ -2,11 +2,11 @@
 title: Meducation
 headline: Three apps, one contract, zero budget
 kind: Private study portal for medical students
-summary: A students-only portal with 194 student accounts. Three apps share one contract, and it runs through exam season on free tiers.
+summary: A students-only portal with 233 student accounts and 682 lectures. Three apps share one contract, and it runs through exam season on free tiers.
 year: 2026
 role: Solo engineer
 team: Solo
-status: In use, 194 student accounts.
+status: In use, 233 student accounts.
 stack:
   - TypeScript
   - NestJS
@@ -21,14 +21,14 @@ stack:
   - Vercel
   - Render
   - Playwright
-cover: ../../assets/work/meducation/portal.webp
-coverAlt: Meducation student portal in dark mode. Pinned exam announcements, year filters and shortcuts to lectures and the academic calendar.
-coverCaption: The student portal. Announcements first, because before an exam that is what students open it for.
+cover: ../../assets/work/meducation/subjects.webp
+coverAlt: Meducation's subject library. A grid of course cards for Year 2, each with a cover image, course code and counts of sections, lectures and files, above year filters and a search field.
+coverCaption: The subject library, with the student's own year first. From the live portal, cropped to leave out the signed-in student.
 site:
   url: https://medpi-edu.vercel.app
   state: private
   status: Students only, sign-in required
-order: 3
+order: 2
 links:
   - label: Source on GitHub
     href: https://github.com/jjordanxstw/Meducation
@@ -36,22 +36,31 @@ glance:
   problem: Medical students needed one private place to share and review exam-prep resources, with separate student and admin experiences and no budget for infrastructure.
   role: Solo engineer. Architecture, API, both front ends, database and deploys.
   decision: One shared contracts package for types and error codes, so the three apps can't drift apart silently.
-  outcome: In use by 194 student accounts, running entirely on Supabase, Render and Vercel free tiers.
+  outcome: In use by 233 student accounts, with 682 lectures across 24 subjects, running entirely on Supabase, Render and Vercel free tiers.
 ---
 
 import Decision from '../../components/Decision.astro'
 import Diagram from '../../components/Diagram.astro'
+import Figure from '../../components/Figure.astro'
 import Note from '../../components/Note.astro'
 import { meducation } from '../../data/diagrams'
+import admin from '../../assets/work/meducation/admin.webp'
 
 ## A small audience with sharp peaks
 
 The portal belongs to one medical school's students and is private to them. Students share video and
-document links before exams and review what others have shared. Admins curate it. Today it has **194
-student accounts**.
+document links before exams and review what others have shared. Admins curate it. Today it holds **682
+lectures across 24 subjects** for **233 student accounts**.
 
 For most of the year the traffic is quiet. Before an exam, it all arrives at once. The system has to
 handle that peak on infrastructure that costs nothing.
+
+<Figure
+  src={admin}
+  wide
+  alt="Meducation admin dashboard: counts of 24 subjects, 682 lectures and 233 students, and a Needs attention list of content problems, such as lectures with no files, a link used by two lectures and years with no calendar events, each with a Fix or Review action."
+  caption="The admin dashboard on the live portal. It checks the published content and lists what students would find missing, each with a link to fix it. Another admin's username is removed from the subtitle."
+/>
 
 ## Constraints
 
@@ -105,5 +114,5 @@ traced from one log line.
 
 ## Where it stands
 
-It's in use by 194 student accounts and costs nothing to run. Because the compiler enforces the
+It's in use by 233 student accounts and costs nothing to run. Because the compiler enforces the
 contract, not memory, a breaking change between the apps shows up as a type error before it ships.
