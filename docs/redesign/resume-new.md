@@ -26,16 +26,16 @@ There are two copies of the same résumé:
   deliberate, not as a timeline error. Confirmed by the owner (2026-11-17).
 - **OIC is not named** (owner's choice, 2026-11-17): "a Thai government regulator".
 - **Python removed from skills** (owner, 2026-11-18): no shipped work used it then.
-- **Two pages, as many real skills as possible** (owner, 2026-12-21). Added the four open-source
-  projects (fieldsync, motion-bridge, tinyembed, thai-codeswitch-asr) and the newer SolveServe work
-  (course platform, ERPNext module, avatar-product security and pricing). Python is back, with
-  evidence: thai-codeswitch-asr, the motion-bridge and tinyembed tooling, and the ERPNext module.
-  Every skill in the list traces to a repo the owner committed to; numbers come from the projects'
+- **Two pages, shorter** (owner, 2026-12-21). First version listed every skill with evidence; the owner
+  found it too long, so the skills are now 7 short lines of mainstream tools (no ERPNext, Frappe,
+  PHP and the like), each bullet is one or two lines, and the open-source projects get two bullets
+  each. Body text went up to 9.8pt so the two pages read balanced. Python is back, with evidence:
+  thai-codeswitch-asr and the motion-bridge and tinyembed tooling. Numbers come from the projects'
   READMEs and benchmark notes, the co-op report or git history.
 
 **Layout** (in `scripts/resume.mjs`)
 - Single column, no photo, icons or skill bars (ATS parsers break on columns). Real text, not an image.
-- A4, Geist (the site's font), body 9.3pt, name 20pt, margins 11 × 13 mm, dates right-aligned on the
+- A4, Geist (the site's font), body 9.8pt, name 20pt, margins 11 × 13 mm, dates right-aligned on the
   role line. Black only, to match the site.
 - The script fails if the résumé spills onto a third page. If it does, shorten the SolveServe and
   Meducation bullets first.

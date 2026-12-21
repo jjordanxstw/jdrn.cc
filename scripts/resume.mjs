@@ -27,7 +27,7 @@ const resume = {
     { text: 'linkedin.com/in/jjordanxstw', href: 'https://www.linkedin.com/in/jjordanxstw' },
   ],
   summary:
-    'Full-stack software engineer working mostly on the backend: APIs, PostgreSQL, sign-in, payments and data sync. TypeScript with NestJS, Hono and Next.js at work, deployed with Docker, Cloudflare Workers and Vercel. In my own open-source projects I also write Go, Rust, C and Python: offline-first sync, 3D animation formats, text embeddings and Thai speech recognition.',
+    'Full-stack software engineer, mostly on the backend: APIs, PostgreSQL, auth, payments and data sync, in TypeScript with NestJS, Hono and Next.js. My open-source projects add Go, Rust, C and Python.',
   experience: [
     {
       role: 'Software Engineer',
@@ -35,12 +35,11 @@ const resume = {
       dates: 'Dec 2025 – Present',
       note: 'Part-time while completing my degree; full-time since Aug 2026',
       points: [
-        'Designed the architecture and built the backend and CI/CD for a client’s mobile app: moved a Firebase prototype to a NestJS, Prisma and PostgreSQL/PostGIS monorepo with a shared ts-rest contract and CI-gated Docker deploys to staging and production.',
-        'One of three engineers on the company’s real-time 3D avatar product. Integrated a third-party AI 3D-model generation API end to end, from signed webhooks to the generator UI, with a PostgreSQL job queue (FOR UPDATE SKIP LOCKED, 5-minute leases, up to 4 retries, and the user’s tokens refunded when a job fails), and rebuilt the web app and landing site to a new design.',
-        'On the same product, moved pricing plans from code into a database table synced with **Stripe**, and hardened the API: role and ownership checks, chat tickets instead of login tokens in URLs, Redis rate limits, a nonce-based CSP, upload limits, and cookie sessions with rotating refresh tokens.',
-        'On the company’s online course platform (NestJS, Next.js, Drizzle, PostgreSQL with pgvector), built checkout with Stripe, card payments through a Thai provider and bank-transfer slips; a voice tutor on the OpenAI API that answers from lesson content and cites the lessons it used; video transcoding with FFmpeg; and coding exercises graded in a WebAssembly sandbox.',
-        'Added an air-conditioning service module to an ERPNext proof of concept for a client: service jobs, billing and Thai tax invoices, in Python on Frappe with a React and Mantine front end.',
-        'Prototyped low-cost webcam motion capture for the avatars (a second camera for depth), good enough for simple clips such as idle and talking. Set up and built most of a private hospital’s bilingual WordPress site, with CI that lints every push and builds the exact zip that ships.',
+        'Designed and built the backend and CI/CD for a client’s mobile app, moving a Firebase prototype to a NestJS + PostgreSQL monorepo with CI-gated deploys to staging and production.',
+        'One of three engineers on the company’s real-time 3D avatar product: integrated a third-party AI 3D-model generation API end to end, with a PostgreSQL job queue that retries and refunds failed jobs, and rebuilt the web app to a new design.',
+        'Hardened the same product’s API (ownership checks, Redis rate limits, CSP, cookie sessions with rotating refresh tokens) and moved its pricing plans into a database table synced with **Stripe**.',
+        'On the company’s online course platform, built checkout (Stripe, cards, bank transfer), a voice tutor that answers from lesson content and cites its sources, and coding exercises graded in a WebAssembly sandbox.',
+        'Also prototyped webcam motion capture for the avatars, and built most of a private hospital’s bilingual WordPress site.',
       ],
     },
     {
@@ -48,7 +47,7 @@ const resume = {
       org: 'Stream I.T. Consulting, Bangkok',
       dates: 'May 2026 – Jul 2026',
       points: [
-        'Built REST endpoints and Oracle DB migrations in NestJS from Figma designs, on a system for a Thai government regulator, across 4 of the project’s 5 sprints.',
+        'Built REST endpoints and Oracle DB migrations in NestJS for a Thai government regulator’s system, across 4 of the project’s 5 sprints.',
       ],
     },
     {
@@ -65,23 +64,21 @@ const resume = {
       role: 'ARTHEN',
       org: 'Commerce platform for my streetwear label (co-founder, solo engineer)',
       dates: '2026',
-      note: 'TypeScript, Hono on Cloudflare Workers, Next.js 16, PostgreSQL + Drizzle, Turborepo',
+      note: 'TypeScript, Hono on Cloudflare Workers, Next.js, PostgreSQL + Drizzle',
       points: [
-        'Designed and built the platform (storefront, admin and API) solo in two weeks. It runs in production behind a holding page while the first product samples are made.',
-        'Prevented overselling of limited drops at the **database level**: every stock and quota change is a single conditional SQL statement. Tests firing 50 concurrent claims at a quota of 10, and 200 concurrent reservations at a stock of 10, succeed exactly 10 times each.',
-        'Kept business rules in a framework-free core (money, pricing, order state machine, payment-provider interface) with layer boundaries enforced by a test. Adding card payments is one new provider with no order-logic changes.',
-        'Designed for free-tier infrastructure: a KV watermark stopped the 5-minute expiry cron from waking the database 288 times a day, and a closed shop serves every request without a single query.',
+        'Designed and built the storefront, admin and API solo in two weeks; it runs in production behind a holding page until the first drop.',
+        'Prevented overselling at the **database level** with single conditional SQL statements: 50 concurrent claims at a quota of 10, and 200 reservations at a stock of 10, succeed exactly 10 times each.',
+        'Kept business rules in a framework-free core with boundaries enforced by a test, and kept it on free tiers (the expiry cron no longer wakes the database 288 times a day).',
       ],
     },
     {
       role: 'Meducation',
       org: 'Private study portal for medical students (solo)',
       dates: '2026',
-      note: 'NestJS, Next.js, Refine, Supabase PostgreSQL, pnpm monorepo',
+      note: 'NestJS, Next.js, Supabase PostgreSQL, pnpm monorepo',
       points: [
-        'Built and maintain a students-only portal for sharing exam-prep resources at a Thai medical school, used by **233 student accounts** and holding 682 lectures across 24 subjects.',
-        'Designed 3 apps (student web, admin and API) on one shared contracts package for types and error codes, so the front ends and API can’t drift apart silently.',
-        'Implemented two auth models for two threat levels: OAuth for students, and JWT with rotating refresh tokens and a single active session for admins. Runs on free tiers (Supabase, Render, Vercel) through exam-season peaks.',
+        'Built and maintain a students-only portal at a Thai medical school, used by **233 student accounts**, with 682 lectures across 24 subjects, on free tiers.',
+        'Three apps share one contracts package for types and error codes; students sign in with OAuth, admins with JWT, rotating refresh tokens and a single active session.',
       ],
     },
     {
@@ -89,12 +86,11 @@ const resume = {
       org: 'Offline-first sync for mobile health clinics (solo, open source)',
       href: 'https://github.com/jjordanxstw/fieldsync',
       dates: '2026',
-      note: 'Go, PostgreSQL (pgx), React Native (Expo), SQLite + SQLCipher, Docker Compose, Caddy, OpenTelemetry, k6',
+      note: 'Go, PostgreSQL, React Native (Expo), SQLite, Docker',
       points: [
-        'Designed a change-based sync protocol with a conflict policy per field (last writer wins by hybrid logical clock, add-wins sets, review required), so concurrent edits to a patient’s allergies go to a person instead of being overwritten.',
-        'Checked convergence with seeded simulations against the real server and PostgreSQL: clocks up to 4 minutes apart, 15% of requests and responses lost, 10% of pushes delivered twice. CI runs 20 seeds on every change.',
-        'Load-tested with k6: **190 sync cycles a second** (761 mutations) for 50 devices, 107 ms median, on a laptop. Compressed responses cut a 2,000-patient first sync over 2G from 28.8 s to 7.5 s.',
-        'Added device enrollment with short-lived tokens, per-clinic tenancy, an encrypted device database, HTTPS through Caddy, rate limits and OpenTelemetry tracing.',
+        'Designed a sync protocol with a conflict policy per field, so concurrent offline edits to a patient’s allergies go to a person for review instead of being overwritten.',
+        'Seeded simulations with lost and duplicated messages and skewed clocks check that every device converges (20 seeds in CI); k6 load tests reach **190 sync cycles a second** for 50 devices on a laptop.',
+        'Devices enroll with short-lived tokens; data is split per clinic and encrypted on the device.',
       ],
     },
     {
@@ -102,10 +98,10 @@ const resume = {
       org: 'Animation files from text-to-motion output (solo, open source)',
       href: 'https://github.com/jjordanxstw/motion-bridge',
       dates: '2026',
-      note: 'Rust, PyO3 + maturin, WebAssembly (wasm-bindgen), three.js, GitHub Pages',
+      note: 'Rust, Python bindings, WebAssembly, three.js',
       points: [
-        'Converts SMPL parameters and joint positions into BVH and glTF/GLB from Rust, a CLI, Python and a browser previewer. Released v0.1.0 with CLI binaries for 5 platforms and Python wheels; CI checks output with the Khronos glTF Validator.',
-        'Recovered joint rotations from positions with inverse kinematics (closed-form least-squares fit, swing-twist with hinge axes). On 80 clips generated by MoMask it is **about 60× faster** than MoMask’s converter and closer to the input on 78 (median error 4.9 mm vs 18.4 mm).',
+        'Converts motion-model output to BVH and glTF from Rust, a CLI, Python and the browser; on 80 generated clips it is **about 60× faster** than the model’s own converter and more accurate on 78.',
+        'Released v0.1.0 with CLI binaries for 5 platforms and Python wheels; CI checks every GLB with the Khronos glTF Validator.',
       ],
     },
     {
@@ -113,11 +109,10 @@ const resume = {
       org: 'Text-embedding inference in plain C (solo, open source)',
       href: 'https://github.com/jjordanxstw/tinyembed',
       dates: '2026',
-      note: 'C11, CMake, SIMD (AVX2, AVX-VNNI, NEON), Python exporter, PyTorch, ONNX Runtime',
+      note: 'C, CMake, SIMD, PyTorch for verification',
       points: [
-        'Wrote the SentencePiece tokenizer, transformer encoder and pooling from scratch for multilingual-e5-small. Token IDs match Hugging Face exactly and embeddings match PyTorch to **within 2e-7**.',
-        'Added int8 quantization with run-time selected SIMD kernels that give bit-identical results on every CPU: 1.6× faster than float32 (ONNX Runtime’s int8 model is still about 2× faster on one thread, reported alongside).',
-        'Released v0.2.0 with static and shared libraries for Linux, macOS and Windows, a CMake package, and Go (cgo) and Python (ctypes) examples run in CI.',
+        'Wrote the tokenizer, transformer encoder and int8 SIMD kernels from scratch; output matches PyTorch to **within 2e-7**, with prebuilt libraries for Linux, macOS and Windows.',
+        'The int8 path is 1.6× faster than float32; the published benchmarks also show where ONNX Runtime is still faster.',
       ],
     },
     {
@@ -125,10 +120,10 @@ const resume = {
       org: 'Speech recognition for Thai-English code-switching (solo, open source)',
       href: 'https://github.com/jjordanxstw/thai-codeswitch-asr',
       dates: '2026',
-      note: 'Python, PyTorch, Transformers, PEFT (LoRA), Whisper, Hugging Face Hub, uv',
+      note: 'Python, PyTorch, Hugging Face, Whisper',
       points: [
-        'Built metrics for mixed Thai-English speech (mixed error rate, English-term recall by English density), an evaluation harness that records every run’s config, commit and data versions, LoRA fine-tuning and an HTTP transcription example, with 1,020 tests.',
-        'Benchmarked 7 open Whisper models on 645 public clips with speaker-level bootstrap intervals: the model with the lowest error rate keeps only 41.5% of English words in English, against about 58% for the other large models.',
+        'Built metrics, an evaluation harness and LoRA fine-tuning for mixed Thai-English speech, and benchmarked 7 Whisper models: the most accurate keeps only 41.5% of English words in English.',
+        'Every result traces to a committed config, and reports give 95% intervals that resample whole speakers.',
       ],
     },
   ],
@@ -144,35 +139,13 @@ const resume = {
     },
   ],
   skills: [
-    ['Languages', 'TypeScript, JavaScript, SQL, Go, Rust, C, Python, C++, PHP'],
-    [
-      'Frontend & mobile',
-      'React, Next.js, React Native (Expo), Vite, Tailwind CSS, TanStack Query, Mantine, HeroUI, Three.js, Astro',
-    ],
-    [
-      'Backend & APIs',
-      'Node.js, NestJS, Hono, REST, ts-rest, Zod, Socket.IO, Better Auth, OAuth, JWT, Stripe, ERPNext / Frappe, WordPress, FFmpeg',
-    ],
-    [
-      'Data',
-      'PostgreSQL, PostGIS, pgvector, SQLite (SQLCipher), Redis, Prisma, Drizzle, pgx, Supabase, Neon, Oracle DB',
-    ],
-    [
-      'AI & ML',
-      'PyTorch, Hugging Face Transformers, PEFT (LoRA), Whisper, OpenAI API, retrieval with pgvector, ONNX Runtime, NumPy',
-    ],
-    [
-      'Systems',
-      'C11, SIMD (AVX2, AVX-VNNI, NEON), int8 quantization, CMake, WebAssembly (wasm-bindgen), PyO3, cgo',
-    ],
-    [
-      'Infrastructure',
-      'Docker, Docker Compose, GitHub Actions (CI/CD), Dokploy, Cloudflare Workers (Hyperdrive, R2, KV), Vercel, Render, Caddy, OpenTelemetry, Jaeger, GitHub Pages, Turborepo, pnpm, uv',
-    ],
-    [
-      'Testing & quality',
-      'Vitest, Jest, Playwright, pytest, Hypothesis, fast-check, k6, simulation testing, Ruff, mypy, ESLint, Sentry, Git',
-    ],
+    ['Languages', 'TypeScript, JavaScript, SQL, Python, Go, Rust, C'],
+    ['Frontend & mobile', 'React, Next.js, React Native (Expo), Tailwind CSS, Three.js'],
+    ['Backend', 'Node.js, NestJS, Hono, REST APIs, Zod, OAuth / JWT, Stripe'],
+    ['Data', 'PostgreSQL, Redis, SQLite, Prisma, Drizzle, Supabase'],
+    ['ML', 'PyTorch, Hugging Face Transformers, LoRA fine-tuning, OpenAI API'],
+    ['Infrastructure', 'Docker, GitHub Actions (CI/CD), Cloudflare Workers, Vercel'],
+    ['Testing', 'Vitest, Jest, Playwright, pytest, k6'],
   ],
 }
 
@@ -213,7 +186,7 @@ const html = (contact) => `<!doctype html>
   @page { size: A4; margin: ${MARGIN.y}mm ${MARGIN.x}mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font: 400 9.3pt/1.35 ResumeSans, sans-serif; color: #000; font-variant-numeric: tabular-nums; }
+  body { font: 400 9.8pt/1.4 ResumeSans, sans-serif; color: #000; font-variant-numeric: tabular-nums; }
   a { color: inherit; text-decoration: none; }
   strong { font-weight: 620; }
   header h1 { font-size: 20pt; line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; margin: 0; }
@@ -221,15 +194,15 @@ const html = (contact) => `<!doctype html>
   header .contact { margin: 4pt 0 0; color: #333; font-size: 8.8pt; }
   header .contact span + span::before { content: '|'; margin: 0 5pt; color: #999; }
   .summary { margin: 7pt 0 0; }
-  section { margin-top: 9pt; }
+  section { margin-top: 11pt; }
   h2 { font-size: 8.4pt; font-weight: 620; letter-spacing: 0.1em; text-transform: uppercase;
        border-bottom: 0.75pt solid #000; padding-bottom: 1.5pt; margin: 0 0 4pt; }
-  .entry { margin-top: 5pt; break-inside: avoid; }
+  .entry { margin-top: 6.5pt; break-inside: avoid; }
   .repo { color: #333; font-size: 8.6pt; white-space: nowrap; }
   h2 { break-after: avoid; }
   .entry:first-of-type { margin-top: 0; }
   .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  h3 { font-size: 9.3pt; font-weight: 400; margin: 0; }
+  h3 { font-size: 9.8pt; font-weight: 400; margin: 0; }
   .dates { white-space: nowrap; font-weight: 520; }
   .note { margin: 0.5pt 0 0; color: #333; font-style: italic; }
   ul { margin: 2pt 0 0; padding-left: 11pt; }
