@@ -5,6 +5,7 @@ import AtAGlance from '../components/AtAGlance.astro'
 import Figure from '../components/Figure.astro'
 import Icon from '../components/Icon.astro'
 import TechChip from '../components/TechChip.astro'
+import { address } from '../data/site'
 
 interface Props {
   entry: CollectionEntry<'work'>
@@ -13,7 +14,10 @@ interface Props {
 }
 const { entry, minutes, next } = Astro.props
 const d = entry.data
-const host = d.site.url ? new URL(d.site.url).host : undefined
+const url = d.site.url ? new URL(d.site.url) : undefined
+// An open-source project's live link is its repository: name the place, not the long path.
+const visit =
+  url && (url.host === 'github.com' ? 'View the source on GitHub' : `Visit ${address(url.href)}`)
 const meta = [
   ['Role', d.role],
   ['Team', d.team],
@@ -58,7 +62,8 @@ const meta = [
       <div class="links">
         {d.site.url && (
           <a class="btn btn-primary" href={d.site.url} target="_blank" rel="noopener noreferrer">
-            Visit {host}
+            {url?.host === 'github.com' && <Icon name="si:github" size={15} />}
+            {visit}
             <Icon name="ArrowUpRight" size={16} />
             <span class="sr-only"> (opens in a new tab)</span>
           </a>

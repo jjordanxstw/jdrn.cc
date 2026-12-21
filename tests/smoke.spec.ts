@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/about', '/work/arthen', '/work/meducation']
+const routes = [
+  '/',
+  '/about',
+  '/work/arthen',
+  '/work/meducation',
+  '/work/fieldsync',
+  '/work/motion-bridge',
+  '/work/tinyembed',
+  '/work/thai-codeswitch-asr',
+]
 
 for (const route of routes) {
   test(`${route} renders without console errors or horizontal scroll`, async ({ page }) => {

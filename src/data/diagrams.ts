@@ -210,3 +210,209 @@ export const meducation: DiagramSpec = {
     },
   ],
 }
+
+export const fieldsync: DiagramSpec = {
+  id: 'fieldsync',
+  title: 'fieldsync: the app works from a local database; a Go server orders and merges changes.',
+  width: 680,
+  height: 400,
+  node: { w: 180, h: 56 },
+  nodes: [
+    { id: 'ui', label: 'App screens', sub: 'Expo, read only SQLite', x: 10, y: 20 },
+    { id: 'sqlite', label: 'Device database', sub: 'SQLite + outbox', x: 10, y: 172 },
+    { id: 'review', label: 'Review screen', sub: 'open conflicts', x: 10, y: 324 },
+    { id: 'worker', label: 'Sync worker', sub: 'push, then pull', x: 250, y: 172 },
+    { id: 'api', label: 'Sync API', sub: 'Go, per-field policies', x: 490, y: 172 },
+    { id: 'pg', label: 'PostgreSQL', sub: 'change log, conflicts', x: 490, y: 324 },
+  ],
+  edges: [
+    { id: 'ui-db', from: 'ui', to: 'sqlite' },
+    { id: 'review-db', from: 'review', to: 'sqlite' },
+    { id: 'worker-db', from: 'worker', to: 'sqlite' },
+    { id: 'worker-api', from: 'worker', to: 'api' },
+    { id: 'api-pg', from: 'api', to: 'pg' },
+  ],
+  flows: [
+    {
+      id: 'offline-edit',
+      name: 'An offline edit',
+      steps: [
+        {
+          nodes: ['ui', 'sqlite'],
+          edges: ['ui-db'],
+          text: 'A health worker edits a patient with no signal. The record and a mutation in the outbox are written in one SQLite transaction.',
+        },
+        {
+          nodes: ['worker', 'sqlite', 'api'],
+          edges: ['worker-db', 'worker-api'],
+          text: 'When the device reconnects, the sync worker pushes the outbox. Each mutation has its own ID, so a push that is sent twice is applied once.',
+        },
+        {
+          nodes: ['api', 'pg'],
+          edges: ['api-pg'],
+          text: 'The server takes the clinic’s advisory lock, resolves every field by its policy and appends the result to the change log in commit order.',
+        },
+        {
+          nodes: ['worker', 'sqlite', 'review'],
+          edges: ['worker-api', 'worker-db', 'review-db'],
+          text: 'The worker pulls the changes after its cursor. Two edits of the same allergy list become an open conflict that a person resolves on the review screen.',
+        },
+      ],
+    },
+  ],
+}
+
+export const motionBridge: DiagramSpec = {
+  id: 'motion-bridge',
+  title: 'motion-bridge: every reader produces one motion type, and every writer reads it.',
+  width: 680,
+  height: 400,
+  node: { w: 180, h: 56 },
+  nodes: [
+    { id: 'smpl', label: 'SMPL parameters', sub: '.npz / .npy, axis-angle', x: 10, y: 20 },
+    { id: 'joints', label: 'Joint positions', sub: '[frames, joints, 3]', x: 10, y: 172 },
+    { id: 'ik', label: 'Inverse kinematics', sub: 'fit skeleton, solve', x: 10, y: 324 },
+    { id: 'clip', label: 'MotionClip', sub: 'quaternions, Y-up, m', x: 250, y: 172 },
+    { id: 'bvh', label: 'BVH writer', sub: 'Euler, any order', x: 490, y: 20 },
+    { id: 'glb', label: 'GLB writer', sub: 'checked by Khronos', x: 490, y: 172 },
+    { id: 'apis', label: 'CLI, Python, browser', sub: 'PyO3, WebAssembly', x: 490, y: 324 },
+  ],
+  edges: [
+    { id: 'smpl-clip', from: 'smpl', to: 'clip' },
+    { id: 'joints-ik', from: 'joints', to: 'ik' },
+    { id: 'ik-clip', from: 'ik', to: 'clip' },
+    { id: 'clip-bvh', from: 'clip', to: 'bvh' },
+    { id: 'clip-glb', from: 'clip', to: 'glb' },
+    { id: 'clip-apis', from: 'clip', to: 'apis', dashed: true },
+  ],
+  flows: [
+    {
+      id: 'joints-to-glb',
+      name: 'Joint positions to GLB',
+      steps: [
+        {
+          nodes: ['joints', 'ik'],
+          edges: ['joints-ik'],
+          text: 'A text-to-motion model gives only the position of each joint in each frame. Bone lengths are measured from the data.',
+        },
+        {
+          nodes: ['ik', 'clip'],
+          edges: ['ik-clip'],
+          text: 'Inverse kinematics recovers a rotation per joint and frame: a closed-form fit where a joint has several children, swing and twist where it has one.',
+        },
+        {
+          nodes: ['clip', 'glb'],
+          edges: ['clip-glb'],
+          text: 'The GLB writer reads the same MotionClip as the BVH writer. CI checks its files with the Khronos glTF Validator.',
+        },
+        {
+          nodes: ['clip', 'apis'],
+          edges: ['clip-apis'],
+          text: 'The same Rust code runs from the command line, from Python and in the browser previewer.',
+        },
+      ],
+    },
+  ],
+}
+
+export const tinyembed: DiagramSpec = {
+  id: 'tinyembed',
+  title: 'tinyembed: Python only exports the model; everything at run time is C.',
+  width: 680,
+  height: 400,
+  node: { w: 180, h: 56 },
+  nodes: [
+    { id: 'hf', label: 'Hugging Face model', sub: 'pinned revision', x: 10, y: 20 },
+    { id: 'export', label: 'Exporter', sub: 'Python, fp32 or int8', x: 10, y: 172 },
+    { id: 'temb', label: '.temb file', sub: 'one file, memory-mapped', x: 10, y: 324 },
+    { id: 'tok', label: 'Tokenizer', sub: 'SentencePiece in C', x: 250, y: 324 },
+    { id: 'enc', label: 'Encoder', sub: '12 layers, SIMD kernels', x: 490, y: 324 },
+    { id: 'pool', label: 'Embedding', sub: '384 values, mean-pooled', x: 490, y: 172 },
+  ],
+  edges: [
+    { id: 'hf-export', from: 'hf', to: 'export' },
+    { id: 'export-temb', from: 'export', to: 'temb' },
+    { id: 'temb-tok', from: 'temb', to: 'tok' },
+    { id: 'tok-enc', from: 'tok', to: 'enc' },
+    { id: 'enc-pool', from: 'enc', to: 'pool' },
+  ],
+  flows: [
+    {
+      id: 'embed',
+      name: 'Embed a text',
+      steps: [
+        {
+          nodes: ['hf', 'export', 'temb'],
+          edges: ['hf-export', 'export-temb'],
+          text: 'Once, the exporter writes the weights and the vocabulary into one file. The loader checks every offset and size before using it.',
+        },
+        {
+          nodes: ['temb', 'tok'],
+          edges: ['temb-tok'],
+          text: 'The C tokenizer splits Thai and English text into the same token IDs as the Hugging Face tokenizer.',
+        },
+        {
+          nodes: ['tok', 'enc'],
+          edges: ['tok-enc'],
+          text: 'The encoder runs in a context with one preallocated buffer. Matrix kernels are picked at run time: AVX2, AVX-VNNI, NEON or plain C.',
+        },
+        {
+          nodes: ['enc', 'pool'],
+          edges: ['enc-pool'],
+          text: 'Token vectors are mean-pooled and normalized. Tests compare every layer with PyTorch.',
+        },
+      ],
+    },
+  ],
+}
+
+export const asr: DiagramSpec = {
+  id: 'thai-codeswitch-asr',
+  title: 'thai-codeswitch-asr: every run is a config file, and every result says how it was made.',
+  width: 680,
+  height: 400,
+  node: { w: 180, h: 56 },
+  nodes: [
+    { id: 'config', label: 'Run config', sub: 'model and revision', x: 10, y: 20 },
+    { id: 'data', label: 'Dataset release', sub: 'manifest + audio', x: 10, y: 172 },
+    { id: 'backend', label: 'Whisper backend', sub: 'optional LoRA adapter', x: 250, y: 96 },
+    { id: 'norm', label: 'Normalizer', sub: 'Thai and Latin rules', x: 490, y: 20 },
+    { id: 'metrics', label: 'Metrics', sub: 'MER, CER, English recall', x: 490, y: 172 },
+    { id: 'report', label: 'Report', sub: 'intervals by speaker', x: 490, y: 324 },
+  ],
+  edges: [
+    { id: 'config-backend', from: 'config', to: 'backend' },
+    { id: 'data-backend', from: 'data', to: 'backend' },
+    { id: 'backend-norm', from: 'backend', to: 'norm' },
+    { id: 'norm-metrics', from: 'norm', to: 'metrics' },
+    { id: 'metrics-report', from: 'metrics', to: 'report' },
+  ],
+  flows: [
+    {
+      id: 'benchmark',
+      name: 'Benchmark a model',
+      steps: [
+        {
+          nodes: ['config', 'data', 'backend'],
+          edges: ['config-backend', 'data-backend'],
+          text: 'A committed config names the model, its revision and the decoding options. The backend transcribes the test split of a dataset release.',
+        },
+        {
+          nodes: ['backend', 'norm'],
+          edges: ['backend-norm'],
+          text: 'References and model output go through the same normalization: scripts, numbers, punctuation and spacing.',
+        },
+        {
+          nodes: ['norm', 'metrics'],
+          edges: ['norm-metrics'],
+          text: 'Thai is scored per character and English per word, so the result does not depend on a Thai word segmenter.',
+        },
+        {
+          nodes: ['metrics', 'report'],
+          edges: ['metrics-report'],
+          text: 'The report adds 95% intervals that redraw whole speakers, and the results file records the config, code commit and input hashes.',
+        },
+      ],
+    },
+  ],
+}

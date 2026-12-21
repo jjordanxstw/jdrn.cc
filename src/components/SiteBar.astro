@@ -3,7 +3,7 @@
 // live product; the status says what a visitor will find there before they click. A product with
 // no public address yet (state `dev`) shows its label instead, as plain text, not a link.
 import Icon from './Icon.astro'
-import type { LiveSite } from '../data/site'
+import { address, type LiveSite } from '../data/site'
 
 interface Props {
   site: LiveSite
@@ -11,8 +11,15 @@ interface Props {
   compact?: boolean
 }
 const { site, compact = false } = Astro.props
-const host = site.url ? new URL(site.url).host : undefined
-const icon = site.state === 'private' ? 'Lock' : site.state === 'dev' ? 'Smartphone' : 'Globe'
+const host = site.url ? address(site.url) : undefined
+const icon =
+  site.state === 'private'
+    ? 'Lock'
+    : site.state === 'dev'
+      ? 'Smartphone'
+      : host?.startsWith('github.com/')
+        ? 'si:github'
+        : 'Globe'
 ---
 
 <div class:list={['bar', { compact }]}>

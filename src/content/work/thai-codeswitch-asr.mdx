@@ -1,0 +1,128 @@
+---
+title: thai-codeswitch-asr
+headline: Measuring speech recognition on Thai sentences full of English
+kind: Evaluation and fine-tuning toolkit for Thai-English speech recognition
+summary: Metrics, an evaluation harness and LoRA fine-tuning for Thai speech that mixes in English words. Seven open Whisper models benchmarked on two public test sets show that the lowest error rate is not the best at keeping English.
+year: 2026
+role: Solo engineer
+team: Solo, open source (MIT)
+status: Software done and benchmarked on public data. The project’s own recordings still need speakers.
+stack:
+  - Python
+  - PyTorch
+  - Hugging Face
+  - uv
+  - pytest
+  - Ruff
+  - GitHub Actions
+cover: ../../assets/work/thai-codeswitch-asr/score.webp
+coverAlt: A terminal. A reference transcript reads "เดี๋ยว deploy ขึ้น production ก่อน แล้วค่อย review PR นะ"; the hypothesis spells deploy and production in Thai script. The score command prints a mixed error rate of 53.57%, a character error rate of 33.33% and an English-term recall of 50%.
+coverCaption: The score command on the README’s example, where a model spelled “deploy” and “production” in Thai script. Real output from the project’s CLI.
+site:
+  url: https://github.com/jjordanxstw/thai-codeswitch-asr
+  state: live
+  status: Open source, MIT
+order: 6
+glance:
+  problem: In Thai workplaces, and in tech especially, people mix English words into Thai sentences. Most speech recognition models spell those words in Thai script, translate them or drop them, and the usual error rates hide it.
+  role: Solo engineer. Metrics specification, dataset format and checks, evaluation harness, LoRA training pipeline, CLI and benchmarks.
+  decision: Score Thai per character and English per word, and report English-term recall next to the error rate.
+  outcome: Seven Whisper models benchmarked on 645 public clips, with 95% intervals. The model with the fewest errors on real speech keeps only 41.5% of English words in English, against about 58% for the other large models.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Note from '../../components/Note.astro'
+import { asr } from '../../data/diagrams'
+
+## The problem
+
+> เดี๋ยว deploy ขึ้น production ก่อน แล้วค่อย review PR นะ
+
+Sentences like this are normal in Thai workplaces. Speech recognition models often write “deploy” as
+“ดีพลอย”, translate it, or leave it out. That breaks meeting notes and voice assistants that need to
+understand how people actually speak.
+
+The project has four goals: a public evaluation set of consented, code-switched Thai speech; a fair
+benchmark of existing models; a fine-tuned model that keeps English terms without getting worse on
+Thai; and results that each trace back to a config, a commit, a dataset version and a model version.
+
+## Key decisions
+
+<Decision
+  why="Thai has no spaces between words, so word error rate depends on which segmenter splits the text. Character error rate is stable but barely penalises an English word written in Thai script, because the sounds still match many characters."
+  title="Mixed error rate as the main metric"
+  considered="Word error rate alone, or character error rate alone."
+  chose="Mixed error rate: Thai is scored per character and English per word, as in code-switching research on Mandarin and English. English-term recall and precision are reported next to it, broken down by how much English each utterance contains."
+  because="Results are comparable across models whatever segmenter they use, and a wrong English term costs what it should."
+  cost="The normalization rules had to be specified and unit-tested before any result could be reported."
+/>
+
+<Decision
+  why="Most test sets have few speakers with many clips each. A model that struggles with one voice struggles with all of that voice’s clips, so drawing clips one by one understates how uncertain the result is."
+  title="Confidence intervals that redraw whole speakers"
+  considered="Drawing utterances one by one, or fitting a mixed-effects model per speaker."
+  chose="A cluster bootstrap: each draw picks speakers with replacement and takes all of their utterances. Reports say which way they drew and how many speakers there were."
+  because="On TVSpeech, 300 clips from 18 videos, the intervals became two to three times wider, which is the honest answer, while the best model stayed the same."
+  cost="Results files must record a speaker for every utterance; older files fall back to utterance draws and say so."
+/>
+
+<Decision
+  why="The Transformers Trainer hides the order of operations and is hard to unit-test without running a model. A small loop behind an interface can be tested with fakes, and the data mix becomes part of the committed config."
+  title="LoRA fine-tuning with a small, explicit training loop"
+  considered="The Transformers Seq2SeqTrainer, or full fine-tuning."
+  chose="LoRA adapters with PEFT on Whisper’s attention projections, trained by a short loop that talks to an engine interface. Each run writes a config that scores the adapter with the same evaluation as the baselines. Ablation configs may differ only in their data section, and a test checks that."
+  because="It fits one 16–24 GB GPU, the base model stays as published, and a difference between two runs can be traced to the data mix."
+  cost="Features such as distributed training would have to be added by hand if they are ever needed."
+/>
+
+<Diagram spec={asr} />
+
+## Results so far
+
+Seven open Whisper models on two public test sets. MER is the mixed error rate (lower is better);
+“English kept” is the share of English words written in English (higher is better). TVSpeech is real
+speech from Thai YouTube channels (300 clips); CS-FLEURS joins Thai and English text-to-speech in one
+sentence (345 clips).
+
+**TVSpeech (real speech, 300 clips)**
+
+| Model                       |   MER | English kept |
+| --------------------------- | ----: | -----------: |
+| Whisper small               | 38.8% |        29.0% |
+| Whisper medium              | 25.7% |        39.8% |
+| Whisper large-v3 turbo      | 23.6% |        57.4% |
+| Whisper large-v3            | 17.4% |        58.2% |
+| Thonburian Whisper medium   | 14.2% |        57.6% |
+| Thonburian Whisper large-v3 | 14.2% |        57.9% |
+| Pathumma Whisper large-v3   | 10.1% |        41.5% |
+
+**CS-FLEURS (synthetic code-switched sentences, 345 clips)**
+
+| Model                       |   MER | English kept |
+| --------------------------- | ----: | -----------: |
+| Whisper small               | 51.6% |         0.5% |
+| Whisper medium              | 63.3% |         0.3% |
+| Whisper large-v3 turbo      | 45.7% |         0.9% |
+| Whisper large-v3            | 23.7% |         0.9% |
+| Thonburian Whisper medium   | 31.6% |         0.7% |
+| Thonburian Whisper large-v3 | 28.0% |         0.9% |
+| Pathumma Whisper large-v3   | 22.5% |         0.4% |
+
+- **The lowest error rate is not the best code-switching.** Pathumma makes the fewest errors on real
+  speech but writes many English words in Thai script, such as “Jack Ma” as “แจ๊กมา”.
+- **English phrases inside a Thai sentence are lost.** On CS-FLEURS every model keeps under 1% of the
+  English words. Whisper picks one language per clip, so switching inside a sentence needs
+  fine-tuning.
+
+<Note>
+  Neither public set is the project’s own evaluation set, so these numbers are a first look, not the
+  benchmark the project is built for.
+</Note>
+
+## Where it stands
+
+The software is done: metrics, dataset checks, the evaluation harness, LoRA training, a transcribe
+command and a small HTTP service, with 1,020 tests. What is left needs people: recording the project’s
+own evaluation set with consenting adult speakers, after a legal review of the consent form, then
+fine-tuning on it and publishing the data and the model on the Hugging Face Hub.

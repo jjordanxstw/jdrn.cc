@@ -8,6 +8,7 @@ looking like a component-library template.
 
 | Date | Decision | Choice |
 |---|---|---|
+| 2026-12-21 | Open-source case studies | Selected work adds four public, MIT-licensed solo projects: fieldsync (Go + React Native sync), motion-bridge (Rust), tinyembed (C) and thai-codeswitch-asr (Python), each with a repository link, a cover from the real product or real CLI output, decisions taken from the project's ADRs and numbers from its README. Stack gains an "ML & native code" group. Résumé grows to two pages (owner) |
 | 2026-10-02 | Stack | Astro + Tailwind v4, vanilla TS islands (no React runtime) |
 | 2026-10-02 | Target | Full-stack product engineer, global/remote market, English-first |
 | 2026-10-02 | Visual | Paper & ink: neutral near-white, true black, no accent, light default + dark toggle |

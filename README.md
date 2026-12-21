@@ -1,6 +1,6 @@
 # Suttawit Kaewmuangfang — portfolio
 
-Source for [jdrn.cc](https://jdrn.cc). A compact, static portfolio for a full-stack engineer: two deep
+Source for [jdrn.cc](https://jdrn.cc). A compact, static portfolio for a full-stack engineer: six
 case studies whose architecture decisions carry their reasoning in the margin, an experience list,
 and a grouped stack.
 
@@ -34,7 +34,7 @@ npm run dev        # http://localhost:4321
 - Case studies: `src/content/work/*.mdx`. Frontmatter is validated by `src/content.config.ts`.
   Use `<Decision why="…">` for tradeoffs with their reasoning, `<Note>` for other architecture "why"s, `<Diagram spec={…} />` for
   system diagrams (data in `src/data/diagrams.ts`).
-- Résumé: replace `public/resume.pdf`.
+- Résumé: edit `scripts/resume.mjs`, then `npm run assets:resume` (two A4 pages at most).
 
 ## Design
 

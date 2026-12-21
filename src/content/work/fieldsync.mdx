@@ -1,0 +1,127 @@
+---
+title: fieldsync
+headline: Offline edits that sync without losing a clinical change
+kind: Offline-first app and sync server for mobile health clinics
+summary: A React Native app that works with no signal and a Go server that merges every device's changes. Seeded simulations with dropped messages and skewed clocks check that every device ends up with the same data.
+year: 2026
+role: Solo engineer
+team: Solo, open source (MIT)
+status: Open source. All five planned phases done; synthetic data only.
+stack:
+  - Go
+  - TypeScript
+  - React
+  - Expo
+  - PostgreSQL
+  - SQLite
+  - Docker
+  - OpenTelemetry
+  - Caddy
+  - k6
+  - Jest
+  - GitHub Actions
+cover: ../../assets/work/fieldsync/app.webp
+coverAlt: Three phone screens of the fieldsync app. Registering a patient offline; the patient list with one patient flagged for an allergy conflict; and the review screen showing both competing allergy lists with buttons to keep one value or every item.
+coverCaption: Registering a patient offline, the list after another tablet changed the same patient’s allergies, and the review screen. Android emulator syncing with the Docker Compose stack; all data is synthetic.
+site:
+  url: https://github.com/jjordanxstw/fieldsync
+  state: live
+  status: Open source, MIT
+order: 3
+glance:
+  problem: Mobile health units work where the network is slow or missing, and several workers may edit the same patient offline. When they reconnect, every device has to agree, without silently losing an edit to something like an allergy list.
+  role: Solo engineer. Sync protocol, Go server, React Native app, tests and deployment.
+  decision: Sync changes field by field, each field with its own conflict policy. Allergies and medications are never overwritten; concurrent edits go to a person to review.
+  outcome: Seeded simulations with lost and duplicated messages and clocks four minutes apart converge on every run. 50 simulated devices sync at 190 cycles a second on a laptop.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Note from '../../components/Note.astro'
+import { fieldsync } from '../../data/diagrams'
+
+## The problem
+
+Mobile health units visit villages where the signal is weak or missing. Health workers still need to
+register patients, record vitals and write visit notes, and two of them may change the same patient
+while both are offline. When the tablets reconnect, every device has to end up with the same data.
+For most fields the newest edit can win. For an allergy list it can't: dropping one worker's edit
+without anyone noticing is a clinical risk.
+
+I built fieldsync as an open-source portfolio project to work through that problem properly. It is
+not a certified medical records system, and all of its data is synthetic.
+
+## Constraints
+
+- **Offline by default.** The app reads and writes a local SQLite database and only uses the network
+  to sync.
+- **Unreliable networks.** Requests and responses get lost or arrive twice, and device clocks are
+  wrong.
+- **Relational data.** Patients, visits, vitals and notes stay queryable on the device and on the
+  server.
+- **One engineer**, with the design written down in a protocol spec and 16 decision records.
+
+## Key decisions
+
+<Decision
+  why="A server that keeps only the newest version of a record would silently drop the edit that lost. Recording each change separately, with its own ID and clock, lets the server apply it exactly once and decide field by field."
+  title="Sync changes, with a conflict policy per field"
+  considered="Document CRDTs such as Automerge, server-wins snapshots, or one version vector per record."
+  chose="Every local write also appends a mutation to an outbox. The server applies mutations idempotently and resolves each field by its declared policy: last writer wins by hybrid logical clock, an add-wins set for tags, or review required for allergies."
+  because="CRDT documents are hard to query and validate on a server, snapshots lose offline edits without telling anyone, and per-record versions make unrelated edits to one patient collide."
+  cost="Every synced field has to declare a policy, and the app needs a screen for reviewing conflicts."
+/>
+
+<Decision
+  why="Sequence numbers are taken when a row is inserted but become visible when the transaction commits. If two pushes commit out of order, a device can read change 11, move its cursor past 10 and never receive it."
+  title="Pushes take a lock, so the change log is never read with a gap"
+  considered="Reading only up to a safe transaction horizon, assigning sequence numbers after commit, or SERIALIZABLE isolation."
+  chose="Every push transaction first takes a PostgreSQL advisory lock for its clinic, so a clinic’s pushes commit in the order their sequence numbers were taken."
+  because="It closes the gap with one statement, and two integration tests fail when the lock is removed. The other options are harder to get right and to test."
+  cost="One push at a time per clinic. The load tests measured whether that is enough."
+/>
+
+<Decision
+  why="A later timestamp only says an edit came later, not that its author had seen the value it replaced. To flag a real conflict, a write has to say which earlier writes it saw."
+  title="A write names the values it replaces"
+  considered="Version vectors per field, a device-wide pull cursor, or a three-way merge on the server."
+  chose="A mutation of a review-required field carries the clocks of the values the device was showing. Values that no later write replaced stay as competing candidates until a person picks one. Resolving is an ordinary edit, so it works offline too."
+  because="It detects concurrent edits per field, keeps every competing value, and stays small: usually one clock per write."
+  cost="The wire format changed, so the protocol became version 2."
+/>
+
+<Diagram spec={fieldsync} />
+
+## How I checked it
+
+The main evidence is a deterministic simulation that runs against the real server and PostgreSQL.
+Two clinics with three devices each make random offline edits, with clocks up to four minutes apart,
+15% of requests and 15% of responses lost, and 10% of pushes delivered twice. After every run, each
+device, a fresh observer and the database must hold the same data, and no allergy edit may be lost
+without review. CI runs 20 seeds on every change.
+
+| Measurement (laptop, Docker on 4 CPUs) | Result                           |
+| -------------------------------------- | -------------------------------- |
+| Sync cycles a second, 50 devices       | 190 (761 mutations a second)     |
+| Median sync cycle                      | 107 ms, no failed requests       |
+| First sync of 2,000 patients over 2G   | 7.5 s compressed, 28.8 s without |
+| Routine sync cycle over 2G             | 1.4 s                            |
+
+<Note>
+  The load numbers come from k6 on one laptop, not from a deployment with real clinics. They show
+  that one push at a time per clinic is not the bottleneck at this size, not how it behaves at a
+  larger scale.
+</Note>
+
+## Production concerns
+
+Devices enroll with a short-lived code from the clinic’s coordinator and then use 15-minute access
+tokens, so a lost tablet can be revoked. Every table carries the clinic, the database on the device is
+encrypted with SQLCipher, and auth routes are rate-limited. The server ships as a Docker Compose stack
+with Caddy for HTTPS and optional OpenTelemetry tracing to Jaeger, and CI tests that stack.
+
+## Where it stands
+
+All five planned phases are done and the code is public. The next step would be a pilot with real
+users, which needs a clinic partner and a review of how patient data is handled. Until then it stays
+a portfolio project.

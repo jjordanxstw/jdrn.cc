@@ -52,6 +52,12 @@ export interface LiveSite {
   status: string
 }
 
+/** A link's host and path without the protocol or a trailing slash, e.g. "github.com/jjordanxstw/fieldsync". */
+export function address(url: string): string {
+  const u = new URL(url)
+  return (u.host + u.pathname).replace(/\/$/, '')
+}
+
 export interface Role {
   title: string
   org: string
@@ -80,6 +86,8 @@ export const experience: { items: Role[] } = {
         'One of three engineers on the company’s real-time 3D avatar product. Integrated a third-party AI 3D-model generation API end to end, from signed webhooks to the generator UI, and rebuilt the web app and landing site to a new design.',
         'Prototyped low-cost motion capture for the avatars instead of hiring an animator: added a second webcam to an open-source pose tracker for depth, good enough for simple clips like idle and talking.',
         'Set up and built most of a private hospital’s bilingual WordPress site. CI lints every push and builds the exact zip that ships; the host allows only wp-admin access, so releases go out as a backup restore.',
+        'On the company’s online course platform (NestJS, Next.js, PostgreSQL with pgvector), built checkout with Stripe, card payments through a Thai provider and bank-transfer slips, a voice tutor that answers from lesson content and cites the lessons it used, and coding exercises graded in a WebAssembly sandbox.',
+        'Added an air-conditioning service module to an ERPNext proof of concept for a client: service jobs, billing and Thai tax invoices, in Python on Frappe with a React and Mantine front end.',
       ],
     },
     {
@@ -118,6 +126,6 @@ export const closing = {
 export const seo = {
   title: 'Suttawit Kaewmuangfang — Software Engineer',
   description:
-    'Suttawit Kaewmuangfang, a full-stack software engineer in Bangkok. Case studies: ARTHEN and Meducation.',
+    'Suttawit Kaewmuangfang, a full-stack software engineer in Bangkok. Case studies: ARTHEN, Meducation, and open-source projects in Go, Rust, C and Python.',
   ogImage: '/og.png',
 }

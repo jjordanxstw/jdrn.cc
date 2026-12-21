@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test'
 
 test('Why notes show on case studies only, always visible', async ({ page }) => {
-  for (const route of ['/work/arthen', '/work/meducation']) {
-    await page.goto(route)
+  for (const slug of [
+    'arthen',
+    'meducation',
+    'fieldsync',
+    'motion-bridge',
+    'tinyembed',
+    'thai-codeswitch-asr',
+  ]) {
+    await page.goto('/work/' + slug)
     const notes = page.locator('.note')
     expect(await notes.count()).toBeGreaterThan(0)
     await expect(notes.first()).toBeVisible()
@@ -40,6 +47,31 @@ test('the whole project card is one link to its case study', async ({ page }) =>
   if (!box) throw new Error('cover not rendered')
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await expect(page).toHaveURL(/\/work\/arthen$/)
+})
+
+test('open-source projects link to their repository', async ({ page }) => {
+  for (const slug of ['fieldsync', 'tinyembed', 'thai-codeswitch-asr']) {
+    await page.goto('/work/' + slug)
+    const repo = 'https://github.com/jjordanxstw/' + slug
+    await expect(page.getByRole('link', { name: /^View the source on GitHub/ })).toHaveAttribute(
+      'href',
+      repo,
+    )
+    await expect(
+      page
+        .locator('figure')
+        .first()
+        .getByRole('link', { name: 'github.com/jjordanxstw/' + slug }),
+    ).toBeVisible()
+  }
+  await page.goto('/work/motion-bridge')
+  await expect(
+    page.getByRole('link', { name: /^Visit jjordanxstw.github.io\/motion-bridge/ }),
+  ).toHaveAttribute('href', 'https://jjordanxstw.github.io/motion-bridge/')
+  await expect(page.getByRole('link', { name: /^Source on GitHub/ })).toHaveAttribute(
+    'href',
+    'https://github.com/jjordanxstw/motion-bridge',
+  )
 })
 
 test('live product links: case-study button and address bar', async ({ page }) => {

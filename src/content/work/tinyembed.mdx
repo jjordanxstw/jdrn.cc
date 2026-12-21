@@ -1,0 +1,103 @@
+---
+title: tinyembed
+headline: Text embeddings in plain C, checked against PyTorch
+kind: Inference engine for multilingual sentence embeddings
+summary: A small C library that turns Thai and English text into embeddings, with its own tokenizer, transformer layers and SIMD kernels. Its output matches PyTorch to within 2e-7 per value.
+year: 2026
+role: Solo engineer
+team: Solo, open source (MIT)
+status: v0.2.0 released, with libraries for Linux, macOS and Windows.
+stack:
+  - C
+  - CMake
+  - Python
+  - PyTorch
+  - Hugging Face
+  - ONNX Runtime
+  - uv
+  - pytest
+  - GitHub Actions
+cover: ../../assets/work/tinyembed/cli.webp
+coverAlt: A terminal running tinyembed-cli from the Windows release. It prints version 0.2.0, then the token IDs and pieces of a Thai sentence, then the first five of 384 numbers in the embeddings of an English question and a Thai passage.
+coverCaption: tinyembed-cli 0.2.0 from the Windows release, with the int8 model. The real output; each embedding has 384 values, cut to five here.
+site:
+  url: https://github.com/jjordanxstw/tinyembed
+  state: live
+  status: Open source, MIT
+order: 5
+glance:
+  problem: Applications usually get embeddings from a Python stack or a hosted API. The goal was a small library that any program can link, with every step between the weights and the vector written from scratch so it can be checked.
+  role: Solo engineer. Weight format, tokenizer, forward pass, SIMD and int8 kernels, C API, releases and benchmarks.
+  decision: Every step is compared with the reference implementation, layer by layer, and the faster kernels must give the same bits as the plain C ones.
+  outcome: Token IDs match Hugging Face exactly and embeddings match PyTorch to within 2e-7. The int8 model runs about 1.6 times as fast as float32, though ONNX Runtime is still faster.
+---
+
+import Decision from '../../components/Decision.astro'
+import Diagram from '../../components/Diagram.astro'
+import Note from '../../components/Note.astro'
+import { tinyembed } from '../../data/diagrams'
+
+## Why build it
+
+Most applications get text embeddings from a Python stack or a hosted API. tinyembed goes the other
+way: C11 and the standard library, with the tokenizer, the transformer layers, pooling and
+quantization written from scratch. Any program can link it, and Go and Python can call it through its
+C API. Because every step is written here, every step can be inspected, tested and made faster.
+
+The first model it runs is multilingual-e5-small: 12 layers, 384-dimensional embeddings, and about
+100 languages including Thai.
+
+## Key decisions
+
+<Decision
+  why="Reading safetensors in C needs a JSON parser, and the tokenizer files need one too. Converting once, in Python, keeps the C side small: it only has to check a fixed header and a table of offsets."
+  title="One flat, memory-mappable model file"
+  considered="Reading safetensors directly, or using GGUF."
+  chose="A Python exporter writes one .temb file: a fixed header, a tensor table, the tokenizer’s vocabulary, and tensors aligned to 64 bytes so they can be used straight from the memory map."
+  because="Loading is fast and simple, and one set of bounds and overlap checks covers every byte. GGUF covers far more than an encoder needs."
+  cost="The exporter and the loader must change together; a format version guards against a mismatch."
+/>
+
+<Decision
+  why="Python stacks pad every text in a batch to the longest one. Padding costs compute, and the results then depend on how texts were grouped."
+  title="Batches packed without padding"
+  considered="Padded batches with an attention mask, as in Python."
+  chose="Texts are placed one after another in a pass. The linear layers run on all tokens at once; attention, positions and pooling stay within each text. Each context gets one preallocated buffer, so the forward pass never allocates."
+  because="No compute goes to padding, and a text’s embedding is the same bit for bit whatever else is in the batch."
+  cost="Attention has to know where each text starts and ends, and memory is fixed when a context is created."
+/>
+
+<Decision
+  why="Storing int8 weights but multiplying in float32 saved memory but no time. The speed comes from multiplying int8 activations by int8 weights with integer instructions."
+  title="Int8 activations, with the same result on every CPU"
+  considered="Keeping float activations, one scale per row, or int4 weights."
+  chose="Input rows are quantized in groups of 64 before each int8 multiply. Integer sums are exact, and the float steps after them happen in a fixed order, so the AVX2, AVX-VNNI, NEON and plain C kernels give identical results. The fastest set is chosen at run time."
+  because="The kernel tests can compare every SIMD version with the plain C one using memcmp, and results don’t depend on the machine or the number of threads."
+  cost="Slightly lower accuracy than float32, still within the tests’ int8 tolerances, and CPUs without AVX-VNNI gain less."
+/>
+
+<Diagram spec={tinyembed} />
+
+## How fast it is
+
+One thread of an Intel Core i5-12500H laptop, in tokens per second (higher is faster). These are
+example numbers from one machine.
+
+| Engine            | One text at a time | 16 texts of mixed lengths         |
+| ----------------- | -----------------: | --------------------------------- |
+| tinyembed fp32    |              1,324 | 1,466 (one packed call)           |
+| tinyembed int8    |              2,171 | 2,318 (one packed call)           |
+| ONNX Runtime fp32 |              1,876 | 1,597 (length-sorted groups of 4) |
+| ONNX Runtime int8 |              4,412 | 3,557 (length-sorted groups of 4) |
+| PyTorch fp32      |              1,423 | 1,452 (length-sorted groups of 4) |
+
+<Note>
+  ONNX Runtime’s int8 model is still about twice as fast on one thread and 1.14 times as fast on
+  eight. The project’s README says so next to tinyembed’s own numbers.
+</Note>
+
+## Where it stands
+
+Version 0.2.0 has static and shared libraries for Linux (x86-64 and ARM64), macOS and Windows, with a
+CMake package, a pkg-config file and the command-line tool. CI builds and runs the Go (cgo) and Python
+(ctypes) examples on every push. The version is still 0.x, so the API may change in a minor release.
